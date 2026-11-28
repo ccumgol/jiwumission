@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — 🤖 인공지능 및 에이전트"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구 분야의 오픈소스 리포지터리 166개 목록입니다."
-description: "코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구 분야의 오픈소스 리포지터리 166개 목록입니다."
+summary: "코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구 분야의 오픈소스 리포지터리 167개 목록입니다."
+description: "코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구 분야의 오픈소스 리포지터리 167개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,7 +12,7 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구. 현재 **166개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구. 현재 **167개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### 🤖 인공지능 및 에이전트 (AI & Agents)
 
@@ -182,3 +182,4 @@ comments: false
 - [WeKnora](https://github.com/Tencent/WeKnora) - 쌓아 둔 문서를 넣으면 질문에 답하는 RAG 검색, 스스로 조사하는 추론 에이전트, 자동으로 갱신되는 위키까지 한 번에 만들어 주는 텐센트의 오픈소스 LLM 지식 플랫폼(Ollama·OpenAI 등 모델 백엔드 교체 가능, 멀티테넌트 지원, Go)
 - [whatsapp-mcp](https://github.com/finereli/whatsapp-mcp) - 내 왓츠앱 메시지를 AI 에이전트가 검색·열람할 수 있게 해 주는 읽기 전용 MCP 서버(별 284개, MIT, 클라우드플레어 워커스에서 무료 구동)
 - [XERJ](https://github.com/xerj-org/xerj) - 코드·문서·로그·PDF를 한 번에 색인해 AI 에이전트가 grep보다 토큰을 40배 적게 쓰고 검색하게 해 주는 Rust 기반 검색 엔진(별 6,861개, Apache-2.0, 일래스틱서치 호환)
+- [zzet/gortex](https://github.com/zzet/gortex) - 코드를 그래프로 색인해 CLI·MCP로 AI 코딩 도구에 필요한 정보만 건네 토큰을 줄이는 로컬 코드 인텔리전스 엔진(별 2,368개, Go, Apache-2.0)
