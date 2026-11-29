@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — 💻 개발 도구 및 가상화"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "에디터·CI·컨테이너·가상화 등 개발자용 도구 분야의 오픈소스 리포지터리 74개 목록입니다."
-description: "에디터·CI·컨테이너·가상화 등 개발자용 도구 분야의 오픈소스 리포지터리 74개 목록입니다."
+summary: "에디터·CI·컨테이너·가상화 등 개발자용 도구 분야의 오픈소스 리포지터리 76개 목록입니다."
+description: "에디터·CI·컨테이너·가상화 등 개발자용 도구 분야의 오픈소스 리포지터리 76개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,7 +12,7 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-에디터·CI·컨테이너·가상화 등 개발자용 도구. 현재 **74개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+에디터·CI·컨테이너·가상화 등 개발자용 도구. 현재 **76개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### 💻 개발 도구 및 가상화 (Dev Tools & Virtualization)
 
@@ -66,10 +66,12 @@ comments: false
 - [OpenSRE](https://github.com/Tracer-Cloud/opensre) - CI/CD가 실패하면 실패 기록을 읽고 원인을 추적해 고친 코드를 검토용으로 올려 주는 명령줄 AI 에이전트, 자체 서버·원하는 모델로 실행, 공개 알파(별 15,173개, Python, Apache-2.0)
 - [Parin](https://github.com/Kapendev/parin) - raylib과 고도(Godot) 사이의 빈자리를 노린, 단순함을 앞세운 2D 게임 엔진(별 127개, D, MIT)
 - [Pascal Editor](https://github.com/pascalorg/editor) - 로컬 CLI와 MCP 도구를 갖춰 사람과 AI 에이전트가 같은 도면을 함께 편집하는 오픈소스 3D 건축 편집기(평면도·파라메트릭 설계·BIM, 별 2만 3천여 개, MIT, TypeScript)
+- [Peat](https://github.com/Zabaca/peat) - 니온의 서버리스 포스트그레스를 포크해 최신 PostgreSQL 위에서 유지하고 쿠버네티스 오퍼레이터를 더한 프로젝트(별 128개, Rust, Apache-2.0)
 - [PHP (php-src)](https://github.com/php/php-src) - PHP 언어 인터프리터의 공식 소스 저장소. PHP2Shell 보안 패치가 여기서 배포됐다(별 41,415개, C, BSD-3-Clause)
 - [rea](https://github.com/morluto/rea) - AI 에이전트를 붙여 앱 동작부터 네이티브 바이너리까지 역분석하는 리버스 엔지니어링 도구
 - [reladraw](https://github.com/reladraw/reladraw) - 배치를 자동으로 정하지 않고 "무엇의 왼쪽 위", "A와 B 사이" 같은 관계 문장으로 위치를 직접 지정하는 텍스트 다이어그램 언어(Show HN 167포인트, Apache-2.0, TypeScript)
 - [releases](https://github.com/flaviocopes/releases) - 내가 배포하는 앱과 CLI 도구의 버전, GitHub 릴리스 이력, 다음 릴리스 변경 사항을 한 화면에 모아 보는 네이티브 맥 앱.
+- [rtk](https://github.com/rtk-ai/rtk) - 개발 명령의 터미널 출력을 줄여 AI 코딩 도구의 토큰 사용량을 60~90% 아껴 주는 CLI 프록시(별 약 8만 8천 개, Rust, Apache-2.0)
 - [Scrapling](https://github.com/D4Vinci/Scrapling) - 웹페이지 한 장부터 사이트 전체 크롤링까지 한 도구로 처리하는 파이썬 웹 스크래핑 프레임워크. 페이지 구조가 바뀌어도 요소를 다시 찾아내는 적응형 선택 기능 제공
 - [screenshot-to-code](https://github.com/abi/screenshot-to-code) - 웹페이지나 디자인 시안을 화면 캡처해 넣으면 바로 손볼 수 있는 HTML/Tailwind·React·Vue 코드로 바꿔 주는 도구
 - [sofka](https://github.com/nklmilojevic/sofka) - 쿠버네티스를 터미널에서 다루는 TUI를 러스트로 새로 만든 도구. kube-rs와 ratatui 위에서 처음부터 비동기로 설계해 k9s 대안을 지향한다(별 810개, Apache-2.0)

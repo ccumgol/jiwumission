@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — 🤖 인공지능 및 에이전트"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구 분야의 오픈소스 리포지터리 167개 목록입니다."
-description: "코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구 분야의 오픈소스 리포지터리 167개 목록입니다."
+summary: "코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구 분야의 오픈소스 리포지터리 168개 목록입니다."
+description: "코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구 분야의 오픈소스 리포지터리 168개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,7 +12,7 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구. 현재 **167개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구. 현재 **168개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### 🤖 인공지능 및 에이전트 (AI & Agents)
 
@@ -114,6 +114,7 @@ comments: false
 - [Obsidian Skills](https://github.com/obsidianmd/obsidian-skills) - 옵시디언 공식 AI 에이전트 스킬 모음. 옵시디언 CLI와 마크다운·Bases·JSON Canvas 형식을 에이전트가 다루게 함(별 52,592개, Shell, MIT)
 - [Octop](https://github.com/TencentCloud/Octop) - 텐센트클라우드가 공개한 자체 호스팅형 AI 어시스턴트. 다중 사용자·다중 에이전트를 지원해 서버 한 대로 팀 전체가 각자 계정으로 쓸 수 있다(별 7,718개, Python, MIT)
 - [OfficeCLI](https://github.com/iOfficeAI/OfficeCLI) - AI 에이전트가 Word·Excel·PowerPoint를 읽고 편집·자동화하는 단일 바이너리 오픈소스 오피스 스위트
+- [Oil Motion](https://github.com/oil-oil/oil-motion) - 클로드 코드·코덱스에서 스크롤과 마우스를 따라 움직이는 웹 애니메이션을 만들어 주는 스킬(별 약 3천 개, Python, MIT)
 - [Ollama](https://github.com/ollama/ollama) - 개인 PC에서 다양한 최신 LLM을 손쉽게 실행하는 도구
 - [oMLX](https://github.com/jundot/omlx) - KV 캐시를 메모리(핫)와 SSD(콜드) 두 계층에 유지해 컨텍스트가 바뀌어도 지난 맥락을 재사용하는 애플 실리콘용 로컬 LLM 추론 서버(맥 메뉴 막대 관리, LLM·VLM·OCR·임베딩·리랭커 지원)
 - [Omnara](https://github.com/omnara-ai/omnara) - 클로드 매니지드 에이전트나 오픈AI 에이전트 API 대신 내 서버에서 직접 돌릴 수 있는 오픈소스 에이전트 운영 플랫폼(별 3,175개, Apache-2.0, Go)
