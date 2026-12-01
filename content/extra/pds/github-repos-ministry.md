@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — ⛪ 기독교 사역 및 비영리"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "교회 관리, 예배·찬양 송출, 성경 도구, 후원·자원봉사 등 비영리 행정 분야의 오픈소스 리포지터리 105개 목록입니다."
-description: "교회 관리, 예배·찬양 송출, 성경 도구, 후원·자원봉사 등 비영리 행정 분야의 오픈소스 리포지터리 105개 목록입니다."
+summary: "교회 관리, 예배·찬양 송출, 성경 도구, 후원·자원봉사 등 비영리 행정 분야의 오픈소스 리포지터리 106개 목록입니다."
+description: "교회 관리, 예배·찬양 송출, 성경 도구, 후원·자원봉사 등 비영리 행정 분야의 오픈소스 리포지터리 106개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,12 +12,13 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-교회 관리, 예배·찬양 송출, 성경 도구, 후원·자원봉사 등 비영리 행정. 현재 **105개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+교회 관리, 예배·찬양 송출, 성경 도구, 후원·자원봉사 등 비영리 행정. 현재 **106개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### ⛪ 기독교 사역 및 비영리 (Ministry & Non-Profit)
 
 - [A Bíblia Digital](https://github.com/omarciovsena/abibliadigital) - 여러 역본의 성경 본문을 JSON으로 내려주는 무료 RESTful 성경 API. 자체 서버에 올려 교회 홈페이지의 오늘의 말씀, 주보·안내 화면의 구절 표시를 사용량 제한 없이 붙일 수 있다(별 1,003개, BSD-2-Clause)
 - [AndBible](https://github.com/AndBible/and-bible) - 인터넷 없이도 여러 역본을 볼 수 있는 안드로이드 성경 공부 앱
+- [Asymmetric.al Core](https://github.com/Asymmetric-al/core) - 선교사 파송 단체용 후원금·후원자 CRM·선교사 모금·웹사이트 통합 운영 플랫폼(별 354, TypeScript, AGPL-3.0)
 - [B1Admin](https://github.com/ChurchApps/B1Admin) - 교인 관리·소그룹·출석·온라인 헌금·셀프 체크인·홈페이지 빌더를 하나로 묶은 자체 호스팅 가능한 오픈소스 교회관리시스템(Planning Center 대안)
 - [B1App](https://github.com/ChurchApps/B1App) - 코딩 없이 교회 홈페이지를 만들고 같은 내용을 교인용 모바일 앱으로 내보내는 오픈소스 교회 웹사이트 빌더. 설교 영상·주보·헌금 안내·소그룹 정보를 한 곳에서 관리한다(별 28개, MIT, TypeScript)
 - [B1Mobile](https://github.com/ChurchApps/B1Mobile) - 무료 교회 플랫폼 B1.church의 모바일 앱. 성도가 휴대폰으로 온라인 헌금·체크인·예배 중계·주소록을 이용(별 12개, TypeScript, MIT)
