@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — 💻 개발 도구 및 가상화"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "에디터·CI·컨테이너·가상화 등 개발자용 도구 분야의 오픈소스 리포지터리 76개 목록입니다."
-description: "에디터·CI·컨테이너·가상화 등 개발자용 도구 분야의 오픈소스 리포지터리 76개 목록입니다."
+summary: "에디터·CI·컨테이너·가상화 등 개발자용 도구 분야의 오픈소스 리포지터리 77개 목록입니다."
+description: "에디터·CI·컨테이너·가상화 등 개발자용 도구 분야의 오픈소스 리포지터리 77개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,7 +12,7 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-에디터·CI·컨테이너·가상화 등 개발자용 도구. 현재 **76개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+에디터·CI·컨테이너·가상화 등 개발자용 도구. 현재 **77개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### 💻 개발 도구 및 가상화 (Dev Tools & Virtualization)
 
@@ -86,6 +86,7 @@ comments: false
 - [Toast](https://github.com/paradise-runner/toast) - 설정을 손보지 않아도 기본값 그대로 쓸 만하게 만든 터미널 내장형 통합개발환경(2026년 9월 11일 Show HN 73점·댓글 86개, Go)
 - [treepeat](https://github.com/dsummersl/treepeat) - 트리시터로 소스 코드를 구문 트리 단위로 비교해 중복·유사 코드를 찾아내는 도구. 변수명만 바꿔 복사한 코드도 구조로 잡아낸다(별 85개, Python, Apache-2.0)
 - [Type-C](https://github.com/stass/type-c) - C11에 variant·match·구분 타입·제네릭·값 기반 오류 처리를 더한 언어, 읽을 수 있는 C로 바꿔 기존 C 컴파일러에 넘기므로 파일 하나씩 옮겨 갈 수 있음(별 22개, OCaml, BSD-2-Clause)
+- [unkernel](https://github.com/pithings/unkernel) - 진짜 리눅스 커널을 웹어셈블리로 컴파일해 브라우저 탭에서 1초 안에 부팅하는 프로젝트(별 4,876개, TypeScript, GPL-2.0)
 - [Whiteboard](https://github.com/devdotfast/whiteboard) - 사람과 AI 에이전트가 같은 캔버스에서 소프트웨어 설계를 함께 하는 오픈소스 IDE. Rust로 만든 AST 인식 diff 뷰어로 구조 변경을 의미 단위로 보여 주고 다이어그램과 코드를 연결하며 설계 결정을 기록으로 남긴다(별 1,888개, MIT)
 - [Worktrunk](https://github.com/max-sixty/worktrunk) - Git 워크트리를 쉽게 관리해 여러 AI 코딩 에이전트를 브랜치별로 동시에 돌리고 `wt merge` 한 번으로 합치는 Rust CLI
 - [Woxi](https://github.com/ad-si/Woxi) - 러스트로 작성한 오픈소스 Wolfram Language(매스매티카) 인터프리터. GUI·CLI·주피터 커널·WASM으로 쓸 수 있고 시작 시간이 밀리초 단위
