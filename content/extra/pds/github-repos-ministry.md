@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — ⛪ 기독교 사역 및 비영리"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "교회 관리, 예배·찬양 송출, 성경 도구, 후원·자원봉사 등 비영리 행정 분야의 오픈소스 리포지터리 106개 목록입니다."
-description: "교회 관리, 예배·찬양 송출, 성경 도구, 후원·자원봉사 등 비영리 행정 분야의 오픈소스 리포지터리 106개 목록입니다."
+summary: "교회 관리, 예배·찬양 송출, 성경 도구, 후원·자원봉사 등 비영리 행정 분야의 오픈소스 리포지터리 107개 목록입니다."
+description: "교회 관리, 예배·찬양 송출, 성경 도구, 후원·자원봉사 등 비영리 행정 분야의 오픈소스 리포지터리 107개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,7 +12,7 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-교회 관리, 예배·찬양 송출, 성경 도구, 후원·자원봉사 등 비영리 행정. 현재 **106개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+교회 관리, 예배·찬양 송출, 성경 도구, 후원·자원봉사 등 비영리 행정. 현재 **107개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### ⛪ 기독교 사역 및 비영리 (Ministry & Non-Profit)
 
@@ -100,6 +100,7 @@ comments: false
 - [OuDedetai](https://github.com/FaithLife-Community/OuDedetai) - 페이스라이프의 로고스(Logos)·버범(Verbum) 성경 연구 프로그램을 리눅스에서 Wine으로 설치하고 관리해 주는 파이썬 도구. 윈도우·맥만 공식 지원하는 로고스를, 오래된 노트북에 리눅스를 깔아 쓰는 교회나 선교지에서도 이미 산 장서 그대로 열 수 있게 해 준다(별 147개, MIT)
 - [phyto](https://github.com/studio-liturgy/acts2-phyto) - 가정교회 등 작은 예배 모임용 무료 찬양·말씀 송출 도구. 찬양 약 3,000곡 오프라인 검색, 반주자 전용 코드 표시·전조, 웹(phyto.live)에서 바로 사용(별 15개, TypeScript, GPL-3.0)
 - [Praisenter](https://github.com/praisenter/praisenter) - 성경 구절·찬양 가사·공지 슬라이드를 프로젝터나 보조 화면으로 송출하는 무료 오픈소스 교회 프레젠테이션 프로그램(다중 화면·이중언어 병행 표시·워크스페이스 분리, Java/JavaFX, BSD-3-Clause)
+- [PrimeBible for OBS](https://github.com/primebible/primebible-for-obs) - OBS 예배 생중계에 성경 구절을 띄우는 오버레이, 웹 대시보드·휴대폰 리모컨·강단 화면 지원(별 4, JavaScript, MIT)
 - [ProDeck](https://github.com/whiteoakmedia/prodeck) - ProPresenter와 Planning Center를 묶어 대시보드·봉사자 호출·콘솔 상태를 보여 주는 교회 방송실 제어 앱(TypeScript, MIT)
 - [Project Zoe](https://github.com/kanzucodefoundation/project-zoe-client) - 사람과 관계를 중심에 둔 교회 관계 관리 시스템(RMS). 교인·관계·조직 정보를 한곳에서 관리하며 화면과 서버를 함께 설치해 쓴다(별 10개, TypeScript, Apache-2.0)
 - [Quelea](https://github.com/quelea-projection/Quelea) - 찬양 가사·성경 구절·미디어를 한 순서지로 묶어 송출하는 교회 예배용 오픈소스 프로젝션 소프트웨어(스테이지 뷰·다중 모니터 지원)
