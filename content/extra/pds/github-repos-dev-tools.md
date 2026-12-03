@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — 💻 개발 도구 및 가상화"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "에디터·CI·컨테이너·가상화 등 개발자용 도구 분야의 오픈소스 리포지터리 78개 목록입니다."
-description: "에디터·CI·컨테이너·가상화 등 개발자용 도구 분야의 오픈소스 리포지터리 78개 목록입니다."
+summary: "에디터·CI·컨테이너·가상화 등 개발자용 도구 분야의 오픈소스 리포지터리 79개 목록입니다."
+description: "에디터·CI·컨테이너·가상화 등 개발자용 도구 분야의 오픈소스 리포지터리 79개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,7 +12,7 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-에디터·CI·컨테이너·가상화 등 개발자용 도구. 현재 **78개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+에디터·CI·컨테이너·가상화 등 개발자용 도구. 현재 **79개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### 💻 개발 도구 및 가상화 (Dev Tools & Virtualization)
 
@@ -57,6 +57,7 @@ comments: false
 - [LuaCAD](https://github.com/ad-si/LuaCAD) - Lua 스크립트로 파라메트릭 2D·3D CAD 모델을 작성해 3MF·STL·OBJ 등으로 내보내는 도구(Rust 엔진에 Lua 5.4 임베드, CLI·데스크톱 앱·WASM 플레이그라운드, BOSL2 완전 지원)
 - [mador](https://github.com/marsbos/mador) - 80줄 프록시 상태 튜플로 아무 DOM 요소나 반응형으로 만드는 초경량 라이브러리
 - [Maven](https://github.com/apache/maven) - 자바 생태계의 표준 빌드·의존성 관리 도구인 아파치 메이븐의 코어 저장소
+- [misa77](https://github.com/welcome-to-the-sunny-side/misa77) - 압축 해제 속도를 최우선으로 한 압축 라이브러리, zstd보다 최대 3배 빠른 해제와 더 나은 압축률(별 395, C++, MIT)
 - [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) - 코딩 에이전트가 낡은 자바스크립트 대신 최신 웹 표준 기능을 쓰도록 이끄는 스킬 모음. 크롬·엣지·파이어폭스·MDN 팀 공동 관리(별 3,134개, Apache-2.0)
 - [MuJoCo](https://github.com/google-deepmind/mujoco) - 관절과 접촉이 있는 로봇의 움직임을 정밀하게 계산하는 구글 딥마인드의 범용 물리 시뮬레이터. 로봇 연구·강화학습에 널리 쓰임(별 17,759개, C++, Apache-2.0)
 - [office365_flake](https://github.com/Tombert/office365_flake) - 가상머신 없이 Wine으로 리눅스에서 Microsoft Office 365를 실행하는 Nix Flake와 스크립트 모음
