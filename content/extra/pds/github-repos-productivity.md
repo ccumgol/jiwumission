@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — 📅 생산성 및 노트"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "노트·할 일·일정·가계부 등 개인 생산성 도구 분야의 오픈소스 리포지터리 63개 목록입니다."
-description: "노트·할 일·일정·가계부 등 개인 생산성 도구 분야의 오픈소스 리포지터리 63개 목록입니다."
+summary: "노트·할 일·일정·가계부 등 개인 생산성 도구 분야의 오픈소스 리포지터리 64개 목록입니다."
+description: "노트·할 일·일정·가계부 등 개인 생산성 도구 분야의 오픈소스 리포지터리 64개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,7 +12,7 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-노트·할 일·일정·가계부 등 개인 생산성 도구. 현재 **63개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+노트·할 일·일정·가계부 등 개인 생산성 도구. 현재 **64개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### 📅 생산성 및 노트 (Productivity & Notes)
 
@@ -69,6 +69,7 @@ comments: false
 - [Table Habit](https://github.com/FriesI23/mhabit) - 작은 습관을 매일 체크하고 점수·성장 그래프로 보여 주는 광고·계정 없는 오프라인 우선 습관 추적 앱, PC·모바일 지원과 WebDAV 동기화(별 1,685개, Dart/Flutter, Apache-2.0)
 - [Tasks.org](https://github.com/tasks/tasks) - 안드로이드용 오픈소스 할 일 관리 앱, 반복·하위 작업·위치 알림을 지원하고 구글 태스크·CalDAV·넥스트클라우드와 동기화, 광고·추적 없음(별 5,796개, Kotlin, GPL-3.0)
 - [TeXbrain](https://github.com/swimmingbrain/texbrain) - pdfTeX를 웹어셈블리로 컴파일해 브라우저 안에서 그대로 돌리는 자유 소프트웨어 LaTeX 편집기. 실시간 미리보기·공동 편집·git 연동을 갖췄고 계정·쿠키·텔레메트리 없이 오프라인으로도 작동하며, File System Access API로 로컬 폴더를 직접 읽고 쓴다
+- [TimeScribe](https://github.com/WINBIGFOX/TimeScribe) - 맥·윈도용 무료 근무 시간 기록 앱, 가입·클라우드 없이 프로젝트별 시급 계산과 PDF·엑셀 내보내기(별 947, GPL-3.0)
 - [Trilium Notes](https://github.com/TriliumNext/Trilium) - 노트를 무한히 깊은 트리로 정리하고 한 노트를 여러 위치에 복제(cloning)해 둘 수 있는 개인 지식베이스 앱. WYSIWYG 편집기·전문 검색·노트 버전 관리·노트별 암호화·Excalidraw 스케치·마인드맵·지도 노트 지원, 윈도우/맥/리눅스 실행 파일만으로 서버 없이 사용 가능(AGPL-3.0)
 - [Tudo](https://github.com/jolleyDesign/tudo) - 빠르고 로컬에서 동작하는 TUI 할 일/노트 관리 앱
 - [Twenty](https://github.com/twentyhq/twenty) - 세일즈포스를 대체하는 오픈소스 CRM. 교인·후원자 명부 관리에도 쓸 수 있다(별 59,571개, TypeScript)
