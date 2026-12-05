@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — 🛠️ 시스템 및 유틸리티"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "운영체제 도구, 파일·미디어 변환, 작은 실용 유틸리티 분야의 오픈소스 리포지터리 35개 목록입니다."
-description: "운영체제 도구, 파일·미디어 변환, 작은 실용 유틸리티 분야의 오픈소스 리포지터리 35개 목록입니다."
+summary: "운영체제 도구, 파일·미디어 변환, 작은 실용 유틸리티 분야의 오픈소스 리포지터리 36개 목록입니다."
+description: "운영체제 도구, 파일·미디어 변환, 작은 실용 유틸리티 분야의 오픈소스 리포지터리 36개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,7 +12,7 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-운영체제 도구, 파일·미디어 변환, 작은 실용 유틸리티. 현재 **35개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+운영체제 도구, 파일·미디어 변환, 작은 실용 유틸리티. 현재 **36개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### 🛠️ 시스템 및 유틸리티 (System & Utilities)
 
@@ -35,6 +35,7 @@ comments: false
 - [MarkItDown](https://github.com/microsoft/markitdown) - PDF/오피스 문서 등을 마크다운 포맷으로 변환해주는 도구
 - [NautilusTrader](https://github.com/nautechsystems/nautilus_trader) - 결정론적 이벤트 기반 아키텍처를 갖춘 프로덕션급 러스트 네이티브 알고리즘 트레이딩 엔진(나노초 해상도 백테스트, 연구용 전략 코드를 그대로 실전 배포, LGPL-3.0)
 - [nginx/nginx](https://github.com/nginx/nginx) - 전 세계 웹 서버·리버스 프록시의 표준 격인 NGINX 공식 오픈소스 저장소(별 3만 4천 개, C, BSD-2-Clause)
+- [Nixorium](https://github.com/giovantenne/nixorium) - 인터넷 없이 마스터 PC 하나로 여러 대의 NixOS 실습실 PC를 네트워크 부팅·설치·관리하는 도구(Go, MIT)
 - [npunlock](https://github.com/hsfzxjy/npunlock) - 인텔 코어 울트라 칩의 NPU에서 벤더 런타임을 거치지 않고 직접 커스텀 C 커널을 작성·실행하게 해 주는 저수준 도구(Show HN 63점, Apache-2.0, C)
 - [nvdriver](https://github.com/QuixiAI/nvdriver) - 러스트로 새로 짠 오픈소스 엔비디아 GPU 리눅스 커널 드라이버, 공식 드라이버의 소프트웨어 제한 해제(별 4천, Rust, MIT)
 - [Oink](https://github.com/oinkvm/oink) - 맥·윈도우 컴퓨터 여러 대를 키보드·마우스 한 벌로 오가며 쓰고 클립보드·파일 끌어다 놓기·소리까지 공유하는 P2P 소프트웨어 KVM. 통신은 기본 암호화(별 2,018개, Rust, GPL-3.0)
