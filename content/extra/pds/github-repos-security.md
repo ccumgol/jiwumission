@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — 🛡️ 보안"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "보안 점검, 프라이버시 보호, 취약점 분석 도구 분야의 오픈소스 리포지터리 25개 목록입니다."
-description: "보안 점검, 프라이버시 보호, 취약점 분석 도구 분야의 오픈소스 리포지터리 25개 목록입니다."
+summary: "보안 점검, 프라이버시 보호, 취약점 분석 도구 분야의 오픈소스 리포지터리 26개 목록입니다."
+description: "보안 점검, 프라이버시 보호, 취약점 분석 도구 분야의 오픈소스 리포지터리 26개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,7 +12,7 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-보안 점검, 프라이버시 보호, 취약점 분석 도구. 현재 **25개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+보안 점검, 프라이버시 보호, 취약점 분석 도구. 현재 **26개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### 🛡️ 보안 (Security)
 
@@ -25,6 +25,7 @@ comments: false
 - [Helium](https://github.com/imputnet/helium) - 텔레메트리와 구글 연동을 걷어내고 광고·추적 차단을 기본으로 켠 "비공개·빠른·정직한" 크로미엄 기반 웹 브라우저(별 2만여 개, GPL-3.0, C++)
 - [Kairos](https://github.com/finic-ai/kairos) - 결제·송금 같은 금융 행동 이벤트를 실시간으로 받아 사기 여부와 위험도를 판단하는 오픈소스 리스크 의사결정 플랫폼(별 206개, TypeScript, Apache-2.0)
 - [mailflare-extension](https://github.com/Curetix/mailflare-extension) - 클라우드플레어 이메일 라우팅을 SimpleLogin·AnonAddy 같은 익명 메일 별칭 서비스처럼 쓰게 해 주는 브라우저 확장. 사이트마다 다른 주소를 만들고 스팸이 오면 그 별칭만 지운다(별 98개, TypeScript, MIT)
+- [microtun boot](https://github.com/microtun/microtun-boot) - ESP32·피코 2용 양자내성 서명(FN-DSA-512) 보안 부팅 로더, 러스트로 작성한 실험 단계 프로토타입(별 64개, Rust)
 - [Nightcrawler](https://github.com/garagehq/nightcrawler) - 스마트폰에서 완전 로컬로 구동되는 자율 침투 테스트 에이전트(2B 로컬 모델, 클라우드 불필요, MIT)
 - [OneCLI](https://github.com/onecli/onecli) - AI 에이전트에게 실제 API 키를 노출하지 않고 외부 서비스 접근만 허용하는 러스트 기반 오픈소스 자격증명 게이트웨이 겸 볼트
 - [OpenBao](https://github.com/openbao/openbao) - 비밀번호·인증서·API 키 같은 민감 정보를 한곳에서 보관하고 배포하는 오픈소스 시크릿 관리 시스템. 해시코프 볼트가 라이선스를 바꾼 뒤 갈라져 나온 커뮤니티 포크로, 리눅스 재단 산하에서 개발되고 OpenSSF에도 합류했다(별 8,182개, Go, MPL-2.0)
