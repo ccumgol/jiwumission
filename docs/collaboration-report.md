@@ -317,6 +317,9 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
   계획: content/class/computer-basic/에이전트*.md 7개, ai-study-guide ①편 1줄만 문장 단위 수정 → 빌드 → 커밋·푸시
   다음 단계: 파일 수정·빌드 확인 완료, 커밋·푸시는 사용자 승인 대기 (요청이 다른 세션에서 와서 자동 승인 안 됨)
 
+직전 작업: 구글 AI 연결하기 시리즈 주간 최신화 (2026-12-06 완료, Agent-WikiPedia)
+  — 12-06 점검(Gemini 4 Live·Live Translate, Meet 통역 전환·영상 요약, Gmail AI Inbox, Slides 덱 전체 편집, Argon 12-15 AI Studio 종료)을 원고·P-Wiki·Notion 5편에 반영. 사이트는 ②편 Gemini Live 문단 1문장(①③편은 변경 없음). hugo 빌드 확인. 주간 예약 작업의 사전 요청으로 커밋·푸시.
+
 직전 작업: 컴퓨터 기초 시즌 6·8 02편 글 발행 (2026-11-25 완료, Agent-CBV)
   — 유튜브 공개(M1oXj-qIMns · tRHeRoY3e7U) 뒤 노션 두 글 맨 위에 영상 블록, Obsidian_status=Ready → nobsync --vault content로 class/computer-basic에 2편+썸네일 생성(노션 Done). pnpm run build 확인. 사용자 요청(관제실 경유)으로 커밋·푸시.
 
