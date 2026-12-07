@@ -317,6 +317,9 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
   계획: content/class/computer-basic/에이전트*.md 7개, ai-study-guide ①편 1줄만 문장 단위 수정 → 빌드 → 커밋·푸시
   다음 단계: 파일 수정·빌드 확인 완료, 커밋·푸시는 사용자 승인 대기 (요청이 다른 세션에서 와서 자동 승인 안 됨)
 
+직전 작업: 구글 AI 연결하기 ①③편 날짜 표현 정리 (2026-12-06, Agent-WikiPedia)
+  — ①편: '11월 기준'→'11월 작성, 12월 6일 점검', 요금 확인일 12-06, 블랙프라이데이 문구 삭제, 프롬프트 '오늘 날짜 기준'. ③편: Workspace skills 순차 제공을 진행형으로. 원고·P-Wiki·Notion 5편(①③⑤⑧⑪)과 함께. hugo 빌드 확인, 사용자 요청으로 커밋·푸시.
+
 직전 작업: 구글 AI 연결하기 시리즈 주간 최신화 (2026-12-06 완료, Agent-WikiPedia)
   — 12-06 점검(Gemini 4 Live·Live Translate, Meet 통역 전환·영상 요약, Gmail AI Inbox, Slides 덱 전체 편집, Argon 12-15 AI Studio 종료)을 원고·P-Wiki·Notion 5편에 반영. 사이트는 ②편 Gemini Live 문단 1문장(①③편은 변경 없음). hugo 빌드 확인. 주간 예약 작업의 사전 요청으로 커밋·푸시.
 

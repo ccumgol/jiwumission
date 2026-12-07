@@ -2,7 +2,7 @@
 title: "구글 AI, 일하는 방식으로 연결하기 ③ Skills — 나만의 업무 비서"
 date: "2026-11-05T04:05:00.000Z"
 author: "Gihyun Park"
-lastmod: "2026-11-30"
+lastmod: "2026-12-06"
 summary: "구글 AI의 Skills는 기존 Gems를 대체하는 재사용 가능한 지시문 묶음으로, 개인·기관 계정에서 \"/\"로 호출해 다양한 업무에 활용할 수 있으며, 전환 일정과 사용 제한을 확인하고 지시문을 백업해 두는 것이 필요합니다."
 description: "구글 AI의 Skills는 기존 Gems를 대체하는 재사용 가능한 지시문 묶음으로, 개인·기관 계정에서 \"/\"로 호출해 다양한 업무에 활용할 수 있으며, 전환 일정과 사용 제한을 확인하고 지시문을 백업해 두는 것이 필요합니다."
 tags: ["잎새 59호"]
@@ -68,7 +68,7 @@ Skills는 **재사용 가능한 지시문 묶음**입니다. 비유하면 **새�
 | 대상 | 개인 계정 중심 | Workspace Business/Enterprise Starter·Standard·Plus, Google AI Pro for Education, AI Expanded Access |
 | 다른 AI 도구로 옮기기 | [SKILL.md](http://skill.md/) 표준을 쓰므로 다른 플랫폼 skill을 가져올 수 있음. 현재 가져오기는 **Mac 앱과 웹에서만** | Workspace 쪽 이식 방식은 확인하지 못함 |
 
-Workspace 쪽 일정도 알려 드립니다. 10월에 한 차례 지연된 뒤, Workspace Studio와 Workspace 앱(Gmail, Docs, Slides, Drive, Chat)의 skills가 Rapid Release 도메인은 2026-11-09부터, Scheduled Release 도메인은 2026-11-30부터 각각 최대 15일에 걸쳐 열립니다. Sheets와 Meet에서는 아직 쓸 수 없고, 지시문은 영어만 지원됩니다. 따라서 12월 중순 전까지 기관 계정에서 안 보여도 이상한 일이 아닙니다.
+Workspace 쪽 일정도 알려 드립니다. 10월에 한 차례 지연된 뒤, Workspace Studio와 Workspace 앱(Gmail, Docs, Slides, Drive, Chat)의 skills가 Rapid Release 도메인은 2026-11-09부터, Scheduled Release 도메인은 2026-11-30부터 각각 최대 15일에 걸쳐 열리고 있습니다(Rapid는 11월 말까지 마무리, Scheduled는 12월 중순까지). Sheets와 Meet에서는 아직 쓸 수 없고, 지시문은 영어만 지원됩니다. 따라서 12월 중순 전까지 기관 계정에서 안 보여도 이상한 일이 아닙니다.
 
 > 🏢 **기관 계정이라면**
 > 비영리 에디션이 Skills를 어디까지 포함하는지는 공식 안내에서 구체적 문구를 확인하지 못했습니다. 비영리 기관은 관리자 콘솔이나 Workspace Updates 블로그에서 직접 확인하세요. 공지된 확실한 사실은 비영리 에디션에서 Gems를 **2027년 3월 이전까지 계속 쓸 수 있다**는 점입니다.
