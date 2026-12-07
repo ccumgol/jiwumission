@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — 📅 생산성 및 노트"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "노트·할 일·일정·가계부 등 개인 생산성 도구 분야의 오픈소스 리포지터리 64개 목록입니다."
-description: "노트·할 일·일정·가계부 등 개인 생산성 도구 분야의 오픈소스 리포지터리 64개 목록입니다."
+summary: "노트·할 일·일정·가계부 등 개인 생산성 도구 분야의 오픈소스 리포지터리 65개 목록입니다."
+description: "노트·할 일·일정·가계부 등 개인 생산성 도구 분야의 오픈소스 리포지터리 65개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,7 +12,7 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-노트·할 일·일정·가계부 등 개인 생산성 도구. 현재 **64개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+노트·할 일·일정·가계부 등 개인 생산성 도구. 현재 **65개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### 📅 생산성 및 노트 (Productivity & Notes)
 
@@ -58,6 +58,7 @@ comments: false
 - [PaperPilot](https://github.com/KrushnaVardhanReddy/PaperPilot) - PDF 병합·분할·OCR·압축을 파일 업로드 없이 로컬에서 처리하는 순수 Rust 문서 도구. 브라우저(WASM)·데스크톱 앱·CLI·로컬 REST API·MCP 서버로 쓸 수 있어 클로드·코덱스에게 PDF 작업을 시킬 수 있다(별 약 680개, Apache-2.0)
 - [Plane](https://github.com/makeplane/plane) - 지라·리니어·먼데이·클릭업을 대체하는 자체 호스팅 오픈소스 프로젝트 관리 플랫폼(이슈·스프린트·칸반·문서·트리아지, 별 5만 9천여 개, AGPL-3.0, TypeScript)
 - [PLANKA](https://github.com/plankanban/planka) - 도커 한 번으로 띄우는 자체 호스팅 칸반 보드(트렐로 대안), 실시간 공동 편집·35개 언어 지원·약 80MB 램으로 구동
+- [Pomotroid](https://github.com/Splode/pomotroid) - 집중 기록 차트·52주 히트맵·테마 38종을 갖춘 윈도·맥·리눅스용 뽀모도로 타이머 앱(별 5,647개, Rust·Svelte, MIT)
 - [ppt-master](https://github.com/hugohe3/ppt-master) - 문서나 주제를 넣으면 이미지가 아니라 네이티브 도형·전환 효과·애니메이션으로 이뤄진 진짜 .pptx 파일을 만들어 주는 AI 발표자료 생성 도구. 데이터 기반 차트·표를 넣고 발표자 노트를 음성 내레이션으로 바꾸며 기존 템플릿도 그대로 적용한다(별 59,365개, MIT, Python)
 - [Presenton](https://github.com/presenton/presenton) - 문장 하나로 편집 가능한 파워포인트 발표 자료를 통째로 만들어 주는 오픈소스 AI 발표 자료 생성기 겸 API(감마·캔바 대안, 별 1만 1천여 개, Apache-2.0, TypeScript)
 - [Screenity](https://github.com/alyssaxuu/screenity) - 크롬에 설치해 쓰는 무료 화면 녹화 도구. 시간 제한 없이 녹화하고 화면에 글씨·화살표를 그리며, 가입 없이 영상이 내 컴퓨터에만 남음(별 18,996개, JavaScript, GPL-3.0)

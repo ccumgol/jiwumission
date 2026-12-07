@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — 💻 개발 도구 및 가상화"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "에디터·CI·컨테이너·가상화 등 개발자용 도구 분야의 오픈소스 리포지터리 81개 목록입니다."
-description: "에디터·CI·컨테이너·가상화 등 개발자용 도구 분야의 오픈소스 리포지터리 81개 목록입니다."
+summary: "에디터·CI·컨테이너·가상화 등 개발자용 도구 분야의 오픈소스 리포지터리 83개 목록입니다."
+description: "에디터·CI·컨테이너·가상화 등 개발자용 도구 분야의 오픈소스 리포지터리 83개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,7 +12,7 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-에디터·CI·컨테이너·가상화 등 개발자용 도구. 현재 **81개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+에디터·CI·컨테이너·가상화 등 개발자용 도구. 현재 **83개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### 💻 개발 도구 및 가상화 (Dev Tools & Virtualization)
 
@@ -48,6 +48,7 @@ comments: false
 - [Git-knife](https://github.com/TheRealYT/git-knife) - 커밋 메시지·작성자·author date·committer date를 스프레드시트처럼 일괄 편집하는 데스크톱 GUI(정규식 찾기·바꾸기 지원, 원래 tree를 재사용해 파일 내용은 변경하지 않음)
 - [gpty](https://github.com/godot-pty/gpty) - 게임 엔진 고닷(Godot)과 러스트로 만든 터미널 멀티플렉서 데스크톱 앱. AI 에이전트 세션을 여러 개 띄워 두고 쓰는 용도를 겨냥(57 star, GPL-3.0)
 - [Graphify](https://github.com/safishamsi/graphify) - 코드·SQL 스키마·스크립트·문서·논문·이미지·영상 폴더를 하나의 질의 가능한 지식 그래프로 바꿔주는 AI 코딩 어시스턴트 스킬
+- [GVX](https://github.com/gfire-sigs/gvx) - 가상 머신·커널 드라이버 없이 권한 없는 프로세스 하나에서 리눅스 컨테이너를 돌리는 gVisor 기반 도구, 맥·윈도·안드로이드 지원(별 180개, Go, Apache-2.0)
 - [Homebrew](https://github.com/Homebrew/brew) - 맥·리눅스에서 가장 널리 쓰이는 오픈소스 패키지 관리자. 7.0.0에서 네이티브 맥 GUI 앱(BrewUI), 내장 취약점 점검 `brew vulns`와 자체 보안 권고 DB, 리눅스 Landlock 샌드박스를 도입했다(별 4만 9천여 개, BSD-2-Clause, Ruby)
 - [k10s](https://github.com/p10node/k10s) - 마우스로 클릭해서 쓰는 쿠버네티스 터미널 UI. 즉시 검색·로그·파드 접속·포트 포워딩과 테마 7종, 상황을 이해하는 AI 도우미를 의존성 없는 Go 단일 바이너리로 제공한다(별 295개, Apache-2.0, Go)
 - [Kakehashi](https://github.com/wie-project/kakehashi) - JIT 없이 Mach-O를 로드하고 BSD 시스템콜을 번역해 리눅스 ARM64에서 macOS 바이너리를 실행하는 유저스페이스 변환 계층
@@ -67,6 +68,7 @@ comments: false
 - [open-compute](https://github.com/elliothux/open-compute) - KV·D1·R2·Durable Objects·큐·워크플로를 러스트 바이너리 하나에 담은 클라우드플레어 워커스 호환 자체 호스팅 런타임.
 - [openai/math](https://github.com/openai/math) - OpenAI 내부 모델이 미해결 수학 문제에 대해 만들어 낸 원고 719편과 그 일부의 린(Lean) 형식 증명을 372개 계열로 정리해 공개한 저장소(별 1만 2,009개, Lean, Apache-2.0)
 - [OpenSRE](https://github.com/Tracer-Cloud/opensre) - CI/CD가 실패하면 실패 기록을 읽고 원인을 추적해 고친 코드를 검토용으로 올려 주는 명령줄 AI 에이전트, 자체 서버·원하는 모델로 실행, 공개 알파(별 15,173개, Python, Apache-2.0)
+- [OpenUI](https://github.com/thesysdev/openui) - AI가 글 대신 버튼·표·카드 같은 화면을 바로 만들어 내게 하는 생성형 UI 오픈 표준·프레임워크, JSON보다 토큰 최대 67% 절약(별 20,540개, TypeScript, MIT)
 - [Parin](https://github.com/Kapendev/parin) - raylib과 고도(Godot) 사이의 빈자리를 노린, 단순함을 앞세운 2D 게임 엔진(별 127개, D, MIT)
 - [Pascal Editor](https://github.com/pascalorg/editor) - 로컬 CLI와 MCP 도구를 갖춰 사람과 AI 에이전트가 같은 도면을 함께 편집하는 오픈소스 3D 건축 편집기(평면도·파라메트릭 설계·BIM, 별 2만 3천여 개, MIT, TypeScript)
 - [Peat](https://github.com/Zabaca/peat) - 니온의 서버리스 포스트그레스를 포크해 최신 PostgreSQL 위에서 유지하고 쿠버네티스 오퍼레이터를 더한 프로젝트(별 128개, Rust, Apache-2.0)
