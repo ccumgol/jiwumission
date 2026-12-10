@@ -72,7 +72,7 @@ Hairline은 React 없이 함수형으로도 쓸 수 있어 Hugo와 잘 맞습니
 @lucasmarkes/hairline을 설치하고 Hugo에서 쓸 수 있게 해 줘.
 - assets/js/hairline.js에서 data-hairline 속성이 있는 요소를 찾아 그림을 붙여
 - Hugo js.Build로 묶고, 그림이 있는 페이지에서만 스크립트를 불러와
-- 마크다운에서 {{< hairline figure="terrain" label="..." >}} 처럼 쓰는 숏코드도 만들어
+- 마크다운에서 `{{</* hairline figure="terrain" label="..." */>}}` 처럼 쓰는 숏코드도 만들어
 - 색은 tokens.css 변수를 따르게
 - 움직임 줄이기(prefers-reduced-motion) 설정이면 멈추고, 그림마다 스크린리더용 설명을 달아
 기본 그림 33종 중 내 사이트 내용에 어울리는 것 3개를 추천해 줘.
@@ -191,7 +191,7 @@ Cloudflare Pages에는 이런 내장 폼이 없습니다. Cloudflare로 배포�
 | Hugo 테마 | 남이 만든 템플릿 묶음. 이 시리즈는 외부 테마 대신 Hallmark 시안으로 layouts/를 직접 만듭니다. |
 | Hugo Pipes | CSS와 JS 파일을 줄이고(minify) 이름에 지문(fingerprint)을 붙이는 Hugo 내장 처리 기능. |
 | archetype | 새 글을 만들 때 자동으로 채워지는 front matter 기본 틀. |
-| 숏코드(shortcode) | 마크다운 안에서 `{{< 이름 >}}` 형태로 쓰는 작은 부품. Hairline 그림을 글에 넣을 때 씁니다. |
+| 숏코드(shortcode) | 마크다운 안에서 `{{</* 이름 */>}}` 형태로 쓰는 작은 부품. Hairline 그림을 글에 넣을 때 씁니다. |
 | Hairline | 마우스에 반응하는 선화 일러스트 33종과 새 그림을 만드는 스킬. React 없이도 쓸 수 있습니다. |
 | Netlify Forms | Netlify에 배포한 사이트의 폼 제출을 대신 받아 모아 주고 메일로 알려 주는 기능. |
 | 허니팟(honeypot) | 사람 눈에는 안 보이고 스팸 로봇만 채우는 함정 칸. 스팸 제출을 걸러 냅니다. |

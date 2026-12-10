@@ -313,11 +313,12 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
 
 ### 현재 진행 중
 ```
-- [시작 2026-11-25 / Agent-WikiPedia] 시즌 4 에이전트 글 7편 "Gemini Spark" → Task 표기 수정 + 구글 AI ①편 Project Mariner 행 축약
-  계획: content/class/computer-basic/에이전트*.md 7개, ai-study-guide ①편 1줄만 문장 단위 수정 → 빌드 → 커밋·푸시
-  다음 단계: 파일 수정·빌드 확인 완료, 커밋·푸시는 사용자 승인 대기 (요청이 다른 세션에서 와서 자동 승인 안 됨)
+(없음)
 
-직전 작업: 구글 AI 연결하기 ①③편 날짜 표현 정리 (2026-12-06, Agent-WikiPedia)
+직전 작업: 구글 AI 연결하기 ①~④편 12-09 점검 반영 + 배포 실패 수정 (2026-12-09 완료, Agent-WikiPedia)
+  — Notion에 먼저 적용된 12-09 점검(Nano Banana 3, Carbon 출시일, Computer use·문자/이메일, Notebook 공식 한도 등)을 ①~④편에 문단 단위 반영(①5·②5·③1·④8곳+④ Nano Banana 3 한 줄, lastmod 2026-12-09). 12-07부터 CI 배포 3회 실패 원인이던 ssg 시즌2 5편의 본문 속 {{< hairline >}}·{{< 이름 >}} 예시를 {{</* */>}}로 이스케이프. 로컬 hugo 빌드 성공 확인 후 사용자 요청으로 커밋·푸시.
+이전 작업: 시즌 4 에이전트 글 "Gemini Spark" → Task 표기 + ①편 Mariner 행 (2026-11-25, Agent-WikiPedia) — 23:30 auto_push로 반영됨.
+이전 작업: 구글 AI 연결하기 ①③편 날짜 표현 정리 (2026-12-06, Agent-WikiPedia)
   — ①편: '11월 기준'→'11월 작성, 12월 6일 점검', 요금 확인일 12-06, 블랙프라이데이 문구 삭제, 프롬프트 '오늘 날짜 기준'. ③편: Workspace skills 순차 제공을 진행형으로. 원고·P-Wiki·Notion 5편(①③⑤⑧⑪)과 함께. hugo 빌드 확인, 사용자 요청으로 커밋·푸시.
 
 직전 작업: 구글 AI 연결하기 시리즈 주간 최신화 (2026-12-06 완료, Agent-WikiPedia)
