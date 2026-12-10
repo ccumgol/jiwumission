@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — ⛪ 기독교 사역 및 비영리"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "교회 관리, 예배·찬양 송출, 성경 도구, 후원·자원봉사 등 비영리 행정 분야의 오픈소스 리포지터리 112개 목록입니다."
-description: "교회 관리, 예배·찬양 송출, 성경 도구, 후원·자원봉사 등 비영리 행정 분야의 오픈소스 리포지터리 112개 목록입니다."
+summary: "교회 관리, 예배·찬양 송출, 성경 도구, 후원·자원봉사 등 비영리 행정 분야의 오픈소스 리포지터리 113개 목록입니다."
+description: "교회 관리, 예배·찬양 송출, 성경 도구, 후원·자원봉사 등 비영리 행정 분야의 오픈소스 리포지터리 113개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,7 +12,7 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-교회 관리, 예배·찬양 송출, 성경 도구, 후원·자원봉사 등 비영리 행정. 현재 **112개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+교회 관리, 예배·찬양 송출, 성경 도구, 후원·자원봉사 등 비영리 행정. 현재 **113개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### ⛪ 기독교 사역 및 비영리 (Ministry & Non-Profit)
 
@@ -97,6 +97,7 @@ comments: false
 - [Open Food Network](https://github.com/openfoodfoundation/openfoodnetwork) - 지역 농산물 온라인 장터, 농부·협동조합·푸드 허브가 각자 가게를 열고 주문·결제를 관리, 비영리 재단이 운영하며 2012년부터 관리(별 1,303개, Ruby, AGPL-3.0)
 - [open-bibles](https://github.com/seven1m/open-bibles) - 퍼블릭 도메인이거나 자유 라이선스인 성경 번역본을 OSIS·Zefania·USFX 표준 XML 형식으로 모아 둔 저장소.
 - [OpenBeam](https://github.com/tensorkithq/openbeam) - 설교 중 낭독되는 성경 구절을 실시간 음성 인식으로 찾아 송출 화면에 자동으로 띄워 주는 데스크톱 앱(90 star, TypeScript)
+- [OpenBible](https://github.com/schwegelbin/openbible2) - 소제목·주석 없이 성경 본문만 깔끔하게 읽는 무료 안드로이드 앱, 여러 번역본 다운로드·검색·화면 분할 지원(별 80개, Apache-2.0, Kotlin)
 - [OpenPetra](https://github.com/openpetra/openpetra) - 자선·선교단체의 후원자 관리, 기부 영수증, 복식부기 회계, 회원 연락처를 한 시스템에 묶은 오픈소스 행정 소프트웨어 CRM+ERP(다국가·다통화 지원, C#, GPL-3.0)
 - [OpenSignup](https://github.com/richshaw/OpenSignup) - 봉사 시간표·포트럭 분담·간식 당번·카풀을 칸 단위로 모집하는 광고 없는 오픈소스 신청표. 참가자 계정 불필요, 정원 자동 마감·전날 알림 메일, 도커로 자체 설치 가능(별 24개, TypeScript, AGPL-3.0)
 - [Oppia](https://github.com/oppia/oppia) - 학생이 틀리면 그 자리에서 되짚어 주는 대화형 레슨을 누구나 만들어 배포하는 비영리 무료 온라인 학습 플랫폼(오프라인 안드로이드 앱 제공, Apache-2.0)

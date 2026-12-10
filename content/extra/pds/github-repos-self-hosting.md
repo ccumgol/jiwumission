@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — 🏠 자체 호스팅 및 홈랩"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "직접 서버에 올려 쓰는 서비스와 홈랩 구성 도구 분야의 오픈소스 리포지터리 40개 목록입니다."
-description: "직접 서버에 올려 쓰는 서비스와 홈랩 구성 도구 분야의 오픈소스 리포지터리 40개 목록입니다."
+summary: "직접 서버에 올려 쓰는 서비스와 홈랩 구성 도구 분야의 오픈소스 리포지터리 41개 목록입니다."
+description: "직접 서버에 올려 쓰는 서비스와 홈랩 구성 도구 분야의 오픈소스 리포지터리 41개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,7 +12,7 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-직접 서버에 올려 쓰는 서비스와 홈랩 구성 도구. 현재 **40개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+직접 서버에 올려 쓰는 서비스와 홈랩 구성 도구. 현재 **41개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### 🏠 자체 호스팅 및 홈랩 (Self-Hosting & Homelab)
 
@@ -29,6 +29,7 @@ comments: false
 - [Halcyon Video](https://github.com/halcyon-video/halcyon-video) - 내 Jellyfin·Plex 라이브러리를 1990년대 비디오 대여점으로 바꿔 걸어 다니며 고르게 하는 셀프호스팅 앱(three.js, WebGL 없는 2.5D 모드로 라즈베리파이에서도 구동, GPL-3.0)
 - [HomeHub](https://github.com/surajverma/homehub) - 공유 메모·장보기 목록·집안일·가족 달력·가계부를 한 화면에 모은 가정용 자체 호스팅 대시보드(별 1,248개, Python, MIT)
 - [homelab-diagram](https://github.com/Goblinmine/homelab-diagram) - YAML 장비 목록으로 홈랩 네트워크 구성도(SVG/PNG)를 자동으로 그려 주는 파이썬 도구(별 1880개, MIT)
+- [HyScribe](https://github.com/hyscaler/HyScribe) - 기존 워드프레스 DB를 그대로 쓰며 PHP 없이 Rust로 사이트를 돌리는 워드프레스 대체 서버, 플러그인은 웹어셈블리 샌드박스(별 880개, Show HN, AGPL-3.0, Rust)
 - [KaraKeep](https://github.com/karakeep-app/karakeep) - 오프라인 요약/태그를 지원하는 무엇이든 저장 북마크 앱
 - [Keystone](https://github.com/seeARMS/keystone) - UniFi Protect 카메라의 AI 기능(자연어 영상 검색·이벤트 설명·얼굴·번호판 인식)을 집 컴퓨터와 로컬 모델로 대신 돌려 주는 무료 소프트웨어(별 1,316개, Python, Apache-2.0)
 - [Libre CMMS](https://github.com/BetterBiomed/libre-cmms) - 병원 의료 장비의 목록·작업 지시·정기 점검·교정 이력을 관리하는 자체 설치형 프로그램, 서버 한 대와 SQLite 파일 하나로 운영(별 2개, JavaScript, AGPL-3.0)

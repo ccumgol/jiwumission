@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — 💻 개발 도구 및 가상화"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "에디터·CI·컨테이너·가상화 등 개발자용 도구 분야의 오픈소스 리포지터리 83개 목록입니다."
-description: "에디터·CI·컨테이너·가상화 등 개발자용 도구 분야의 오픈소스 리포지터리 83개 목록입니다."
+summary: "에디터·CI·컨테이너·가상화 등 개발자용 도구 분야의 오픈소스 리포지터리 84개 목록입니다."
+description: "에디터·CI·컨테이너·가상화 등 개발자용 도구 분야의 오픈소스 리포지터리 84개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,7 +12,7 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-에디터·CI·컨테이너·가상화 등 개발자용 도구. 현재 **83개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+에디터·CI·컨테이너·가상화 등 개발자용 도구. 현재 **84개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### 💻 개발 도구 및 가상화 (Dev Tools & Virtualization)
 
@@ -47,6 +47,7 @@ comments: false
 - [git-ai](https://github.com/feder-cr/git-ai) - AI 에이전트를 위해 다시 설계한 Git. 에이전트가 코드를 고칠 때 작업을 격리하고 이력을 깔끔하게 남기도록 깃 위에 얹은 도구(별 1,784개, Go)
 - [Git-knife](https://github.com/TheRealYT/git-knife) - 커밋 메시지·작성자·author date·committer date를 스프레드시트처럼 일괄 편집하는 데스크톱 GUI(정규식 찾기·바꾸기 지원, 원래 tree를 재사용해 파일 내용은 변경하지 않음)
 - [gpty](https://github.com/godot-pty/gpty) - 게임 엔진 고닷(Godot)과 러스트로 만든 터미널 멀티플렉서 데스크톱 앱. AI 에이전트 세션을 여러 개 띄워 두고 쓰는 용도를 겨냥(57 star, GPL-3.0)
+- [GPUI](https://github.com/zed-industries/gpui) - 코드 편집기 Zed 팀이 만든 GPU 가속 Rust UI 프레임워크, 즉시 모드와 유지 모드를 함께 지원(별 4,487개, 트렌딩 일간, Rust)
 - [Graphify](https://github.com/safishamsi/graphify) - 코드·SQL 스키마·스크립트·문서·논문·이미지·영상 폴더를 하나의 질의 가능한 지식 그래프로 바꿔주는 AI 코딩 어시스턴트 스킬
 - [GVX](https://github.com/gfire-sigs/gvx) - 가상 머신·커널 드라이버 없이 권한 없는 프로세스 하나에서 리눅스 컨테이너를 돌리는 gVisor 기반 도구, 맥·윈도·안드로이드 지원(별 180개, Go, Apache-2.0)
 - [Homebrew](https://github.com/Homebrew/brew) - 맥·리눅스에서 가장 널리 쓰이는 오픈소스 패키지 관리자. 7.0.0에서 네이티브 맥 GUI 앱(BrewUI), 내장 취약점 점검 `brew vulns`와 자체 보안 권고 DB, 리눅스 Landlock 샌드박스를 도입했다(별 4만 9천여 개, BSD-2-Clause, Ruby)
