@@ -315,7 +315,9 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
 ```
 (없음)
 
-직전 작업: 구글 AI 연결하기 ③편 12-10 점검 반영 (2026-12-10 완료, Agent-WikiPedia)
+직전 작업: 구글 AI 연결하기 시리즈 주간 최신화 (2026-12-11 완료, Agent-WikiPedia)
+  — 12-11 점검(업무용 Gemini agent·minis 12-09, Gemini 앱 플러그인 12-10, Omni 1.1 Flash 중단 12-10, Search Live Gemini 4 Live)을 원고·P-Wiki·Notion 3편(③⑩⑪)에 반영. 사이트는 ③편 플러그인 절 추가, lastmod 2026-12-11. hugo 빌드 확인, 사용자 요청으로 커밋·푸시.
+이전 작업: 구글 AI 연결하기 ③편 12-10 점검 반영 (2026-12-10 완료, Agent-WikiPedia)
   — 공식 도움말 재확인: skill 첨부 형식(안 되는 것은 오디오·비디오·옛 .doc/.xls/.ppt·압축, .docx 등은 가능), "@" 바로가기, SKILL.md 파일·폴더·.zip 가져오기, Notebook 붙인 skill 공유 불가. ③편 7곳 + lastmod 2026-12-10, 본문의 잘못 자동 링크된 SKILL.md(http://skill.md/) 5곳 일반 글자로. 원고·P-Wiki·Notion과 함께. 작업마다 커밋·푸시 지시(12-03)에 따라 커밋·푸시.
 이전 작업: 구글 AI 연결하기 ①~④편 12-09 점검 반영 + 배포 실패 수정 (2026-12-09 완료, Agent-WikiPedia)
   — Notion에 먼저 적용된 12-09 점검(Nano Banana 3, Carbon 출시일, Computer use·문자/이메일, Notebook 공식 한도 등)을 ①~④편에 문단 단위 반영(①5·②5·③1·④8곳+④ Nano Banana 3 한 줄, lastmod 2026-12-09). 12-07부터 CI 배포 3회 실패 원인이던 ssg 시즌2 5편의 본문 속 {{< hairline >}}·{{< 이름 >}} 예시를 {{</* */>}}로 이스케이프. 로컬 hugo 빌드 성공 확인 후 사용자 요청으로 커밋·푸시.
