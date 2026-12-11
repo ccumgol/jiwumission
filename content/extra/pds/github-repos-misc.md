@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — 📦 기타 / 미분류"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "위 분류에 들어가지 않는 프로젝트 분야의 오픈소스 리포지터리 19개 목록입니다."
-description: "위 분류에 들어가지 않는 프로젝트 분야의 오픈소스 리포지터리 19개 목록입니다."
+summary: "위 분류에 들어가지 않는 프로젝트 분야의 오픈소스 리포지터리 20개 목록입니다."
+description: "위 분류에 들어가지 않는 프로젝트 분야의 오픈소스 리포지터리 20개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,7 +12,7 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-위 분류에 들어가지 않는 프로젝트. 현재 **19개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+위 분류에 들어가지 않는 프로젝트. 현재 **20개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### 📦 기타 / 미분류 (Uncategorized)
 
@@ -20,6 +20,7 @@ comments: false
 - [Build your own X](https://github.com/codecrafters-io/build-your-own-x) - 데이터베이스, 봇, 프로그래밍 언어 등 다양한 기술을 밑바닥부터 직접 만들어보는 튜토리얼 모음집 (GitHub 최상위 인기 리포지터리)
 - [click6067-ship-it/token-tv](https://github.com/click6067-ship-it/token-tv) - 약 5달러 알리익스프레스 시계를 Claude Code·Codex 사용량을 보여 주는 픽셀 펫으로 바꿔 주는 프로젝트(별 177개, Python, MIT)
 - [doomformer](https://github.com/mottopanikeiku/doomformer) - 정수 신경망을 고전 게임 DOOM의 맵으로 컴파일해 맵 속 장치가 계산하고 바닥 높이·조명이 값을 저장하는 실험(넘파이 결과와 오차 0으로 검증, MIT)
+- [Fluxer](https://github.com/fluxerapp/fluxer) - 친구·모임·커뮤니티용 무료 오픈소스 메신저·음성 채팅 앱, 디스코드 대안(별 11,596개, AGPL-3.0, TypeScript)
 - [Fugleramme](https://github.com/arnegiacomo/fugleramme) - 마이크로 들리는 새소리를 기기 안에서 판별해 그 새를 1800년대 조류 도감 그림으로 전자잉크 액자에 띄워주는 라즈베리파이 프로젝트(별 1,467개, MIT, Python)
 - [Fursoy](https://github.com/FURSOY/fursoy-cpu) - SystemVerilog로 처음부터 만든 64비트 비순차 실행 RISC-V 프로세서 설계. 시뮬레이션에서 리눅스 6.6을 부팅하며 CPU 구조 공부용으로 좋음(별 60개, 라이선스 확인 필요)
 - [Game-Anything](https://github.com/HKUDS/Game-Anything) - 알고리즘·음악 이론·법정 증거 같은 지식을 선택과 결과를 겪는 게임으로 바꿔 배우게 하는 학습 게임 프로젝트(별 4,645개, JavaScript, MIT)

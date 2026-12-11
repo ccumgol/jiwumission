@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — 💻 개발 도구 및 가상화"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "에디터·CI·컨테이너·가상화 등 개발자용 도구 분야의 오픈소스 리포지터리 84개 목록입니다."
-description: "에디터·CI·컨테이너·가상화 등 개발자용 도구 분야의 오픈소스 리포지터리 84개 목록입니다."
+summary: "에디터·CI·컨테이너·가상화 등 개발자용 도구 분야의 오픈소스 리포지터리 85개 목록입니다."
+description: "에디터·CI·컨테이너·가상화 등 개발자용 도구 분야의 오픈소스 리포지터리 85개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,12 +12,13 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-에디터·CI·컨테이너·가상화 등 개발자용 도구. 현재 **84개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+에디터·CI·컨테이너·가상화 등 개발자용 도구. 현재 **85개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### 💻 개발 도구 및 가상화 (Dev Tools & Virtualization)
 
 - [Actions Checkout](https://github.com/actions/checkout) - 거의 모든 CI 워크플로의 첫 단계로 쓰이는 GitHub Actions 공식 저장소 체크아웃 액션
 - [agent-git (Agit)](https://github.com/Einsia/agent-git) - Git의 커밋·브랜치 모델을 코드가 아니라 AI 에이전트와의 대화 세션에 적용한 버전 관리 도구(별 264개, Rust, MIT)
+- [Anneal](https://github.com/google/anneal) - 구글이 만든 Rust 프로그램 형식 검증 도구, 명세와 증명을 Lean 4로 검증해 unsafe 코드까지 점검(별 4,362개, HN 772점, Apache-2.0, Lean)
 - [Ansible](https://github.com/ansible/ansible) - 에이전트 설치 없이 SSH만으로 서버 배포·설정·네트워크·클라우드 관리를 자동화하는 IT 자동화 플랫폼
 - [AnyPS5](https://github.com/boykopovar/AnyPS5) - PS5용 실행 파일을 리눅스와 윈도우에서 돌아가게 자동 변환해 주는 도구
 - [app-store-compliance](https://github.com/mjmirza/app-store-compliance) - 앱스토어·구글 플레이 심사에서 자주 반려되는 이유 117가지와 해결 방법을 정리한 안내서 겸 제출 전 점검 도구(별 3,379개, Shell)

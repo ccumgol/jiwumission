@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — 🤖 인공지능 및 에이전트"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구 분야의 오픈소스 리포지터리 174개 목록입니다."
-description: "코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구 분야의 오픈소스 리포지터리 174개 목록입니다."
+summary: "코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구 분야의 오픈소스 리포지터리 175개 목록입니다."
+description: "코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구 분야의 오픈소스 리포지터리 175개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,7 +12,7 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구. 현재 **174개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구. 현재 **175개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### 🤖 인공지능 및 에이전트 (AI & Agents)
 
@@ -99,6 +99,7 @@ comments: false
 - [Juggler](https://github.com/juggler-ai/juggler) - JUCE 제작자가 만든, 터미널 대신 그래픽 환경에서 다루는 오픈소스 GUI 코딩 에이전트
 - [knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) - 문서 작성·표 다루기·자료 조사 등 지식 노동 업무를 AI가 거들도록 묶어 놓은 Claude Cowork용 오픈소스 플러그인 모음(별 2만 5천여 개, Apache-2.0, Python)
 - [Kronos](https://github.com/shiyu-coder/Kronos) - 주가 캔들 등 금융 시계열을 하나의 언어처럼 학습시킨 오픈소스 기반 모델(별 42,770개, MIT, Python)
+- [LangBot](https://github.com/langbot-app/LangBot) - AI 모델·Dify·n8n 워크플로를 디스코드·슬랙·텔레그램·위챗 등 메신저 봇으로 연결하는 플랫폼(별 23,002개, 트렌딩 일간 1위, Apache-2.0, Python)
 - [last30days-skill](https://github.com/mvanhorn/last30days-skill) - 주제를 주면 최근 30일간 레딧·X·유튜브·해커 뉴스 등의 실제 대화를 모아 근거와 함께 요약하는 AI 에이전트용 조사 스킬(별 70,771개, Python, MIT)
 - [Locally Uncensored](https://github.com/PurpleDoubleD/locally-uncensored) - 채팅·이미지와 영상 생성·코딩 에이전트를 한 앱에 모은 윈도·리눅스용 로컬 AI 스튜디오, 도커·터미널·클라우드 없이 실행(별 6,291개, TypeScript, AGPL-3.0)
 - [LoopForge](https://github.com/Tencent/LoopForge) - 코딩 에이전트(Claude Code·Codex 등)가 도커 샌드박스에서 일하고 사람 승인 단계를 둔 작업 흐름(LOOP)을 되풀이하는 텐센트의 자체 호스팅 작업 공간(별 6천, Go, MIT)

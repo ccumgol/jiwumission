@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — 📅 생산성 및 노트"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "노트·할 일·일정·가계부 등 개인 생산성 도구 분야의 오픈소스 리포지터리 67개 목록입니다."
-description: "노트·할 일·일정·가계부 등 개인 생산성 도구 분야의 오픈소스 리포지터리 67개 목록입니다."
+summary: "노트·할 일·일정·가계부 등 개인 생산성 도구 분야의 오픈소스 리포지터리 68개 목록입니다."
+description: "노트·할 일·일정·가계부 등 개인 생산성 도구 분야의 오픈소스 리포지터리 68개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,7 +12,7 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-노트·할 일·일정·가계부 등 개인 생산성 도구. 현재 **67개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+노트·할 일·일정·가계부 등 개인 생산성 도구. 현재 **68개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### 📅 생산성 및 노트 (Productivity & Notes)
 
@@ -68,6 +68,7 @@ comments: false
 - [SiYuan](https://github.com/siyuan-note/siyuan) - 노트를 블록 단위로 잘게 쪼개 서로 연결하는 프라이버시 우선 오픈소스 지식 워크스페이스. 데이터가 전부 로컬 마크다운으로 남고 윈도우·맥·리눅스·안드로이드·iOS 지원, 도커 자체 호스팅과 WebDAV·S3 동기화 가능(AGPL-3.0)
 - [Streak](https://github.com/InlitX/streak) - 한 번 눌러 기록하는 광고 없는 습관 기록 앱, 인터넷 없이 내 기기에만 저장하며 안드로이드·윈도우·리눅스 지원(별 1,238개, Dart, GPL-3.0)
 - [Super Productivity](https://github.com/johannesjo/super-productivity) - 할 일 관리·시간 추적·타임박싱을 한 화면에 묶은, 계정 없이 바로 쓰는 MIT 라이선스 개인 생산성 앱
+- [Super Productivity](https://github.com/super-productivity/super-productivity) - 할 일·시간 기록·하루 계획을 한 앱에 담은 오프라인 우선 생산성 도구, 뽀모도로·칸반 지원(별 24,546개, MIT, TypeScript)
 - [Sure](https://github.com/we-promise/sure) - 계좌·지출·순자산을 한곳에서 관리하는 오픈소스 개인 재무 앱. Maybe Finance의 커뮤니티 포크(Ruby, AGPL-3.0)
 - [Table Habit](https://github.com/FriesI23/mhabit) - 작은 습관을 매일 체크하고 점수·성장 그래프로 보여 주는 광고·계정 없는 오프라인 우선 습관 추적 앱, PC·모바일 지원과 WebDAV 동기화(별 1,685개, Dart/Flutter, Apache-2.0)
 - [Tasks.org](https://github.com/tasks/tasks) - 안드로이드용 오픈소스 할 일 관리 앱, 반복·하위 작업·위치 알림을 지원하고 구글 태스크·CalDAV·넥스트클라우드와 동기화, 광고·추적 없음(별 5,796개, Kotlin, GPL-3.0)
