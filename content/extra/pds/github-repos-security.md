@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — 🛡️ 보안"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "보안 점검, 프라이버시 보호, 취약점 분석 도구 분야의 오픈소스 리포지터리 27개 목록입니다."
-description: "보안 점검, 프라이버시 보호, 취약점 분석 도구 분야의 오픈소스 리포지터리 27개 목록입니다."
+summary: "보안 점검, 프라이버시 보호, 취약점 분석 도구 분야의 오픈소스 리포지터리 28개 목록입니다."
+description: "보안 점검, 프라이버시 보호, 취약점 분석 도구 분야의 오픈소스 리포지터리 28개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,10 +12,11 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-보안 점검, 프라이버시 보호, 취약점 분석 도구. 현재 **27개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+보안 점검, 프라이버시 보호, 취약점 분석 도구. 현재 **28개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### 🛡️ 보안 (Security)
 
+- [ARTEX](https://github.com/BaaRai/ARTEX) - 자체 서버에 설치해 쓰는 AI 자동 모의 해킹(침투 테스트) 시스템, 모델을 골라 연결하고 근거가 붙은 취약점 보고서 생성(별 39,163개, 트렌딩 일간, AGPL-3.0, Go)
 - [Bumblebee](https://github.com/perplexityai/bumblebee) - 코드를 실행하지 않고 디스크 위 패키지·MCP 설정·에디터/브라우저 확장 메타데이터만 읽어 알려진 공급망 침해 노출 여부를 대조하는 읽기 전용 스캐너(Go 단일 정적 바이너리, 의존성 0, Apache 2.0, 퍼플렉시티)
 - [Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) - 버그 바운티·허가받은 모의 침투용 클로드 코드 스킬 묶음. 스킬 82개·명령 15개와 공개 취약점 보고서 681건에서 뽑은 패턴을 24개 취약점 유형으로 정리(별 11,321개, Python, MIT)
 - [Codex Security](https://github.com/openai/codex-security) - 코드의 보안 취약점을 찾고 검증하고 고치는 것까지 돕는 오픈AI의 명령줄 도구·TypeScript SDK(별 12,383개, TypeScript, Apache-2.0)
