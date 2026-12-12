@@ -315,7 +315,9 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
 ```
 (없음)
 
-직전 작업: 구글 AI 연결하기 시리즈 주간 최신화 (2026-12-11 완료, Agent-WikiPedia)
+직전 작업: 구글 AI 연결하기 ①④편 12-11 추가 점검 (2026-12-11 밤 완료, Agent-WikiPedia)
+  — ④편: 스튜디오 만화(12-08), 노트북 채팅 Gemini 4 업그레이드·웹 검색 끄기(12-09), 워터마크(한국 자동 표시) 추가. ①편: 연결 앱 70개 이상(12-10). lastmod 2026-12-11. 원고·P-Wiki·Notion과 함께. hugo 빌드 확인, 사용자 요청으로 커밋·푸시.
+이전 작업: 구글 AI 연결하기 시리즈 주간 최신화 (2026-12-11 완료, Agent-WikiPedia)
   — 12-11 점검(업무용 Gemini agent·minis 12-09, Gemini 앱 플러그인 12-10, Omni 1.1 Flash 중단 12-10, Search Live Gemini 4 Live)을 원고·P-Wiki·Notion 3편(③⑩⑪)에 반영. 사이트는 ③편 플러그인 절 추가, lastmod 2026-12-11. hugo 빌드 확인, 사용자 요청으로 커밋·푸시.
 이전 작업: 구글 AI 연결하기 ③편 12-10 점검 반영 (2026-12-10 완료, Agent-WikiPedia)
   — 공식 도움말 재확인: skill 첨부 형식(안 되는 것은 오디오·비디오·옛 .doc/.xls/.ppt·압축, .docx 등은 가능), "@" 바로가기, SKILL.md 파일·폴더·.zip 가져오기, Notebook 붙인 skill 공유 불가. ③편 7곳 + lastmod 2026-12-10, 본문의 잘못 자동 링크된 SKILL.md(http://skill.md/) 5곳 일반 글자로. 원고·P-Wiki·Notion과 함께. 작업마다 커밋·푸시 지시(12-03)에 따라 커밋·푸시.
