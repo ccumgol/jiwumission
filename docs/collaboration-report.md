@@ -200,7 +200,7 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
 
 | 항목 | 상태 | 비고 |
 |---|---|---|
-| **Hugo 판 어긋남** | 🔴 **확인 필요** | 로컬 **0.164.0** · CI(`deploy-cloudflare.yml`) **0.158.0** · README 표기 **0.164.0** · cloudflare_build.md 표기 **0.158.0**. 로컬에서 되는 문법이 CI 에서 깨질 수 있다 |
+| **Hugo 판 어긋남 — 로컬 빌드가 깨져 있다** | 🔴 **미수정 (2026-12-13 실측)** | Homebrew 가 로컬 Hugo 를 **0.171.1** 로 올렸는데(BuildDate 2026-12-05) **테마 모듈이 0.165.0 까지만 지원**한다(`Module "project" is not compatible with this Hugo version: 0.158.0/0.165.0 extended`). 0.171 은 ① `security.exec.allow` 기본값에 `tailwindcss` 가 없고 ② 통과시켜도 tailwind 가 `/Library/Application Support/Apple/AssetCache/Data` 에서 permission denied 로 죽는다 → **`pnpm run build` 가 로컬에서 실패한다.** CI 는 0.164.0 을 내려받아 쓰므로 **배포는 정상**(12-13 배포 성공). 검증이 필요하면 CI 와 같은 판을 받아서 쓴다 — `gh release download v0.164.0 --repo gohugoio/hugo --pattern 'hugo_extended_0.164.0_darwin-universal.pkg'` → `pkgutil --expand-full <pkg> expanded` → `expanded/Payload/hugo`(설치하지 않음). **`security.toml` 에 `exec.allow` 를 손으로 넣지 말 것** — 기본 목록을 통째로 덮어써서 CI(0.164)의 sass·go·git·postcss 가 함께 막힐 수 있다 |
 | 자동 테스트 | 🔴 없음 | 정적 사이트. `pnpm run build` 성공이 사실상의 유일한 관문 |
 | lint | 🟡 부분 | `prettier` 는 devDependency 에 있고 `pnpm run format` 가능. `.markdownlint.json`·`.jshintrc` 존재하나 CI 에 물려 있지 않음 |
 | CI 검사 | 🔴 없음 | Actions 는 **배포만** 한다. PR 빌드 검사·링크 검사 없음 |
@@ -290,6 +290,7 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
 
 | 날짜 | 갱신자 | 내용 |
 |---|---|---|
+| 2026-12-13 | Claude (**Agent-C**) | **Class 메뉴에 '클로드 (Claude)' 2번째로 추가 + 「처음 만나는 Claude」 11장 게시.** `content/class/Claude/`(11장 + 이미지 11개)가 미커밋으로 있던 것을 섹션 인덱스 `_index.md` 를 새로 붙여 게시 (다른 강좌 폴더는 전부 `_index.md` 가 있다). `menus.toml` 에 weight 2 로 넣고 Affinity 이하를 3~9 로 밀었다. **폴더명은 대문자 `Claude` 지만 Hugo 가 경로를 소문자로 바꿔 URL 은 `/class/claude/`** 이므로 메뉴 url 도 소문자로 적었다. 검증 — 로컬 Hugo 0.171.1 은 테마와 안 맞아 빌드가 깨져서(4.3 참고) **CI 와 같은 0.164.0 을 따로 받아** 빌드 성공(5,415쪽), `/class/claude/` 아래 11장 + 인덱스 + 이미지 11개 생성·메뉴 2번째 확인. **`content/class/ai-study-guide/` 의 미커밋 3건(구글 AI 연결하기 ①③④)은 내 것이 아니라 커밋에 넣지 않았다** |
 | 2026-11-17 | Claude (**Agent-C**) | **노션 기초 영상 강좌에 PART 06 9편 + 합본 PART 06 추가 (82편 → 92편).** `add_notion_video.py` 9항목 + `--compilation 06`, parts 에 PART 06 이름, 강좌 글에 PART 06 한 줄. 검증 — `pnpm run build` 성공, 생성 HTML 카드 7·목록 85줄 |
 | 2026-11-16 | Claude (**Agent-C**) | **노션 기초 영상 강좌에 PART 05 13편 + 합본 PART 05 추가 (68편 → 82편).** `add_notion_video.py` 13항목 + `--compilation 05`, parts 에 PART 05 이름, 강좌 글에 PART 05 한 줄. 검증 — `pnpm run build` 성공, 생성 HTML 에서 카드 6·목록 76줄 |
 | 2026-11-16 | Claude (**Agent-C**) | **노션 기초 영상 강좌 개편 (30편 → 68편).** 위쪽 = 입문 특강 + 파트 합본 4편 썸네일 카드, 아래 = PART 01~04 단원 63편 썸네일 없는 목록(▶ 줄 아래 재생). 합본은 `add_notion_video.py --compilation NN`(kind: compilation). 검증 — `pnpm run build` 성공, 로컬·라이브에서 카드 5·목록 63줄, 커밋 955b25e 배포 성공 |
@@ -314,59 +315,6 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
 ### 현재 진행 중
 ```
 (없음)
-
-직전 작업: 구글 AI 연결하기 ①④편 12-11 추가 점검 (2026-12-11 밤 완료, Agent-WikiPedia)
-  — ④편: 스튜디오 만화(12-08), 노트북 채팅 Gemini 4 업그레이드·웹 검색 끄기(12-09), 워터마크(한국 자동 표시) 추가. ①편: 연결 앱 70개 이상(12-10). lastmod 2026-12-11. 원고·P-Wiki·Notion과 함께. hugo 빌드 확인, 사용자 요청으로 커밋·푸시.
-이전 작업: 구글 AI 연결하기 시리즈 주간 최신화 (2026-12-11 완료, Agent-WikiPedia)
-  — 12-11 점검(업무용 Gemini agent·minis 12-09, Gemini 앱 플러그인 12-10, Omni 1.1 Flash 중단 12-10, Search Live Gemini 4 Live)을 원고·P-Wiki·Notion 3편(③⑩⑪)에 반영. 사이트는 ③편 플러그인 절 추가, lastmod 2026-12-11. hugo 빌드 확인, 사용자 요청으로 커밋·푸시.
-이전 작업: 구글 AI 연결하기 ③편 12-10 점검 반영 (2026-12-10 완료, Agent-WikiPedia)
-  — 공식 도움말 재확인: skill 첨부 형식(안 되는 것은 오디오·비디오·옛 .doc/.xls/.ppt·압축, .docx 등은 가능), "@" 바로가기, SKILL.md 파일·폴더·.zip 가져오기, Notebook 붙인 skill 공유 불가. ③편 7곳 + lastmod 2026-12-10, 본문의 잘못 자동 링크된 SKILL.md(http://skill.md/) 5곳 일반 글자로. 원고·P-Wiki·Notion과 함께. 작업마다 커밋·푸시 지시(12-03)에 따라 커밋·푸시.
-이전 작업: 구글 AI 연결하기 ①~④편 12-09 점검 반영 + 배포 실패 수정 (2026-12-09 완료, Agent-WikiPedia)
-  — Notion에 먼저 적용된 12-09 점검(Nano Banana 3, Carbon 출시일, Computer use·문자/이메일, Notebook 공식 한도 등)을 ①~④편에 문단 단위 반영(①5·②5·③1·④8곳+④ Nano Banana 3 한 줄, lastmod 2026-12-09). 12-07부터 CI 배포 3회 실패 원인이던 ssg 시즌2 5편의 본문 속 {{< hairline >}}·{{< 이름 >}} 예시를 {{</* */>}}로 이스케이프. 로컬 hugo 빌드 성공 확인 후 사용자 요청으로 커밋·푸시.
-이전 작업: 시즌 4 에이전트 글 "Gemini Spark" → Task 표기 + ①편 Mariner 행 (2026-11-25, Agent-WikiPedia) — 23:30 auto_push로 반영됨.
-이전 작업: 구글 AI 연결하기 ①③편 날짜 표현 정리 (2026-12-06, Agent-WikiPedia)
-  — ①편: '11월 기준'→'11월 작성, 12월 6일 점검', 요금 확인일 12-06, 블랙프라이데이 문구 삭제, 프롬프트 '오늘 날짜 기준'. ③편: Workspace skills 순차 제공을 진행형으로. 원고·P-Wiki·Notion 5편(①③⑤⑧⑪)과 함께. hugo 빌드 확인, 사용자 요청으로 커밋·푸시.
-
-직전 작업: 구글 AI 연결하기 시리즈 주간 최신화 (2026-12-06 완료, Agent-WikiPedia)
-  — 12-06 점검(Gemini 4 Live·Live Translate, Meet 통역 전환·영상 요약, Gmail AI Inbox, Slides 덱 전체 편집, Argon 12-15 AI Studio 종료)을 원고·P-Wiki·Notion 5편에 반영. 사이트는 ②편 Gemini Live 문단 1문장(①③편은 변경 없음). hugo 빌드 확인. 주간 예약 작업의 사전 요청으로 커밋·푸시.
-
-직전 작업: 컴퓨터 기초 시즌 6·8 02편 글 발행 (2026-11-25 완료, Agent-CBV)
-  — 유튜브 공개(M1oXj-qIMns · tRHeRoY3e7U) 뒤 노션 두 글 맨 위에 영상 블록, Obsidian_status=Ready → nobsync --vault content로 class/computer-basic에 2편+썸네일 생성(노션 Done). pnpm run build 확인. 사용자 요청(관제실 경유)으로 커밋·푸시.
-
-직전 작업: 컴퓨터 초보 시리즈 제목에 '시리즈명 - 01.' 추가 (2026-11-23 완료, Agent-WikiPedia)
-  — Notion 제목 변경에 맞춰 content/class/computer-basic 시리즈 편 29개의 title 줄 수정 + git mv(파일명=새 제목). 옛 주소 29개는 static/_redirects에 301 추가(hugo list all 전후 비교로 산출). 시리즈가 아닌 단독 글은 그대로. hugo 빌드 확인. 사용자 요청("홈페이지도 같은 형식으로 바꿔서 커밋 푸시")으로 커밋·푸시.
-이전 작업: 구글 AI 연결하기 시리즈 최신 업데이트 반영 (2026-11-22 완료, Agent-WikiPedia)
-  — 11-22 점검 결과(Task 6개국 무료화, Gems 읽기 전용·12-17 삭제, Opal·Jules 종료, 요금제·Hydrogen/Neon/Carbon, Deep Research 무료, 사용 한도 공식 도움말 등)를 사이트의 ①②편에 문장 단위로 반영. 3~12편은 사이트에 없어 Notion·P-Wiki만 수정. hugo 빌드 확인. 사용자 요청("홈페이지에 직접 반영하여 커밋 푸시")으로 커밋·푸시.
-이전 작업: 구글 AI 연결하기 ②편 Gemini 모델 구성 최신화 (2026-11-22 완료, Agent-WikiPedia)
-  — '모델 고르기' 절을 Auto·Gemini 4 Hydrogen·Neon·Carbon 기준으로 다시 쓰고 계정 비교표 모델 줄 수정(공식 도움말·구글 블로그 11-18 확인). Notion 원문도 같은 내용. 사용자 요청("홈페이지에 직접 반영하여 커밋 푸시")으로 커밋·푸시.
-
-
-직전 작업: 노션 기초 영상 강좌에 PART 13 14편과 합본 PART 13 추가 (2026-11-23 완료, Agent-C)
-  — add_notion_video.py 14편 + --compilation 13 (aiCYlx6rgdg, 33:05), parts 에 PART 13, 머리말 요약·PART 13 줄. 사용자 요청("추가·푸시")으로 커밋·푸시.
-
-직전 작업: 노션 기초 영상 강좌에 합본 PART 12 추가 (2026-11-22 완료, Agent-C)
-  — add_notion_video.py --compilation 12 (uW1OoeHeTC4, 28:54). 사용자 요청("추가·푸시")으로 커밋·푸시.
-
-직전 작업: 노션 기초 영상 강좌에 PART 12 13편 추가 (2026-11-22 완료, Agent-C)
-  — add_notion_video.py 13편(유튜브 ID 직접 지정), parts 에 PART 12, 머리말 요약·PART 12 줄. 합본 PART 12는 유튜브 게시 뒤 --compilation 12로 추가. 사용자 요청("사이트 추가·푸시")으로 커밋·푸시.
-
-직전 작업: 노션 영상 제목에 노션 버전 표기 " - v3.8" 반영 (2026-11-21 완료, Agent-C)
-  — 유튜브 제목을 바꾼 뒤 data/notion_videos.yaml 161편 title 갱신("(노션 기초)"·작성일 표기 제거), 강좌 머리말에 v3.8 설명 한 줄. 사용자 OK("끝나면 반영")로 커밋·푸시.
-
-직전 작업: 노션 기초 영상 강좌에 PART 11 12편 + 합본 PART 11(BPR2dY0ZFos) 추가 (2026-11-21 완료, Agent-C)
-  — add_notion_video.py 12편 + --compilation 11, parts 에 PART 11, 머리말 요약·PART 11 줄. 빌드 후 확인, 사용자 요청("사이트 추가·푸시")으로 커밋·푸시.
-
-직전 작업: 노션 기초 영상 강좌에 PART 10 13편 + 합본 PART 10(iJ6Jkv78faI) 추가 (2026-11-21 완료, Agent-C)
-  — add_notion_video.py 13편 + --compilation 10, parts 에 PART 10, 머리말 요약·PART 10 줄. 빌드 후 확인, 사용자 요청("사이트 추가·푸시")으로 커밋·푸시.
-
-직전 작업: Typing Warrior 맥 App Store 링크 추가 (2026-11-19 완료, Agent-C).
-  "맥용: App Store 대기 중" → apps.apple.com/app/id6829546475.
-  판매자 Gihyun Park · 무료 · v1.1.0 · 2026-11-06 출시 (iTunes Lookup API 실측).
-  ⚠️ 네이티브 맥 앱이 아니라 iPad 앱이다 — supportedDevices 가 iPad 일색에
-     MacDesktop 하나뿐이고 kind 가 software(= mac-software 아님).
-     애플 실리콘 맥에서만 돌아서 "(애플 실리콘 맥·아이패드)" 를 덧붙였다.
-  국가 없는 링크를 썼다 — 미국·한국 독자가 각자 자기 스토어로 간다.
-  검증: pnpm run build · 생성 HTML <li> 확인 · 세 가지 링크 형태 전부 HTTP 200.
 ```
 
 ### 사용자에게 남은 것 (읽고 지우세요)

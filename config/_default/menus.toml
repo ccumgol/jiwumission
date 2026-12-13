@@ -63,45 +63,51 @@ hasChildren = true
 
   [[main]]
   parent = "Class"
+  name = "클로드 (Claude)"
+  url = "/class/claude/"
+  weight = 2
+
+  [[main]]
+  parent = "Class"
   name = "Affinity"
   url = "/class/affinity/"
-  weight = 2
+  weight = 3
 
   [[main]]
   parent = "Class"
   name = "정적홈페이지"
   url = "/class/ssg/"
-  weight = 3
+  weight = 4
 
   [[main]]
   parent = "Class"
   name = "LLM Wiki"
   url = "/class/llm-wiki/"
-  weight = 4
+  weight = 5
 
   [[main]]
   parent = "Class"
   name = "방송/음향"
   url = "/class/broadcast/"
-  weight = 5
+  weight = 6
 
   [[main]]
   parent = "Class"
   name = "컴퓨터 기초"
   url = "/class/computer-basic/"
-  weight = 6
+  weight = 7
 
   [[main]]
   parent = "Class"
   name = "청출어람"
   url = "/class/ai-study-guide/"
-  weight = 7
+  weight = 8
 
   [[main]]
   parent = "Class"
   name = "Gemini 활용"
   url = "/class/gemini/"
-  weight = 8
+  weight = 9
 
 ######### D. Digest (기술·AI 읽을거리 — 경로는 /digest/ 유지) #########
 [[main]]
