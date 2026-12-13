@@ -2,7 +2,7 @@
 title: "구글 AI, 일하는 방식으로 연결하기 ④ Gemini Notebook — 내 자료로 공부하고 정리하기"
 date: "2026-11-05T04:08:00.000Z"
 author: "Gihyun Park"
-lastmod: "2026-12-11"
+lastmod: "2026-12-12"
 summary: "이 문서는 Gemini Notebook의 개념, 사용 방법, 기능, 제한 사항 및 실습 예시 등을 소개하고, 개인·기관 계정별 활용 팁과 주의사항을 안내하는 내용입니다."
 description: "이 문서는 Gemini Notebook의 개념, 사용 방법, 기능, 제한 사항 및 실습 예시 등을 소개하고, 개인·기관 계정별 활용 팁과 주의사항을 안내하는 내용입니다."
 tags: ["잎새 60호"]
@@ -164,7 +164,7 @@ categories: ["AI & Tech"]
 > Workspace 가격 페이지에는 Business Starter가 "Basic (Audio Overview 하루 최대 3개)", Standard 이상이 "Expanded (하루 최대 20개)와 추가 노트북, 질의, 소스, 채팅 모드"로 표기되어 있습니다. 그런데 개인 쪽은 일일 개수제가 폐지되고 컴퓨트 기반으로 바뀌었기 때문에, 두 설명이 충돌합니다. Workspace 계정이 별도 체계일 수 있지만 확인하지 못했습니다. 실제 한도는 계정의 사용량 화면과 관리자에게 확인하세요.
 >
 > 비영리 단체는 Google의 공식 발표상 무료 Workspace for Nonprofits($0)로 Gemini 앱과 Gemini Notebook(발표 당시 이름은 NotebookLM)을 쓸 수 있다고 안내되어 있습니다. 이 발표의 게시일은 확인하지 못했습니다. 비영리 에디션별 정확한 한도는 알 수 없으므로 관리자 콘솔에서 확인하는 것이 안전합니다.
->
+> 
 > 관리자는 관리 콘솔의 Gemini 보고서에서 Gemini Notebook 사용량을 조직 단위와 사용자 단위로 볼 수 있습니다. Gemini 보고서를 쓸 수 있는 모든 Workspace 고객이 대상입니다(공식, 2026-12-09).
 
 ### 노트북에서 코드를 실행하는 기능
