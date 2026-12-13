@@ -69,38 +69,38 @@ hasChildren = true
 
   [[main]]
   parent = "Class"
+  name = "AI 다루기"
+  url = "/class/ai-study-guide/"
+  weight = 3
+
+  [[main]]
+  parent = "Class"
   name = "Affinity"
   url = "/class/affinity/"
-  weight = 3
+  weight = 4
 
   [[main]]
   parent = "Class"
   name = "정적홈페이지"
   url = "/class/ssg/"
-  weight = 4
+  weight = 5
 
   [[main]]
   parent = "Class"
   name = "LLM Wiki"
   url = "/class/llm-wiki/"
-  weight = 5
+  weight = 6
 
   [[main]]
   parent = "Class"
   name = "방송/음향"
   url = "/class/broadcast/"
-  weight = 6
+  weight = 7
 
   [[main]]
   parent = "Class"
   name = "컴퓨터 기초"
   url = "/class/computer-basic/"
-  weight = 7
-
-  [[main]]
-  parent = "Class"
-  name = "청출어람"
-  url = "/class/ai-study-guide/"
   weight = 8
 
   [[main]]

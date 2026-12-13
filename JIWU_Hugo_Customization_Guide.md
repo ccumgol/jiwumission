@@ -500,7 +500,7 @@ Admin Panel에서 수정한 설정값(`site.Params.blog_card`)을 기반으로 �
 | 섹션 | 경로 | 설명 |
 |---|---|---|
 | Blog | `/blog/` | 주간 AI 트렌드, 컨퍼런스 리뷰, 세컨드 브레인, 프리젠테이션, 특이점 |
-| Class | `/class/` | Affinity, 정적홈페이지, LLM Wiki, 컴퓨터 기초, 청출어람, Gemini Canvas/Gems, Notebook LM |
+| Class | `/class/` | 노션(Notion), 클로드 (Claude), AI 다루기, Affinity, 정적홈페이지, LLM Wiki, 방송/음향, 컴퓨터 기초, Gemini 활용 |
 | Databank | `/databank/` | 말씀카드, 성경 자료, 자료실 |
 
 ### 2) `_index.md` 타입 설정
