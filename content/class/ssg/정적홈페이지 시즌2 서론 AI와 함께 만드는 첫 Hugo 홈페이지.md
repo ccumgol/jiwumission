@@ -2,10 +2,10 @@
 title: "정적홈페이지 시즌2 서론 AI와 함께 만드는 첫 Hugo 홈페이지"
 date: "2026-12-07T04:50:00.000Z"
 author: "Gihyun Park"
-lastmod: "2026-12-07"
+lastmod: "2026-12-14"
 summary: "코딩 초보자가 AI와 대화하며 준비부터 인터뷰, 기획, 디자인, 제작, 배포, 운영까지 8단계로 Hugo 홈페이지를 만드는 방법과 도구, 준비물을 안내합니다."
 description: "코딩 초보자가 AI와 대화하며 준비부터 인터뷰, 기획, 디자인, 제작, 배포, 운영까지 8단계로 Hugo 홈페이지를 만드는 방법과 도구, 준비물을 안내합니다."
-tags: ["정적홈페이지 시즌2"]
+tags: ["잎새 61호"]
 image: "images/정적홈페이지-시즌2-서론-AI와-함께-만드는-첫-Hugo-홈페이지.webp"
 comments: false
 notion_url: "https://app.notion.com/p/2-AI-Hugo-42f091c284f68117af94fc0776d9f8ff"
