@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — 🛡️ 보안"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "보안 점검, 프라이버시 보호, 취약점 분석 도구 분야의 오픈소스 리포지터리 28개 목록입니다."
-description: "보안 점검, 프라이버시 보호, 취약점 분석 도구 분야의 오픈소스 리포지터리 28개 목록입니다."
+summary: "보안 점검, 프라이버시 보호, 취약점 분석 도구 분야의 오픈소스 리포지터리 29개 목록입니다."
+description: "보안 점검, 프라이버시 보호, 취약점 분석 도구 분야의 오픈소스 리포지터리 29개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,7 +12,7 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-보안 점검, 프라이버시 보호, 취약점 분석 도구. 현재 **28개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+보안 점검, 프라이버시 보호, 취약점 분석 도구. 현재 **29개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### 🛡️ 보안 (Security)
 
@@ -35,6 +35,7 @@ comments: false
 - [Rosenbridge](https://github.com/xoreaxeaxeax/rosenbridge) - 일부 x86(VIA C3) CPU에 숨겨진 비x86 보조 코어를 통해 메모리 보호·권한 검사를 우회하는 하드웨어 백도어를 실증하고 탐지 도구까지 공개한 연구 프로젝트
 - [safeagents](https://github.com/huggingface/safeagents) - 허깅페이스가 만든 코딩 에이전트 감시 프록시. 에이전트가 실행하려는 명령을 모델과의 사이에서 미리 검사(별 262개, Python, Apache-2.0)
 - [security-audit-skill](https://github.com/cloudflare/security-audit-skill) - 클라우드플레어가 만든 코딩 에이전트용 보안 감사 스킬. 다단계로 점검하고 독립 검증된 기계 판독 형식으로 결과를 내놓는다.
+- [Shannon](https://github.com/KeygraphHQ/shannon) - 소스 코드를 분석해 공격 경로를 찾고 실제 공격으로 취약점을 증명하는 웹·API용 AI 모의해킹 도구(별 54,042개, 트렌딩 일간, AGPL-3.0, TypeScript)
 - [Sherlock](https://github.com/sherlock-project/sherlock) - 사용자 이름 하나로 수백 개 SNS·웹사이트에서 같은 아이디의 계정을 한 번에 찾아 주는 공개 정보 수집(OSINT) 명령줄 도구(별 약 10만 400개, Python, MIT)
 - [SkillSpector](https://github.com/NVIDIA/SkillSpector) - AI 에이전트 스킬 전용 보안 스캐너. 설치 전에 프롬프트 인젝션·데이터 유출·공급망 위험 같은 악성 패턴을 찾아내며 Claude Code·Codex·MCP 스킬을 지원한다(엔비디아, 별 1만 6천여 개, Apache-2.0)
 - [Skitter Creek Bath Salts](https://github.com/xoreaxeaxeax/skitter-creek-bath-salts) - AMD Family 16h의 DRAM 컨트롤러 주소 변환 레지스터가 잠기지 않는 점을 이용해 물리 주소 매핑을 재배열하고 통상 차단된 메모리 영역까지 소프트웨어로 도달하는 보안 연구(Christopher Domas)

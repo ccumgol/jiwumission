@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — 📅 생산성 및 노트"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "노트·할 일·일정·가계부 등 개인 생산성 도구 분야의 오픈소스 리포지터리 70개 목록입니다."
-description: "노트·할 일·일정·가계부 등 개인 생산성 도구 분야의 오픈소스 리포지터리 70개 목록입니다."
+summary: "노트·할 일·일정·가계부 등 개인 생산성 도구 분야의 오픈소스 리포지터리 71개 목록입니다."
+description: "노트·할 일·일정·가계부 등 개인 생산성 도구 분야의 오픈소스 리포지터리 71개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,7 +12,7 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-노트·할 일·일정·가계부 등 개인 생산성 도구. 현재 **70개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+노트·할 일·일정·가계부 등 개인 생산성 도구. 현재 **71개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### 📅 생산성 및 노트 (Productivity & Notes)
 
@@ -49,6 +49,7 @@ comments: false
 - [Mindwtr](https://github.com/dongdongbh/Mindwtr) - 떠오른 일을 일단 수집함에 담고 나중에 다음 행동으로 쪼개는 GTD 방식 할 일 앱. 계정 가입도 인터넷 연결도 필요 없고 데스크톱·모바일 모두 지원(별 2,091개, AGPL-3.0, TypeScript)
 - [minimail](https://github.com/riseandignite/minimail) - 여러 지메일 계정을 하나의 받은편지함으로 모아 보는 맥용 메일 앱, 클로드 요약·답장 초안과 AI 에이전트 연동 지원(별 68개, TypeScript, MIT)
 - [Money Manager Ex](https://github.com/moneymanagerex/moneymanagerex) - 설치만 하면 바로 쓰는 데스크톱 가계부. 예산·반복 거래·현금흐름 보고서·자산 추적을 지원하고 데이터는 SQLite 파일로 내 컴퓨터에 남습니다.
+- [Monica](https://github.com/monicahq/monica) - 가족·친구의 생일, 나눈 대화, 연락할 날을 기억하게 돕는 자체 호스팅 개인 관계 관리(CRM) 앱(별 26,052개, AGPL-3.0, PHP)
 - [MR Office](https://github.com/XinaTian/MROffice) - 브라우저에서 돌아가는 오픈소스 오피스, 문서·표·발표 자료·PDF 편집과 워드·엑셀·파워포인트 파일 호환, 편집기마다 AI 도우미와 MCP 서버 내장(별 2,751개, TypeScript, AGPL-3.0)
 - [NoteGen](https://github.com/codexu/note-gen) - "먼저 기록하고 나중에 정리한다"는 원칙의 로컬 우선 마크다운 노트 앱. 흩어진 스크린샷·텍스트 조각을 AI가 하나의 노트로 정리해 주고, 파일은 내 컴퓨터에 마크다운으로 남으면서 깃허브·WebDAV로 동기화된다(별 1만 2천여 개, GPL-3.0, Tauri)
 - [Notesnook](https://github.com/streetwriters/notesnook) - 기기에서 종단간 암호화되는 완전 오픈소스 노트 앱(에버노트 대안), 동기화 서버도 자체 호스팅 가능

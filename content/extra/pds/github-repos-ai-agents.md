@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — 🤖 인공지능 및 에이전트"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구 분야의 오픈소스 리포지터리 175개 목록입니다."
-description: "코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구 분야의 오픈소스 리포지터리 175개 목록입니다."
+summary: "코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구 분야의 오픈소스 리포지터리 177개 목록입니다."
+description: "코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구 분야의 오픈소스 리포지터리 177개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,7 +12,7 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구. 현재 **175개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구. 현재 **177개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### 🤖 인공지능 및 에이전트 (AI & Agents)
 
@@ -75,6 +75,7 @@ comments: false
 - [Flide](https://github.com/OmniJev/Flide) - 의사결정 모델(decision model)을 위한 초고속 추론 엔진. 기존 대비 최대 9.5배 빠르다는 Show HN이 119점을 받았다(별 274개, Python, Apache-2.0)
 - [Frontman](https://github.com/frontman-ai/frontman) - 실행 중인 웹사이트에서 요소를 클릭하고 자연어로 설명하면 실제 소스 파일을 고쳐주는 AI 웹사이트 편집기(워드프레스·Next.js·Astro·Vite 지원, 자체 호스팅 무제한)
 - [Google Skills](https://github.com/google/skills) - 구글 클라우드 인증·온보딩·에이전트 배포 등 작업법을 AI 코딩 에이전트용 Agent Skills로 정리한 구글 공식 모음(별 약 2만 2,800개, Python, Apache-2.0)
+- [Grad](https://github.com/Gradiated/grad) - 업무에 맞는 작은 AI 모델을 추가 학습·평가·배포까지 하는 개발자용 오픈소스 포스트 트레이닝 도구(별 491개, HN 138점, MIT, TypeScript)
 - [Graphify](https://github.com/Graphify-Labs/graphify) - 코드·문서·SQL 스키마·설정·PDF를 질의 가능한 지식 그래프로 바꿔 주는 코딩 에이전트용 스킬
 - [Grok Build](https://github.com/xai-org/grok-build) - xAI(SpaceXAI)가 Apache 2.0으로 공개한 러스트 기반 코딩 에이전트 하니스 겸 터미널 UI
 - [grokbot-clone](https://github.com/nickvasilescu/grokbot-clone) - Grok Bot을 리버스 엔지니어링해 만든 오픈소스 대안. Grok API·클라우드 컴퓨터 위에서 상주형 AI 팀원을 구동한다(TypeScript, MIT)
@@ -185,6 +186,7 @@ comments: false
 - [TurboFieldfare](https://github.com/drumih/turbo-fieldfare) - 4비트 Gemma 4 26B의 전문가 가중치를 SSD에서 스트리밍해 램 2GB만으로 M시리즈 맥에서 구동하는 Swift·Metal 추론 엔진
 - [Univer](https://github.com/dream-num/univer) - 스프레드시트·문서·슬라이드·캔버스·관계형 테이블·PDF를 브라우저에서 한 런타임으로 다루는 오픈소스 오피스 엔진. AI 에이전트가 문서를 직접 읽고 고치도록 설계됐다(별 1만 6천여 개, 깃허브 트렌딩 일간 상위, Apache-2.0, TypeScript)
 - [Unlimited-OCR](https://github.com/baidu/Unlimited-OCR) - 100페이지 PDF를 한 번에 처리하는 바이두의 3B 멀티모달 문서 OCR 모델(32K 컨텍스트, Ollama·vLLM·llama.cpp 로컬 구동, MIT)
+- [Vane](https://github.com/ItzCrazyKns/Vane) - 퍼플렉시티처럼 웹을 검색해 출처와 함께 답하는 AI 검색 엔진을 내 컴퓨터에 설치해 쓰는 오픈소스(별 38,528개, YouTube Bart Slodyczka 소개, MIT, TypeScript)
 - [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) - 자연어로 주식·크립토·외환 전략을 만들고 백테스트하는 오픈소스 AI 트레이딩 에이전트(홍콩대 HKUDS)
 - [Waste](https://github.com/sqliteai/waste) - 램 29GB만으로 Kimi K3 급 초대형 모델을 초당 0.5토큰 속도로 구동하는 실험적 추론 프로젝트
 - [WeKnora](https://github.com/Tencent/WeKnora) - 쌓아 둔 문서를 넣으면 질문에 답하는 RAG 검색, 스스로 조사하는 추론 에이전트, 자동으로 갱신되는 위키까지 한 번에 만들어 주는 텐센트의 오픈소스 LLM 지식 플랫폼(Ollama·OpenAI 등 모델 백엔드 교체 가능, 멀티테넌트 지원, Go)
