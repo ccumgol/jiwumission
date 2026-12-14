@@ -1,6 +1,6 @@
 # STATUS — jiwumission (jesusiswith.us)
 
-> 마지막 갱신: 2026-12-13 · Class 강좌 재분류 완료(커밋까지). Google AI 17 · AI 다루기 15 · 클로드 12편
+> 마지막 갱신: 2026-12-13 · Class 강좌 재분류 마무리. 메뉴·섹션 제목·노션 path 까지 정리 완료
 
 ## 진행 중
 - 없음
@@ -12,12 +12,12 @@
 - [ ] 사용자 결정 대기 — AI 크롤러 정책 · Search Console 등록 · 영문 `/en/` 여부 · `image-optim` 잔여 브랜치 삭제
 
 ## 이슈
-- 노션 `path` 미정리 2건: 「구글 AI 연결하기 - 부록」과 「Claude 스킬 한국어 안내서」가 아직 `class, ai-study-guide` — Ready 로 바뀌면 nobsync 가 옛 폴더에 되살린다 (12-13 발견)
 - **로컬 빌드 실패** (12-13 발견): Hugo 0.171.1 에서 `security.exec.allow` 가 tailwindcss 를 막고, 풀어 줘도 tailwind 가 `/Library/.../AssetCache/Data` 에서 permission denied. 검증이 필요하면 CI 와 같은 0.164.0 을 따로 받아 쓴다 (`gh release download v0.164.0` → `pkgutil --expand-full` → `expanded/Payload/hugo`). `security.toml` 에 `exec.allow` 를 손으로 넣으면 기본 목록을 덮어써 CI 가 깨질 수 있으니 금지
 - `content/class/ai-study-guide/` 3개 파일에 미커밋 변경이 남아 있다 (구글 AI 연결하기 ①③④, 노션 재내보내기로 보임). 내 작업이 아니라 손대지 않았다 — **23:30 자동 커밋에 그대로 딸려 나간다**. ③편의 `[SKILL.md](http://skill.md/)` 는 노션이 파일명을 자동 링크로 바꾼 것으로 보여 확인 필요
 
 ## 최근 완료
-- 12-13 Class 재분류 — 'Google AI' 개명 + 구글 AI 9편·Claude 1편 이동, 301 10줄 (커밋 대기)
+- 12-13 재분류 마무리 — 섹션 제목 'AI 다루기', Google AI 메뉴 3번째, 노션 path 2건 교정
+- 12-13 Class 재분류 — 'Google AI' 개명 + 구글 AI 9편·Claude 1편 이동, 301 10줄 (커밋 64aaa25, 배포 성공·옛 주소 10건 301 확인)
 - 12-13 Class 메뉴 '청출어람' → 'AI 다루기' 개명 + 3번째로 이동 (URL 불변)
 - 12-13 Class 메뉴 '클로드 (Claude)' 2번째 추가 + 「처음 만나는 Claude」 11장 게시 (커밋 74a8c3c, 배포 성공)
 - 11-19 Typing Warrior 맥 App Store 링크 추가 (커밋 06ba50c)
