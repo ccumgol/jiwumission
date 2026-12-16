@@ -1,11 +1,12 @@
 ---
 title: "WordPress를 통해 교회 홈페이지를 만들 때 유용한 플러그인 추천"
 date: "2024-08-20T20:30:56Z"
-author: "wp-connect"
-summary: "WordPress는 교회 홈페이지 구축에 적합한 플랫폼으로, 다양한 플러그인을 통해 기능을 확장할 수 있다. 예배 및 행사 관리를 위해 The Events Calendar와 Church Content 플러그인이 유용하며, 일정 관리와 교회 특화 콘텐츠 관리를 지원한다. 기부 및 헌금 관리에는 GiveWP와 Charitab"
-description: "WordPress는 교회 홈페이지 구축에 적합한 플랫폼으로, 다양한 플러그인을 통해 기능을 확장할 수 있다. 예배 및 행사 관리를 위해 The Events Calendar와 Church Content 플러그인이 유용하며, 일정 관리와 교회 특화 콘텐츠 관리를 지원한다. 기부 및 헌금 관리에는 GiveWP와 Charitab"
+author: "Gihyun Park"
+lastmod: 2026-12-16
+summary: "교회 홈페이지를 WordPress 로 만들 때 쓸 만한 플러그인을 예배·행사, 헌금, 설교·미디어 영역별로 추천합니다."
+description: "교회 홈페이지를 WordPress 로 만들 때 쓸 만한 플러그인을 예배·행사, 헌금, 설교·미디어 영역별로 추천합니다."
 comments: false
-categories: ["blog"]
+categories: ["blog", "자료실"]
 wordpress_url: "https://jiwumission.org/wordpress%eb%a5%bc-%ed%86%b5%ed%95%b4-%ea%b5%90%ed%9a%8c-%ed%99%88%ed%8e%98%ec%9d%b4%ec%a7%80%eb%a5%bc-%eb%a7%8c%eb%93%a4-%eb%95%8c-%ec%9c%a0%ec%9a%a9%ed%95%9c-%ed%94%8c%eb%9f%ac%ea%b7%b8%ec%9d%b8/"
 ---
 WordPress는 교회 홈페이지 구축에 적합한 플랫폼으로, 다양한 플러그인을 통해 기능을 확장할 수 있다. 예배 및 행사 관리를 위해 The Events Calendar와 Church Content 플러그인이 유용하며, 일정 관리와 교회 특화 콘텐츠 관리를 지원한다. 기부 및 헌금 관리에는 GiveWP와 Charitable이 추천되며, 다양한 헌금 옵션과 캠페인 관리 기능을 제공한다. 설교 및 미디어 관리를 위해서는 SermonManager와 Seriously Simple Podcasting이 효과적이다. SermonManager는 설교 콘텐츠를 체계적으로 관리하고 공유할 수 있게 하며, Seriously Simple Podcasting은 다양한 오디오 콘텐츠를 효율적으로 관리하고 배포할 수 있게 해준다. 이러한 플러그인들은 교회 웹사이트의 기능성을 크게 향상시키고, 온라인에서의 선교와 교제를 활성화하는 데 도움을 준다.

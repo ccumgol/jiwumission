@@ -1,11 +1,12 @@
 ---
 title: "미국에서 교회, Non-profit 기관에서 무료 또는 할인을 받을 수 있는 유용한 소프트웨어 서비스 추천 1"
 date: "2024-08-22T09:34:54Z"
-author: "wp-connect"
-summary: "교회와 비영리 단체를 위한 소프트웨어는 효율적인 운영과 관리에 필수적이다. Planning Center와 Breeze ChMS는 교회 관리 시스템으로, 회원 관리, 소그룹 운영, 자동화된 팔로우업 등의 기능을 제공한다. Church Online Platform과 StreamYard는 온라인 예배 및 스트리밍을 위한 도구로"
-description: "교회와 비영리 단체를 위한 소프트웨어는 효율적인 운영과 관리에 필수적이다. Planning Center와 Breeze ChMS는 교회 관리 시스템으로, 회원 관리, 소그룹 운영, 자동화된 팔로우업 등의 기능을 제공한다. Church Online Platform과 StreamYard는 온라인 예배 및 스트리밍을 위한 도구로"
+author: "Gihyun Park"
+lastmod: 2026-12-16
+summary: "미국의 교회와 비영리 기관이 무료 또는 할인가로 쓸 수 있는 교회 관리·스트리밍·업무용 소프트웨어를 모았습니다."
+description: "미국의 교회와 비영리 기관이 무료 또는 할인가로 쓸 수 있는 교회 관리·스트리밍·업무용 소프트웨어를 모았습니다."
 comments: false
-categories: ["blog"]
+categories: ["blog", "자료실"]
 wordpress_url: "https://jiwumission.org/%eb%af%b8%ea%b5%ad%ec%97%90%ec%84%9c-%ea%b5%90%ed%9a%8c-non-profit-%ea%b8%b0%ea%b4%80%ec%97%90%ec%84%9c-%eb%ac%b4%eb%a3%8c-%eb%98%90%eb%8a%94-%ed%95%a0%ec%9d%b8%ec%9d%84-%eb%b0%9b%ec%9d%84-%ec%88%98/"
 ---
 Non-Profit 기관에서 비용을 줄이기 위해 무료 소프트웨어를 사용하기를 원한다면 다음을 참고하세요.
