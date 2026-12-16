@@ -1,0 +1,35 @@
+; Zone file for jiwumission.org
+; Generated on 2026-12-16 22:06:30 UTC
+
+$ORIGIN jiwumission.org
+$TTL 3600
+
+@                              3600 IN SOA   hermes.dns-parking.com. dns.hostinger.com. 2026081902 10000 2400 604800 600
+66094324                       3600 IN CNAME google.com.
+66146959                       3600 IN CNAME google.com.
+@                              300 IN ALIAS jiwumission.org.cdn.hstgr.net.
+@                              14400 IN CAA   0 issue "digicert.com"
+                               14400 IN CAA   0 issue "comodoca.com"
+                               14400 IN CAA   0 issuewild "comodoca.com"
+                               14400 IN CAA   0 issue "globalsign.com"
+                               14400 IN CAA   0 issue "letsencrypt.org"
+                               14400 IN CAA   0 issue "pki.goog"
+                               14400 IN CAA   0 issue "sectigo.com"
+                               14400 IN CAA   0 issuewild "sectigo.com"
+                               14400 IN CAA   0 issuewild "pki.goog"
+                               14400 IN CAA   0 issuewild "letsencrypt.org"
+                               14400 IN CAA   0 issuewild "globalsign.com"
+                               14400 IN CAA   0 issuewild "digicert.com"
+@                              3600 IN MX    1 SMTP.GOOGLE.COM
+@                              86400 IN NS    hermes.dns-parking.com.
+                               86400 IN NS    artemis.dns-parking.com.
+@                              14400 IN TXT   "anthropic-domain-verification-amzz6r=eM3I2xmeJDXBiaF8zHm0oWKQL"
+                               14400 IN TXT   "v=spf1 include:_spf.google.com ~all"
+_dmarc                         3600 IN TXT   "v=DMARC1; p=quarantine; rua=mailto:dmarc@jiwumission.org; pct=100"
+autoconfig                     300 IN CNAME autoconfig.mail.hostinger.com.
+autodiscover                   300 IN CNAME autodiscover.mail.hostinger.com.
+google._domainkey              14400 IN TXT   "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtH7bJ1Xt+jrLQVhmVrjSgMrT7WuSRHsKPvQePXOh/1/HJ+zvICFAU4CWZcc1e2kzgriocoyXhGGbvSiybM8dBvvs/9lNK/Ks+z5YVjYJ3jejopxMmXi05TU2YGVAf4Yju1M2EWQOdtltjHIHa7BQwYB8FOrFS5NM8NEK176YbsOhOMamzOxqf95dF+e7+jfBi1AYsI4ZHipEupNibLwXSrGau+nvr8Shik4DSbGaz5H8+kuQF/Y+N4l+UYp+/9QnJ5jqVUU11sLjRbV/BE5QdZ4TwqJbjaqDUUP7GcrD52RHRFnwuoBT294oC9tKXuGVD0Sb3ZEdku07gFhb4LY55wIDAQAB"
+hostingermail-a._domainkey     300 IN CNAME hostingermail-a.dkim.mail.hostinger.com.
+hostingermail-b._domainkey     300 IN CNAME hostingermail-b.dkim.mail.hostinger.com.
+hostingermail-c._domainkey     300 IN CNAME hostingermail-c.dkim.mail.hostinger.com.
+www                            300 IN CNAME www.jiwumission.org.cdn.hstgr.net.

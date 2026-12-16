@@ -1,0 +1,79 @@
+# 도메인 전환 실행 절차서 — jiwumission.org 를 메인으로
+
+> 2026-12-16 Agent-C 작성. **전환일 당일 이 문서만 보고 순서대로 실행한다.**
+> 목표: `jiwumission.org` 가 Hugo 사이트를 서비스하고, `jesusiswith.us` 는 301 창구가 된다.
+
+## 0. 왜 이 순서인가
+
+메일(`MX = SMTP.GOOGLE.COM`, Google Workspace)이 가장 위험하다. **메일을 먼저
+옮기고 검증한 뒤 사이트를 옮긴다.** 네임서버를 바꾸는 순간 존 전체가 Cloudflare
+것으로 교체되므로, 레코드 하나라도 빠지면 그 즉시 메일이 끊긴다.
+
+## 1. 사전 확인 (완료)
+
+| 항목 | 실측 결과 | 날짜 |
+|---|---|---|
+| DNSSEC | 두 도메인 모두 **unsigned** → 네임서버 교체 안전 | 12-16 |
+| 현재 NS | `artemis/hermes.dns-parking.com` (Hostinger 기본) | 12-16 |
+| 레코드 수 | **26개** — `dns-zone-20261216.txt` 가 공식 Export 원본 | 12-16 |
+| 등록기관 | Hostinger (만료 2035-08-17) | 12-16 |
+| `/digest/*` 임시 301 | Hostinger `.htaccess` 에 적용, 301→200 확인 | 12-16 |
+| 워드프레스 글 | 493개. 412개 Hugo 짝 확보(84%), 81개 미매칭 | 12-16 |
+
+## 2. 반드시 그대로 옮겨야 하는 레코드
+
+`dns-zone-20261216.txt` 전체가 원본이다. 특히 **놓치기 쉬운 것**:
+
+- `MX  @  1 SMTP.GOOGLE.COM` — 메일. 이것 하나로 모든 메일이 좌우된다
+- `TXT @  v=spf1 include:_spf.google.com ~all`
+- `TXT google._domainkey` — Google Workspace DKIM (한 줄로 아주 길다)
+- `TXT _dmarc` — DMARC
+- `CNAME hostingermail-a/-b/-c._domainkey` — 3개 전부
+- `CNAME autodiscover`, `CNAME autoconfig` — 메일 클라이언트 자동설정
+- **`CNAME 66094324 → google.com`, `CNAME 66146959 → google.com`**
+  → Google 사이트 소유 확인. 빠뜨리면 **Search Console 소유권을 잃는다**.
+  `dig` 로는 찾을 수 없어 hPanel Export 로만 확인됐다
+- `TXT @ anthropic-domain-verification-…`
+- `CAA` 12개 — 인증서 발급 기관 제한
+- `ALIAS @ → jiwumission.org.cdn.hstgr.net` / `CNAME www → …cdn.hstgr.net`
+  → **이 둘만 Cloudflare Pages 로 바꾼다.** 나머지는 그대로.
+
+## 3. 실행 순서
+
+### A. Cloudflare 에 존 추가 (사이트는 아직 안 바뀜)
+1. Cloudflare → Add a site → `jiwumission.org` (Free)
+2. 자동 스캔 결과를 `dns-zone-20261216.txt` 와 **한 줄씩 대조**한다.
+   스캔은 ALIAS·숫자 CNAME 을 자주 놓친다. 26개가 다 있는지 센다
+3. 메일 관련 레코드는 **DNS only (회색 구름)** 로 둔다
+
+### B. 네임서버 교체 — 평일 오전 9~10시 ET
+4. Hostinger → 도메인 → Change Nameservers → Cloudflare 가 준 2개
+5. 전파 확인: `dig NS jiwumission.org @8.8.8.8`
+6. **메일 먼저 검증**: `dig MX`, 실제 수·발신 1통씩. 여기서 문제가 있으면
+   네임서버를 Hostinger 로 되돌린다 (되돌리면 원상복구된다)
+
+### C. 사이트를 Cloudflare Pages 로
+7. Pages → `jiwumission` 프로젝트 → Custom domains → `jiwumission.org`, `www` 추가
+8. `hugo.toml` 2행 `baseURL` 을 `https://jiwumission.org/` 로, `static/CNAME` 도 교체
+9. 빌드·배포 후 확인
+
+### D. 리다이렉트
+10. **Cloudflare Bulk Redirects** 에 `bulk-redirects.csv` 업로드 (412건).
+    Pages 의 `_redirects` 는 **무료 플랜 100개 상한**이라 쓸 수 없다 —
+    실측으로 101번째까지만 적용되고 나머지는 조용히 무시된다 (12-16 확인)
+11. `jesusiswith.us` → `jiwumission.org` 전체 301 (Redirect Rule 1개)
+12. Hostinger `.htaccess` 의 `JIWU-DIGEST-REDIRECT` 블록 **삭제** (방향이 반대가 됨)
+
+### E. 마무리
+13. Search Console 에 `jiwumission.org` 등록, 사이트맵 제출, 주소 변경 도구
+14. 다른 맥(info@ 계정) 예약작업 지침은 **이미 jiwumission.org 로 교체됨** (12-16)
+
+## 4. 되돌리는 법
+
+네임서버를 Hostinger 것으로 되돌리면 존 전체가 복구된다 (전파 수십 분).
+`.htaccess` 원본은 `.htaccess.bk` 와 별도 백업이 있다.
+
+## 5. 남은 판단 — 사용자 확인 필요
+
+- `unmatched-list.txt` 81건: 전환 후 404 가 된다. 짝을 알려주거나 버린다
+- 워드프레스 사이트 자체를 어떻게 할지 (Hostinger 에 남길지, 내릴지)
