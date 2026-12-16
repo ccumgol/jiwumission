@@ -44,7 +44,7 @@ target = 'assets/notwatching/hugo_stats.json'
 ############################# Outputs ############################
 [outputs]
 home     = ["HTML", "RSS", "WebAppManifest", "SearchIndex", "llms", "llmsfull", "md"]
-page     = ["HTML", "RSS", "md"]
+page     = ["HTML", "md"]              # RSS 제외: 글 단위 피드는 실사용 없음 (배포 파일 수 절감)
 section  = ["HTML", "RSS", "md"]
 taxonomy = ["HTML", "RSS", "md"]
 term     = ["HTML", "RSS", "md"]

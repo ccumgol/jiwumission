@@ -3,4 +3,33 @@
 {{- $title := .Title -}}
 {{- $page := .Page -}}
 
-{{- partial "image" (dict "Src" $url "Context" $page "Alt" $alt "Class" "img-fluid w-full rounded" "DisplayXL" "800x") -}}
+{{- /* GIF 참조는 같은 이름의 .mp4 가 있으면 <video> 로 내보낸다.
+       원고의 ![image](...gif) 를 고치지 않는 이유: content/ 의 원고는 Notion
+       동기화(nobsync) 산출물이라 본문을 고치면 다음 동기화에 덮인다.
+       mp4 가 없으면 기존 동작(gif 그대로)으로 되돌아간다. */ -}}
+{{- $video := false -}}
+{{- if and (hasSuffix $url ".gif") (not (hasPrefix $url "http")) -}}
+  {{- $mp4Path := printf "%s.mp4" (strings.TrimSuffix ".gif" $url) -}}
+  {{- with $page.Resources.GetMatch $mp4Path -}}
+    {{- $video = . -}}
+  {{- else -}}
+    {{- with $page.Parent -}}
+      {{- with .Resources.GetMatch $mp4Path -}}
+        {{- $video = . -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if $video -}}
+  <video
+    src="{{ $video.RelPermalink }}"
+    class="img-fluid w-full rounded"
+    autoplay
+    loop
+    muted
+    playsinline
+    {{ with $alt }}aria-label="{{ . }}"{{ end }}></video>
+{{- else -}}
+  {{- partial "image" (dict "Src" $url "Context" $page "Alt" $alt "Class" "img-fluid w-full rounded" "DisplayXL" "800x") -}}
+{{- end -}}
