@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — 🤖 인공지능 및 에이전트"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구 분야의 오픈소스 리포지터리 177개 목록입니다."
-description: "코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구 분야의 오픈소스 리포지터리 177개 목록입니다."
+summary: "코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구 분야의 오픈소스 리포지터리 179개 목록입니다."
+description: "코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구 분야의 오픈소스 리포지터리 179개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,7 +12,7 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구. 현재 **177개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구. 현재 **179개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### 🤖 인공지능 및 에이전트 (AI & Agents)
 
@@ -50,6 +50,7 @@ comments: false
 - [Claude SEO](https://github.com/AgriciDaniel/claude-seo) - 하위 스킬 26개·하위 에이전트 19개로 기술 SEO·스키마·E-E-A-T·AI 검색(GEO/AEO, llms.txt)·백링크·지역/다국어 SEO를 점검하고 PDF·엑셀 보고서로 정리하는 클로드 코드용 SEO 스킬(별 약 2만 3천 개, MIT, Python)
 - [Claude Skills](https://github.com/alirezarezvani/claude-skills) - 코딩 에이전트용 플러그인 및 스킬 모음
 - [Claude Trading Skills](https://github.com/tradermonty/claude-trading-skills) - 주식 투자자를 위한 Claude Code 스킬 모음. 시장 분석·차트·경제 일정·종목 선별·매매 전략 개발 지원(별 4,780개, Python, MIT)
+- [claude-code-best-practice](https://github.com/shanraisshan/claude-code-best-practice) - 클로드 코드의 하위 에이전트·명령어·스킬 사용법과 실전 요령 84가지를 예제와 함께 정리한 안내서(별 71,239개, 트렌딩 일간, MIT)
 - [claude-mem](https://github.com/thedotmack/claude-mem) - 클로드 코드·코덱스·제미나이 등 AI 코딩 에이전트가 세션 중에 한 일을 기록·압축해 두었다가 다음 세션에 필요한 맥락만 다시 넣어 주는 기억 도구(별 약 10만 6천 개, TypeScript, Apache-2.0)
 - [claude-plugins-official](https://github.com/anthropics/claude-plugins-official) - 앤스로픽이 직접 검수해 관리하는 클로드 코드 플러그인 공식 디렉터리
 - [CLI-Anything](https://github.com/HKUDS/CLI-Anything) - 블렌더·프리캐드·김프·리브레오피스·draw.io·OBS 같은 GUI 프로그램에 명령줄을 붙여 AI 에이전트가 직접 조작하게 해 주는 CLI 허브(별 50,640개, 홍콩대 HKUDS, Apache-2.0)
@@ -135,6 +136,7 @@ comments: false
 - [OpenResearch](https://github.com/alphaXiv/OpenResearch) - 코딩 에이전트에 논문 검색·정독·비교 능력을 붙여 연구 에이전트로 바꿔 주는 플랫폼. arXiv 플랫폼 alphaXiv 팀이 만들었다(별 5천여 개, Rust, MIT)
 - [openrig](https://github.com/mvschwarz/openrig) - Claude Code·Codex·Pi 같은 코딩 도구를 엮어 역할이 정해진 상시 에이전트 팀을 꾸리는 프레임워크. 맥락을 공유하고 각 에이전트가 자기 작업을 소유한다(별 6,719개, Apache-2.0, TypeScript)
 - [OpenShell](https://github.com/NVIDIA/OpenShell) - 자율 AI 에이전트가 파일·네트워크·자격증명에 어디까지 닿을 수 있는지를 정책으로 선언하면 커널 수준에서 강제해 주는 엔비디아의 에이전트 실행 환경. 에이전트는 실제 자격증명을 보지 못하고, 정책 변경은 형식 검증으로 먼저 걸러 사람이 검토한다(별 14,006개, 하루 +2,456개로 트렌딩 1위, Rust, Apache-2.0)
+- [Opensky](https://github.com/saadkamal/opensky) - 말이나 글로 시키면 앱 열기·클릭·입력을 대신하는 컴퓨터 조작 AI. 오픈AI 스카이다이브의 무료 대안, 맥·윈도우·리눅스, 오프라인 실행 지원(별 2,822개, HN 402점, MIT, JavaScript)
 - [OpenViking](https://github.com/volcengine/OpenViking) - 에이전트 메모리·지식 RAG·스킬을 한 저장소로 묶어 스스로 갱신되는 AI 에이전트용 자기진화형 컨텍스트 데이터베이스(바이트댄스 볼케이노 엔진)
 - [OpenVINO](https://github.com/openvinotoolkit/openvino) - 인텔의 AI 추론 최적화·배포 툴킷으로 파이토치·텐서플로 모델을 CPU·인텔 GPU 등에서 빠르게 실행(별 12810개, C++, Apache-2.0)
 - [OpenWiki](https://github.com/langchain-ai/openwiki) - 코드베이스를 읽어 에이전트가 읽기 좋은 마크다운 위키를 만들고 코드 변경 때마다 자동 갱신하는 랭체인의 CLI(12개 모델 공급자·Notion/Slack/git 커넥터·CI 자체 갱신 지원)
