@@ -41,10 +41,21 @@
 ## 3. 실행 순서
 
 ### A. Cloudflare 에 존 추가 (사이트는 아직 안 바뀜)
-1. Cloudflare → Add a site → `jiwumission.org` (Free)
-2. 자동 스캔 결과를 `dns-zone-20261216.txt` 와 **한 줄씩 대조**한다.
-   스캔은 ALIAS·숫자 CNAME 을 자주 놓친다. 26개가 다 있는지 센다
-3. 메일 관련 레코드는 **DNS only (회색 구름)** 로 둔다
+
+> **⚠ 계정 주의 (12-16 확인).** `ccumgol@gmail.com` 계정에는 jesusiswith.us 도
+> `jiwumission` Pages 프로젝트도 **없다** (도메인 4개: ccumgol.net·mindweb.page·
+> remarkup.app·tododash.app / Pages 5개: myweb·tododash-site·mindweb·ai-reader·
+> tododash-auth). **jiwumission.org 는 `jiwumission` Pages 가 있는 계정에 넣어야**
+> Pages 커스텀 도메인이 apex 까지 깔끔하게 붙는다. 먼저 맞는 계정에 로그인할 것.
+
+1. 맞는 계정에서 Add a site → `jiwumission.org` (Free)
+2. **자동 스캔을 믿지 말고 `cloudflare-import.zone` 을 Import 한다.**
+   (DNS → Records → Import and Export → Import)
+   자동 스캔은 ALIAS 와 숫자 CNAME 을 놓치기 쉽다
+3. **26개가 다 들어갔는지 센다.** 유형별로 CNAME 9 · CAA 12 · TXT 4 · MX 1
+4. 메일 관련 레코드는 전부 **DNS only (회색 구름)** 인지 확인
+5. apex(`@`)와 `www` 는 이 단계에서 **Hostinger 그대로 둔다** —
+   NS 를 바꿔도 아무것도 달라지지 않게 하기 위해서다. Pages 로 돌리는 건 C단계
 
 ### B. 네임서버 교체 — 평일 오전 9~10시 ET
 4. Hostinger → 도메인 → Change Nameservers → Cloudflare 가 준 2개

@@ -320,7 +320,12 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
 
 ### 현재 진행 중
 ```
-(없음)
+- [대기 2026-12-16 18:30 / Agent-C] 도메인 전환 A단계 — Cloudflare 계정 확인 대기
+  막힌 곳: ccumgol@gmail.com 계정에 jesusiswith.us 와 jiwumission Pages 가 없다.
+           다른 계정에 있다. 사용자가 맞는 계정으로 로그인하면 이어서 진행.
+  준비됨: docs/domain-migration/cloudflare-import.zone (26개, 그대로 Import)
+  다음 단계: 맞는 계정 로그인 → Add a site → Import → 26개 대조
+            (12/17 목 오전 B단계에서 NS 교체)
 ```
 
 ### 사용자에게 남은 것 (읽고 지우세요)
