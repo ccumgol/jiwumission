@@ -290,6 +290,7 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
 
 | 날짜 | 갱신자 | 내용 |
 |---|---|---|
+| 2026-12-16 | Claude (**Agent-C**) | **이관한 81건 중 중복 24건 삭제**(사용자 지시) — 이슬비카드 11 · Affinity 7 · 세컨드브레인 5 · 컴초보 1. 새로 들여온 쪽만 지우려고 각 파일이 이관 커밋 67fbda5 가 추가한 것인지 확인한 뒤 삭제했고, 그 글만 쓰던 이미지 42개(7.2MB)도 함께 지웠다(공유 이미지 0). 원본 전부 무사 확인. 빌드 4,681페이지. **최종 57건 추가** |
 | 2026-12-16 | Claude (**Agent-C**) | **워드프레스 미매칭 81건을 Hugo 로 이관.** 도메인 전환 후 404 가 될 글들을 워드프레스가 살아 있을 때 옮겼다. WP REST API 로 본문 수집 → HTML→Markdown → 이미지 128개 webp 변환(긴 변 1600px, 12MB). 분류: 자료실 17 · 성경자료 14 · AI다루기 11 · 이슬비카드 10 · 세컨드브레인 10 · Affinity 7 · 나머지 12. **이미지 한 장짜리 말씀 카드 10건은 같은 종류가 모여 있는 이슬비카드로 보냈다.** 수집 중 두 가지 함정: 제목이 NFD(자모 분리) 유니코드라 분류가 빗나갔고, 이미지 URL 에 한글이 있어 40건이 내려받기 실패했다 — 둘 다 고쳤다. **중복 후보 24건(이슬비카드 11 · Affinity 7 · 세컨드브레인 5)은 지우지 않고 목록만 남겼다** — 워드프레스와 Hugo 의 번호 체계가 달라 자동 대조에서 빠져 있던 것들이다. 검증: hugo 0.164.0 빌드 성공, 페이지 4,729개, 깨진 이미지 링크 0건. 목록: docs/domain-migration/wp-import-20261216.md (커밋 67fbda5) |
 | 2026-12-16 | Claude (**Agent-C**) | **도메인 전환 A단계 완료 — Cloudflare 존 추가·DNS 가져오기.** 먼저 계정을 바로잡았다 — ccumgol 계정에는 jesusiswith.us 도 `jiwumission` Pages 도 없었다. 맞는 계정에서 Free 로 존을 만들고 자동 스캔 대신 `cloudflare-import.zone` 을 업로드했다. **가져오기 직후 두 가지가 망가져 있었다**: ① BIND 상대이름 해석으로 MX 가 `SMTP.GOOGLE.COM.jiwumission.org` 가 됐다 — 그대로 NS 를 바꿨으면 **메일 전멸**. ② Cloudflare 가 CNAME 9개를 전부 프록시로 만들어 DKIM 3개·autodiscover·autoconfig·Google 소유확인 2개가 깨질 상태였다. 둘 다 고쳤다(MX `smtp.google.com`, 프록시 0개). Bulk Redirects 목록 `wp_to_hugo_20261216` 에 412건을 올렸고 **규칙은 만들지 않았다** — C단계 전에 켜면 워드프레스 404 로 보내게 된다. 검증: Hostinger 권위 NS 와 Cloudflare NS 응답을 MX·TXT·CAA·A·CNAME 전 항목 대조해 **불일치 0건** — 네임서버 교체가 무해함을 실측으로 확인. zone status 는 여전히 `pending` 이라 라이브는 안 바뀌었다. 다음은 12/17(목) 오전 B단계(NS 교체 → 메일 검증) |
 | 2026-12-16 | Claude (**Agent-C**) | **도메인 전환 2단계 — DNS·리다이렉트 사전 준비.** 조치 ① jiwumission.org 존을 hPanel Export 로 전수 확보(26개). `dig` 로는 안 보이던 **Google 소유확인 CNAME 2개(`66094324`·`66146959` → google.com)** 와 hostingermail DKIM `-b`·`-c` 를 발견 — 빠뜨렸으면 Search Console 소유권을 잃을 뻔했다. ② 워드프레스 글 493개를 REST API 로 수집하고 Hugo 0.164.0 로컬 빌드(2,737 leaf 페이지)와 제목·슬러그·유사도·포함 4단계로 대조해 **412개(84%) 리다이렉트 지도** 작성. ③ 이를 `static/_redirects` 에 넣었다가 **철회** — Cloudflare Pages 무료 플랜 상한이 100개라 468개 중 101번째까지만 적용되고 367개가 **오류 없이 무시**됐다(이분 탐색으로 #101/#102 경계 실측). 대신 Bulk Redirects(무료 10,000개, 진짜 301)용 CSV 로 전환. ④ 중간에 `_redirects` 가 전혀 안 먹던 원인도 규명 — Cloudflare 가 들어오는 URL 의 퍼센트 인코딩을 **대문자로 정규화**하는데 워드프레스 출력은 소문자였다. 검증: DNSSEC 두 도메인 모두 unsigned(교체 안전), 목적지 표본 30/30 → 200, 출발 경로 412개와 기존 URL 충돌 0건. 산출물은 `docs/domain-migration/` |
@@ -329,7 +330,6 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
   다음 단계: 오늘 20:00 ET B단계 — Hostinger 네임서버를
             karl/vera.ns.cloudflare.com 으로 교체 → 메일 검증 → C단계
   하드 스톱 23:00 (23:30 자동 커밋 전에 정리)
-  사용자 확인 대기: 중복 후보 24건 삭제 여부
 ```
 
 ### 사용자에게 남은 것 (읽고 지우세요)
