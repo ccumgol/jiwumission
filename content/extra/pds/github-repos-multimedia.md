@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — 🎬 멀티미디어 및 창작"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "영상·오디오·이미지 제작과 편집, 창작용 도구 분야의 오픈소스 리포지터리 48개 목록입니다."
-description: "영상·오디오·이미지 제작과 편집, 창작용 도구 분야의 오픈소스 리포지터리 48개 목록입니다."
+summary: "영상·오디오·이미지 제작과 편집, 창작용 도구 분야의 오픈소스 리포지터리 50개 목록입니다."
+description: "영상·오디오·이미지 제작과 편집, 창작용 도구 분야의 오픈소스 리포지터리 50개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,7 +12,7 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-영상·오디오·이미지 제작과 편집, 창작용 도구. 현재 **48개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+영상·오디오·이미지 제작과 편집, 창작용 도구. 현재 **50개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### 🎬 멀티미디어 및 창작 (Multimedia & Creation)
 
@@ -28,6 +28,7 @@ comments: false
 - [Doory](https://github.com/shaongitbd/doory) - 브라우저에서 포스터·카드뉴스·SNS 이미지를 만드는 오픈소스 캔바(Canva) 대안. 자체 호스팅으로 구독료 없이 운영할 수 있다(별 773개, TypeScript)
 - [ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) - 코딩 에이전트용 로컬 영상 편집 FFmpeg 도구 42개와 MCP 서버(별 1.2만, Python, MIT)
 - [FreeVideo](https://github.com/FlashML-org/FreeVideo) - VRAM 8GB PC에서도 MiniMax H3 영상 생성 모델을 돌려 AI 영상을 만드는 로컬 도구(별 5,555개, Python, Apache-2.0)
+- [Horizon](https://github.com/horizon-rust/horizon) - 마인크래프트 자바 에디션 26.3을 러스트로 새로 만든 비공식 클라이언트·서버. 기존 세계와 서버를 그대로 사용, 정품 필요(별 14,582개, 트렌딩 일간, LGPL-3.0, Rust)
 - [HyperFlow H3 Flash](https://github.com/Video-Rebirth/hyperflow-h3-flash) - 영상·오디오 동시 생성 확산 모델을 137억 매개변수·4~8단계로 압축한 INT8/GGUF 버전(별 138개, Python, Apache-2.0)
 - [hyperframes](https://github.com/heygen-com/hyperframes) - HTML로 화면을 작성하면 그대로 완성된 영상으로 렌더링해주는 에이전트용 영상 제작 프레임워크(별 4만 7천여 개, TypeScript, Apache-2.0, GSAP·Puppeteer·ffmpeg 기반)
 - [img2threejs](https://github.com/img2threejs/img2threejs) - 사진 한 장 속 물체를 메시 파일 대신 절차적 Three.js 코드로 복원해 용량이 작고 애니메이션을 붙이기 쉬운 3D 모델로 만들어주는 도구(별 1만 6천여 개, Apache-2.0, Python)
@@ -45,6 +46,7 @@ comments: false
 - [OpenMontage](https://github.com/calesthio/OpenMontage) - 자료 조사·대본·장면 설계·소재 생성·편집·내레이션·렌더링까지 12개 파이프라인으로 나눠 처리해 코딩 어시스턴트를 통째로 영상 제작 스튜디오로 바꾸는 오픈소스 에이전트형 영상 제작 시스템(AGPL-3.0)
 - [OpenPencil](https://github.com/open-pencil/open-pencil) - AI를 전제로 설계된 로컬 우선 오픈소스 디자인 에디터, 피그마 대안
 - [OpenTIE](https://github.com/elyosh/OpenTIE) - 1990년대 스타워즈 우주 전투 시뮬레이터 '타이 파이터'와 'X-윙 얼라이언스'를 현대 시스템에서 돌아가게 이식한 오픈소스 포트(C)
+- [Penpot](https://github.com/penpot/penpot) - 웹·앱 화면을 여럿이 함께 디자인하는 오픈소스 피그마 대안. 브라우저 사용·자체 호스팅 지원(별 63,539개, YouTube Griffin Wooldridge 소개, MPL-2.0, Clojure)
 - [prettymaps](https://github.com/marceloprates/prettymaps) - 오픈스트리트맵 데이터를 가져와 도시의 거리·건물·물길을 포스터처럼 아름다운 지도 그림으로 그려주는 파이썬 라이브러리(osmnx + matplotlib + shapely, 주소나 좌표만 넣으면 몇 줄 코드로 결과가 나온다)
 - [ProWave](https://github.com/fabox-os/Pro-Wave) - 애플 로직 프로 스타일의 음악 제작 프로그램(DAW)을 러스트로 새로 만든 프로젝트. 트랙·미디·피아노 롤·믹서·내장 신시사이저를 갖추고 윈도·맥·리눅스에서 동작(Rust, GPL-3.0)
 - [RACK-02](https://github.com/SSX360/rack-02) - 유클리드 시퀀싱·폴리미터·실시간 보컬 입력·24비트 스템 바운싱을 HTML 파일 하나에 담은 제너러티브 모듈러 테크노 머신(외부 라이브러리 없이 오프라인 구동)
