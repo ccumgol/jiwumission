@@ -290,6 +290,7 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
 
 | 날짜 | 갱신자 | 내용 |
 |---|---|---|
+| 2026-12-16 | Claude (**Agent-C**) | **도메인 전환 A단계 완료 — Cloudflare 존 추가·DNS 가져오기.** 먼저 계정을 바로잡았다 — ccumgol 계정에는 jesusiswith.us 도 `jiwumission` Pages 도 없었다. 맞는 계정에서 Free 로 존을 만들고 자동 스캔 대신 `cloudflare-import.zone` 을 업로드했다. **가져오기 직후 두 가지가 망가져 있었다**: ① BIND 상대이름 해석으로 MX 가 `SMTP.GOOGLE.COM.jiwumission.org` 가 됐다 — 그대로 NS 를 바꿨으면 **메일 전멸**. ② Cloudflare 가 CNAME 9개를 전부 프록시로 만들어 DKIM 3개·autodiscover·autoconfig·Google 소유확인 2개가 깨질 상태였다. 둘 다 고쳤다(MX `smtp.google.com`, 프록시 0개). Bulk Redirects 목록 `wp_to_hugo_20261216` 에 412건을 올렸고 **규칙은 만들지 않았다** — C단계 전에 켜면 워드프레스 404 로 보내게 된다. 검증: Hostinger 권위 NS 와 Cloudflare NS 응답을 MX·TXT·CAA·A·CNAME 전 항목 대조해 **불일치 0건** — 네임서버 교체가 무해함을 실측으로 확인. zone status 는 여전히 `pending` 이라 라이브는 안 바뀌었다. 다음은 12/17(목) 오전 B단계(NS 교체 → 메일 검증) |
 | 2026-12-16 | Claude (**Agent-C**) | **도메인 전환 2단계 — DNS·리다이렉트 사전 준비.** 조치 ① jiwumission.org 존을 hPanel Export 로 전수 확보(26개). `dig` 로는 안 보이던 **Google 소유확인 CNAME 2개(`66094324`·`66146959` → google.com)** 와 hostingermail DKIM `-b`·`-c` 를 발견 — 빠뜨렸으면 Search Console 소유권을 잃을 뻔했다. ② 워드프레스 글 493개를 REST API 로 수집하고 Hugo 0.164.0 로컬 빌드(2,737 leaf 페이지)와 제목·슬러그·유사도·포함 4단계로 대조해 **412개(84%) 리다이렉트 지도** 작성. ③ 이를 `static/_redirects` 에 넣었다가 **철회** — Cloudflare Pages 무료 플랜 상한이 100개라 468개 중 101번째까지만 적용되고 367개가 **오류 없이 무시**됐다(이분 탐색으로 #101/#102 경계 실측). 대신 Bulk Redirects(무료 10,000개, 진짜 301)용 CSV 로 전환. ④ 중간에 `_redirects` 가 전혀 안 먹던 원인도 규명 — Cloudflare 가 들어오는 URL 의 퍼센트 인코딩을 **대문자로 정규화**하는데 워드프레스 출력은 소문자였다. 검증: DNSSEC 두 도메인 모두 unsigned(교체 안전), 목적지 표본 30/30 → 200, 출발 경로 412개와 기존 URL 충돌 0건. 산출물은 `docs/domain-migration/` |
 | 2026-12-16 | Claude (**Agent-C**) | **도메인 전환 1단계 — 영상·소식지 안내 주소를 jiwumission.org 로.** 배경: `jesusiswith.us` 는 소리로 전달될 때 깨진다(듣고 치는 `jesusiswithus.com` 은 **도메인 판매 페이지**, `.org` 는 남의 사이트 — 실측). PPT 표지·슬라이드 링크는 영상 프레임에 박혀 **나중에 못 고친다.** 조치 — ① 예약작업 지침 6곳(`daily-ai-tech-briefing` L94·231·249·300, `weekly-ai-report-sunday` L53, `skills/sns-publish` L30)을 jiwumission.org 로. **다른 맥(info@ 계정, Thunderbolt 파일공유 마운트)과 이 맥 사본 양쪽** 적용. ② 그 주소가 404 나지 않게 Hostinger `public_html/.htaccess` **맨 위**에 `RewriteRule ^digest/(.*)$ https://jesusiswith.us/digest/$1 [R=301,L]` 추가. `RedirectMatch` 가 아닌 이유 — .htaccess 에서는 mod_rewrite 가 mod_alias 보다 먼저 돌아 WordPress 캐치올(`RewriteRule . /index.php [L]`)이 먼저 가져간다. **DNS·MX 는 건드리지 않았다**(메일 위험 0). 검증 — `/digest/*` 3종 **301 → 최종 200**, 쿼리스트링 보존, `/`·`/class/`·`/blog/`·`/databank/`·`/내-소개/` 모두 200(워드프레스 무사), 원본 72줄 그대로 보존(백업 보유). ※ SSH 가 꺼져 있어 hPanel 터미널은 사용 불가 — 임의로 켜지 않았다 |
 | 2026-12-16 | Claude (**Agent-C**) | **배포 파일 수·저장소 용량 줄이기 (Cloudflare·GitHub 한계 대비).** 원인 — `public/` 7,392파일은 이미지(16%)가 아니라 **출력 형식**이 주원인이었다(`[outputs]` 가 page 마다 HTML+RSS+md 3벌). 저장소 196MB 쪽은 반대로 **이미지가 89%**. 조치 — ① `hugo.toml` 에서 `page` 의 `RSS` 제거(글 단위 피드는 실사용 없음) ② gif 4개(21.7MB)를 ffmpeg 로 mp4(1.14MB)로 변환해 **20.5MB 회수**. 원고는 nobsync 동기화 대상이라 본문 `![image](...gif)` 를 **고치지 않고**, `layouts/_default/_markup/render-image.html` 에서 .gif 참조 시 같은 이름 .mp4 가 있으면 `<video autoplay loop muted playsinline>` 로 내보내게 했다(mp4 없으면 기존 동작으로 폴백). 참고로 테마 `partials/image.html` 은 원래 gif 를 처리 없이 통과시키고 있었다. 검증 — 0.164.0 전체 재빌드 성공. **배포 파일 7,392→6,468(-924, -12%)**, xml 1,333→409, **html 2,750 그대로(콘텐츠 손실 없음)**, 용량 427→403MB, 추적 파일 231→211MB, Cloudflare 무료 한계 사용률 37%→32%. `<video>` 2개 문서에 정상 출력, gif 0개·mp4 4개, 홈·섹션 RSS·sitemap·llms.txt 생존 확인. **배포 검증** — 커밋 `c3b0c53`, run 49907826369 성공. 라이브에서 글 단위 RSS 404(의도), 홈·섹션 RSS·sitemap·llms.txt 200, mp4 4개 200(ftyp 헤더 확인), `<video>` 4개가 브라우저에서 자동 재생(오류 0, 해상도 정상) |
@@ -320,12 +321,12 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
 
 ### 현재 진행 중
 ```
-- [대기 2026-12-16 18:30 / Agent-C] 도메인 전환 A단계 — Cloudflare 계정 확인 대기
-  막힌 곳: ccumgol@gmail.com 계정에 jesusiswith.us 와 jiwumission Pages 가 없다.
-           다른 계정에 있다. 사용자가 맞는 계정으로 로그인하면 이어서 진행.
-  준비됨: docs/domain-migration/cloudflare-import.zone (26개, 그대로 Import)
-  다음 단계: 맞는 계정 로그인 → Add a site → Import → 26개 대조
-            (12/17 목 오전 B단계에서 NS 교체)
+- [대기 2026-12-16 18:50 / Agent-C] 도메인 전환 — A단계 완료, B단계 대기
+  완료: Cloudflare 존 추가(Free) + DNS 26개(프록시 0) + Bulk Redirects 412건(Inactive)
+  확인: Hostinger NS 와 Cloudflare NS 응답 불일치 0건 → NS 교체는 무해
+  다음 단계: 12/17(목) 오전 9~10시 ET — Hostinger 에서 네임서버를
+            karl/vera.ns.cloudflare.com 으로 교체 → 메일 먼저 검증 → C단계
+  절차서: docs/domain-migration/README.md (2-1장에 A단계 기록, 3장 B~E단계)
 ```
 
 ### 사용자에게 남은 것 (읽고 지우세요)

@@ -38,6 +38,41 @@
 - `ALIAS @ → jiwumission.org.cdn.hstgr.net` / `CNAME www → …cdn.hstgr.net`
   → **이 둘만 Cloudflare Pages 로 바꾼다.** 나머지는 그대로.
 
+## 2-1. A단계 완료 기록 (2026-12-16 밤)
+
+Cloudflare 존 추가와 DNS 가져오기를 끝냈다. **라이브는 아직 그대로다** (zone status `pending`,
+네임서버는 여전히 Hostinger). 내일 아침엔 B단계부터 시작하면 된다.
+
+| 항목 | 결과 |
+|---|---|
+| 계정 | jesusiswith.us 와 `jiwumission` Pages 가 있는 쪽 Gmail 계정 (ccumgol 계정 **아님**) |
+| 요금제 | Free Website |
+| Cloudflare 네임서버 | `karl.ns.cloudflare.com` · `vera.ns.cloudflare.com` (jesusiswith.us 와 같은 쌍) |
+| DNS 레코드 | **26개** 전부. 프록시 **0개** (전부 DNS only) |
+| Bulk Redirects | 목록 `wp_to_hugo_20261216` · **412건** · 상태 **Inactive**, 규칙 없음 |
+
+**가져오기에서 걸린 함정 2개 (다시 할 일이 있으면 반드시 확인):**
+
+1. **MX 가 망가진다.** BIND 에서 트레일링 닷 없는 이름은 `$ORIGIN` 기준 상대이름이라
+   `SMTP.GOOGLE.COM` 이 `SMTP.GOOGLE.COM.jiwumission.org` 로 들어갔다.
+   그대로 뒀으면 **NS 교체 즉시 메일이 전멸**한다. `smtp.google.com` 으로 고쳤다.
+2. **Cloudflare 가 CNAME 9개를 전부 프록시(주황 구름)로 만든다.** DKIM 3개·
+   autodiscover·autoconfig·Google 소유확인 2개까지 프록시되면 메일과 소유확인이 깨진다.
+   전부 DNS only 로 되돌렸다.
+
+**검증 — 이게 핵심이다.** Hostinger 권위 NS 와 Cloudflare NS 에 같은 질문을 던져
+응답을 대조했다: MX·TXT(SPF/DMARC/DKIM/anthropic)·CAA 12개·apex A·www·autoconfig·
+autodiscover·hostingermail DKIM 3개·Google 소유확인 2개 — **불일치 0건**.
+즉 **내일 네임서버를 바꿔도 달라지는 것이 없다.** 그 뒤에 C단계로 사이트만 옮긴다.
+
+재검증 명령:
+```bash
+for t in MX TXT CAA A; do
+  diff <(dig +short @artemis.dns-parking.com jiwumission.org $t | sort) \
+       <(dig +short @karl.ns.cloudflare.com  jiwumission.org $t | sort) && echo "$t OK"
+done
+```
+
 ## 3. 실행 순서
 
 ### A. Cloudflare 에 존 추가 (사이트는 아직 안 바뀜)
