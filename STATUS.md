@@ -1,5 +1,5 @@
 # STATUS — jiwumission (jesusiswith.us)
-> 마지막 갱신: 2026-12-16 18:50 · 파일 수 12% 감축 배포 완료. 도메인 전환 1단계(영상·소식지 주소 교체) 완료. DNS 이전은 평일 오전 대기.
+> 마지막 갱신: 2026-12-16 19:30 · 파일 수 12% 감축 배포 완료. 도메인 전환 1단계(영상·소식지 주소 교체) 완료. DNS 이전은 평일 오전 대기.
 
 ## 진행 중
 - 도메인 통합 — **jiwumission.org 를 메인, jesusiswith.us 를 301** 로 방향 확정(12-16). 실행 전 단계.
@@ -7,6 +7,7 @@
   최대 위험은 메일(MX=SMTP.GOOGLE.COM) — 네임서버 변경 시 MX·SPF·DKIM 보존 필수.
 
 ## 남은 일 · 보류
+- [ ] 이관한 81건 중 **중복 후보 24건** 삭제 여부 — 사용자 확인 대기 (12-16부터)
 - [ ] **12/17(목) 오전 9~10시 ET** — 네임서버 교체(B단계) 후 메일 검증, 이어서 C~E단계
       ⚠️ MX=SMTP.GOOGLE.COM · SPF/DKIM 보존 필수. 메일 검증 먼저, 사이트 전환은 그 뒤
 - [ ] 전환 완료 후 Hostinger `.htaccess` 의 `JIWU-DIGEST-REDIRECT` 블록 제거
@@ -20,6 +21,7 @@
 - 두 사이트에 같은 글이 중복 발행됨(노션 `Status`→WordPress, `Obsidian_status`→Hugo). 검색 중복 콘텐츠 (12-16 확인)
 
 ## 최근 완료
+- 12-16 워드프레스 미매칭 81건 Hugo 이관 — 이미지 128개 webp, 중복 후보 24건 목록화 (커밋 67fbda5)
 - 12-16 도메인 전환 A단계 완료 — Cloudflare 존·DNS 26개·Bulk Redirects 412건. NS 교체 무해 확인(불일치 0)
 - 12-16 도메인 전환 2단계 준비 — DNS 존 26개 전수 확보 + 워드프레스 412개 리다이렉트 지도 (docs/domain-migration/)
 - 12-16 영상·소식지 안내 주소를 jiwumission.org 로 교체(양쪽 맥 6곳) + Hostinger /digest/* 301 추가, 301→200 검증
