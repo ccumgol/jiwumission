@@ -321,12 +321,13 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
 
 ### 현재 진행 중
 ```
-- [대기 2026-12-16 18:50 / Agent-C] 도메인 전환 — A단계 완료, B단계 대기
-  완료: Cloudflare 존 추가(Free) + DNS 26개(프록시 0) + Bulk Redirects 412건(Inactive)
-  확인: Hostinger NS 와 Cloudflare NS 응답 불일치 0건 → NS 교체는 무해
-  다음 단계: 12/17(목) 오전 9~10시 ET — Hostinger 에서 네임서버를
-            karl/vera.ns.cloudflare.com 으로 교체 → 메일 먼저 검증 → C단계
-  절차서: docs/domain-migration/README.md (2-1장에 A단계 기록, 3장 B~E단계)
+- [시작 2026-12-16 19:05 / Agent-C] 워드프레스 미매칭 81건을 Hugo 로 이관
+  계획: WP REST API 로 본문 수집(전환 전에 반드시) → HTML→MD 변환 →
+        이미지 내려받아 webp 변환 → 섹션 분류 → 중복 후보 표시
+  분류: 2024-08-20~22 6건 → extra/pds · 성경 관련 → bible/bible-resources
+        Affinity·세컨드브레인 등은 기존 글과 제목 대조 후 중복 표시(삭제는 사용자 판단)
+  다음 단계: 81건 id 추출 → 본문 수집
+  주의: 23:30 자동 커밋. 20:00 부터 도메인 전환 B단계 예정
 ```
 
 ### 사용자에게 남은 것 (읽고 지우세요)
