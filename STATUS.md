@@ -1,20 +1,20 @@
 # STATUS — jiwumission
-> 마지막 갱신: 2026-12-16 22:45 · 도메인 전환 완전히 끝. Search Console 등록·주소 변경까지 접수됨.
+> 마지막 갱신: 2026-12-17 00:30 · 도메인 전환·검색 복구·AI 크롤러 차단까지 끝. 열린 것은 작은 개선 항목뿐.
 
 ## 진행 중
-- 없음 (전환 C·D단계 완료, 검증까지 끝)
+- 없음
 
 ## 남은 일 · 보류
 - [ ] Hostinger 워드프레스를 남길지 내릴지 — 사용자 판단 대기
 - [ ] 말씀카드 10건을 성경자료로 옮길지 — 사용자 판단 대기
 
 ## 이슈
-- jiwumission.org(apex) 의 robots.txt 가 아직 지운 옛 파일 68 bytes 를 준다 (www·pages.dev 는 복구됨). 캐시 비우기 2회로도 안 바뀜 — 7일 안에 자동 복구 예상, 다시 확인 필요 (12-16)
-- **jiwumission.org 존에는 AI 크롤러 차단이 하나도 없다** (주석뿐). 옛 도메인 jesusiswith.us 존에는 ClaudeBot·GPTBot 등 약 30종 차단이 걸려 있다 — 메인이 바뀌었으니 같은 설정을 옮겨야 한다 (12-16 발견)
-- robots.txt 에 `Sitemap:` 지시가 없다. 저장소에 넣으면 Cloudflare 관리본을 대체한다 — 선택지는 docs/domain-migration/README.md 2-5 (3) (12-16)
-- canonical 태그가 아예 없다 (테마 기존 동작, 전환 전에도 0개). 도메인이 하나로 모여 급하진 않으나 넣는 편이 낫다 (12-16 확인)
-- 로컬 `pnpm run build` 가 깨진다 — Homebrew Hugo 0.171.1 이 테마 상한 0.165.0 초과. CI(0.164.0)는 정상 (12-15 발견)
+- `robots.txt` 에 `Sitemap:` 지시가 없다. 저장소에 넣으면 Cloudflare 관리본(AI 학습 크롤러 31종 차단)을 대체하므로 넣지 않았다. 사이트맵은 Search Console 에 직접 제출돼 있어 Google 에는 문제 없음 (12-17 최종 확인)
+- canonical 태그가 아예 없다 (홈·글 모두 0개, 테마 기존 동작). 도메인이 하나로 모여 급하진 않으나 넣는 편이 낫다
+- 로컬 `pnpm run build` 가 깨진다 — Homebrew Hugo 0.171.1 이 테마 상한 0.165.0 초과. CI(0.164.0)는 정상. 검증은 CI 와 같은 판 바이너리로 하고 있다 (12-15 발견)
+- `mainSections = ["blog"]` 도 사라진 섹션을 가리킨다. 실제 사용처는 검색 모듈의 fallback 3곳뿐이고 `include_sections` 를 명시해 두어 **타지 않는다** — 지금은 무해하지만 정리하면 좋다 (12-17 확인)
 - GitHub Actions node20 deprecation 경고
+- Cloudflare AI 정책의 `Agents` 항목이 두 존에서 다르다 (jiwumission.org "Allow" / jesusiswith.us "Block on pages with ads"). 광고가 없는 사이트라 실효 차이 없음
 
 ## 최근 완료
 - 12-16 23:30 자동 푸시 해제 — launchd 에이전트 내리고 plist 보관, CLAUDE.md·README·features·manual 서술 정정

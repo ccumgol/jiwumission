@@ -432,28 +432,22 @@ ClaudeBot · GPTBot · CCBot · Google-Extended · Bytespider · Amazonbot 등 *
 (참고: `jesusiswith.us/robots.txt` 는 존 단위 301 을 타지 않고 200 으로 응답한다 —
 Cloudflare 가 엣지에서 직접 내보내기 때문이다. 그래서 설정을 비교할 수 있었다.)
 
-#### 되돌린 뒤의 실제 상태 (12-16 23:00 실측)
+#### 최종 결과 (12-17 확인)
 
-| 주소 | 응답 | 캐시 헤더 |
-|---|---|---|
-| `www.jiwumission.org/robots.txt` | **1,248 bytes** (Cloudflare 관리본, 복구됨) | `no-store` / BYPASS |
-| `jiwumission.pages.dev/robots.txt` | **1,248 bytes** (복구됨) | — |
-| `jiwumission.org/robots.txt` (apex) | **68 bytes** (지운 우리 파일) | `s-maxage=604800` / HIT |
+12-16 밤에 Cloudflare `jiwumission.org` 존의 **AI Crawler and Agent access policies → Training 을
+Disallow** 로 바꾸자, Bot Preference Sync 가 관리본을 새로 만들어 내보내기 시작했다.
+그 과정에서 **apex 가 옛 68 bytes 파일을 주던 문제도 함께 해소**됐다.
 
-apex 만 아직 옛 파일을 준다. Cloudflare 캐시를 그 URL 로 두 번 비웠고(MISS 확인) 그래도
-같은 68 bytes 가 돌아왔다 — 엣지 캐시가 아니라 Cloudflare 쪽 robots.txt 처리(Bot Preference
-Sync 의 호스트별 스냅샷)가 우리 파일을 들고 있는 것으로 보인다. `s-maxage` 가 7일이므로
-늦어도 그 안에, 보통은 다음 동기화에 www 와 같아진다. 내용 자체는 `User-agent: * / Allow: / /
-Sitemap:` 라 해로운 것은 없다. **다시 확인할 것.**
+| | 크기 | `Content-Signal:` | AI 학습 크롤러 | `Sitemap:` |
+|---|---|---|---|---|
+| jiwumission.org | 2,676 bytes | `search=yes,ai-train=no,use=reference` | 31종 Disallow | 없음 |
+| jesusiswith.us | 2,676 bytes | 같음 | 같음 | 없음 |
 
-#### 사이트맵 지시
+두 존의 지시가 같아졌다. `Googlebot`·`Bingbot` 은 차단 목록에 없고 `Allow: /` 도 그대로라
+검색 노출에는 영향이 없다.
 
-사이트맵은 **이미 Search Console 에 직접 제출**돼 2,130페이지가 읽혔으므로 robots.txt 에
-`Sitemap:` 이 없어도 Google 에는 문제가 없다. 넣고 싶다면 선택지는:
+**`Sitemap:` 지시는 여전히 없다.** 저장소에 `static/robots.txt` 를 두면 Cloudflare 관리본을
+대체해 AI 학습 차단이 사라지므로 넣지 않았다. 사이트맵은 **Search Console 에 직접 제출**돼
+2,130페이지가 읽혔으므로 Google 에는 문제가 없다. 굳이 넣으려면 관리본 전체를 저장소로
+가져와 직접 관리해야 하고(목록이 그 시점에 고정됨), 권하지 않는다.
 
-1. **그대로 둔다** (현재).
-2. `static/robots.txt` 에 원하는 지시 전체 + `Sitemap:` 을 직접 쓴다. Cloudflare 관리본은
-   대체되므로 권리 유보 주석이 사라지는 것을 감수해야 한다.
-3. Bot Preference Sync 를 끄고 robots.txt 를 저장소에서 전적으로 관리한다.
-
-사용자 판단 대기.
