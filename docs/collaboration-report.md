@@ -290,6 +290,7 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
 
 | 날짜 | 갱신자 | 내용 |
 |---|---|---|
+| 2026-12-16 | Agent-C | Hostinger .htaccess 의 JIWU-DIGEST-REDIRECT 블록 삭제(서버에 백업). Search Console 에 두 도메인을 도메인 속성으로 등록(TXT 직접 추가), 사이트맵 2,130페이지 제출, 주소 변경 도구 실행. static/robots.txt 신설 |
 | 2026-12-16 | Agent-C | jesusiswith.us 전체 301 → jiwumission.org (D단계 앞당겨 실행). `<base href>` + SRI/CORS 때문에 두 도메인 병행이 불가능함을 브라우저 콘솔로 확인. 이관 글 2건 처리(NotebookLM 썸네일 발행·프리젠테이션 삭제). 중복 후보 5건 발견 |
 | 2026-12-16 | Agent-C | 도메인 전환 C단계 완료 — jiwumission.org 가 Hugo 로 전환. Bulk Redirect 412건 활성화. jesusiswith.us 전체 301 은 미실행 |
 | 2026-12-16 | Agent-C | 이관분 나머지 40건을 섹션 관례에 맞춤(author·categories·summary). 전환 후 깨질 PDF 링크 10개를 `static/pdf/` 로 내재화. 본문 빈 글 2건 draft 처리 |
@@ -327,14 +328,17 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
 
 ### 현재 진행 중
 ```
-- [완료 2026-12-16 / Agent-C] 도메인 전환 D단계 — jesusiswith.us 전체 301
-  원인: baseURL 전환 후 jesusiswith.us 가 스타일 없이 깨져 보임.
-        layouts/partials/basic-seo.html:4 의 <base href="{{ .Permalink }}"> 가
-        jesusiswith.us 페이지에도 jiwumission.org 를 심어 CSS 가 교차 출처가 되고,
-        integrity(SRI) 가 걸려 있어 CORS 없이는 브라우저가 CSS 를 차단했다.
-  조치: Cloudflare jesusiswith.us 존에 Single Redirect 301 (경로·쿼리 보존) 배포.
-  검증: apex·www·하위경로·쿼리 전부 301 → 최종 200, 첫 화면 브라우저로 확인.
-  다음 단계: 중복 후보 5건 사용자 판단 대기 → Hostinger .htaccess 역방향 블록 삭제 → E단계(Search Console)
+- [완료 2026-12-16 / Agent-C] 전환 마무리 — .htaccess 정리 + Search Console
+  .htaccess: JIWU-DIGEST-REDIRECT 9줄 삭제. 지우기 전 서버에 .htaccess.bak-20261216 백업.
+            Hostinger 는 저장 후 Deploy 를 따로 눌러야 반영된다.
+            검증: 원본 IP 로 /digest/* 404(리다이렉트 없음), / 200(문법 오류면 500).
+  Search Console: 로그인된 Google 계정 세 곳 모두에 jesusiswith.us 속성이 없었다.
+            Cloudflare 와 같은 계정에 두 도메인을 도메인 속성으로 등록했다
+            (Cloudflare OAuth 승인 대신 TXT 직접 추가).
+            사이트맵 2,130페이지 제출 성공. 주소 변경 도구 이동 확인(시작일 12/17).
+  robots.txt: 저장소에 없고 Cloudflare Content Signals 가 내보내던 것 — Sitemap 지시가 없었다.
+            static/robots.txt 신설. 배포 후 Cloudflare 가 어떻게 합치는지 확인 필요.
+  다음 단계: 배포 확인 후 라이브 robots.txt 재확인
 ```
 
 ### 사용자에게 남은 것 (읽고 지우세요)

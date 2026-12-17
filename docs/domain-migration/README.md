@@ -328,3 +328,88 @@ Cloudflare `jesusiswith.us` 존 → Rules → Redirect Rules →
 - 본문에 `jesusiswith.us` 를 적어 둔 원고 135개 (매일IT 서명줄 등) — 이제 전부 301 로
   넘어가므로 깨지지는 않는다
 - E단계: Search Console 에 jiwumission.org 등록·사이트맵 제출·주소 변경 도구
+
+---
+
+## 2-5. E단계 완료 기록 — .htaccess 정리 + Search Console (2026-12-16 밤 EST)
+
+### (1) Hostinger `.htaccess` 의 JIWU-DIGEST-REDIRECT 블록 삭제
+
+전환 전에 넣어 둔 블록이 그대로 남아 있었다. 주석 자체가 "지우라"고 적혀 있었다.
+
+```apache
+# BEGIN JIWU-DIGEST-REDIRECT
+# 2026-12-16 added - domain switch prep. /digest/* still lives on jesusiswith.us
+# Remove this block after jiwumission.org becomes the main site.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^digest/(.*)$ https://jesusiswith.us/digest/$1 [R=301,L]
+</IfModule>
+# END JIWU-DIGEST-REDIRECT
+```
+
+방향이 반대가 됐다. 지금 jiwumission.org 는 Cloudflare Pages 를 보므로 이 규칙은
+발동하지 않지만, 무언가 다시 Hostinger 를 가리키면 **jiwumission.org → jesusiswith.us
+→ (존 단위 301) → jiwumission.org 무한 루프**가 된다.
+
+- 지우기 전에 hPanel 파일관리자의 Duplicate 로 서버에 **`.htaccess.bak-20261216`** (2.8 KB) 를 남겼다
+- 1~9행(블록 + 뒤 빈 줄)만 지웠다. Hostinger 는 저장 후 **Deploy 를 따로 눌러야** 반영된다
+- diff 확인: 9줄 삭제 외 변경 없음 → "Deployed 1 change — live on jiwumission.org"
+
+검증 (Hostinger 원본 IP 로 `curl --resolve`):
+
+```
+/digest/              404  (리다이렉트 없음)   ← 전에는 301 → jesusiswith.us
+/digest/presentation/ 404  (리다이렉트 없음)
+/                     200   ← .htaccess 문법 오류면 500 이 난다
+/wp-json/             200
+라이브(Cloudflare)    영향 없음
+```
+
+`/digest/second-brain/` 만 301 이 남는데 이것은 **워드프레스 자체의 옛 슬러그 리다이렉트**이지
+우리 블록이 아니다.
+
+**되돌리는 법**: hPanel 파일관리자에서 `.htaccess.bak-20261216` 을 `.htaccess` 로 덮어쓰고 Deploy.
+
+### (2) Google Search Console
+
+브라우저에 로그인된 **Google 계정 세 개를 모두 확인했는데 jesusiswith.us 속성은 아예 없었다.**
+있던 것은 `https://jiwumission.org/` URL 접두어 속성(옛 워드프레스용, `sitemap_index.xml`
+529페이지 등록)과 다른 프로젝트 속성 하나뿐이었다.
+
+Cloudflare 를 쓰는 것과 **같은 Google 계정**에 등록했다. Google 이 제안하는 Cloudflare 자동
+연동은 **Cloudflare 계정에 Google 권한을 주는 OAuth 승인**이라 쓰지 않고, "모든 DNS 공급업체"
+를 골라 TXT 레코드를 직접 넣었다.
+
+| 도메인 | 속성 유형 | 확인 방법 | 결과 |
+|---|---|---|---|
+| jiwumission.org | 도메인 | Cloudflare DNS 에 TXT 추가 | 소유권 확인됨 |
+| jesusiswith.us | 도메인 | Cloudflare DNS 에 TXT 추가 | 소유권 확인됨 |
+
+TXT 는 1.1.1.1 · 8.8.8.8 · 9.9.9.9 에서 **즉시** 보였고, 양쪽 모두 기존 SPF·DMARC·DKIM 은 그대로다.
+
+**사이트맵**: `https://jiwumission.org/sitemap.xml` 제출 → Google 이 바로 읽어 **2,130 페이지** 발견(성공).
+옛 `sitemap_index.xml`(529페이지)은 지금 404 지만 Search Console 메뉴에 삭제 항목이 없어
+그대로 두었다. 가져오기에 실패하면 Google 이 알아서 정리한다.
+
+**주소 변경 도구**: jesusiswith.us → jiwumission.org
+
+```
+유효성 검사 통과
+  ✓ 홈페이지의 301 리디렉션
+  ✓ 두 사이트 모두 인증
+→ 이동 확인.  시작일 2026년 12월 17일 (Google 표기 기준)
+```
+
+되돌리려면 jesusiswith.us 속성 → 설정 → 주소 변경 → **이전 취소**.
+
+### (3) robots.txt
+
+라이브 robots.txt 에 `User-agent`·`Disallow`·`Sitemap` 이 **하나도 없었다.** 저장소에도
+Hugo 빌드본에도 robots.txt 가 없었고, **Cloudflare 의 Content Signals 기능이 만들어 내보내던 것**이다
+(저작권 관련 주석 덩어리만 있음).
+
+`static/robots.txt` 를 만들어 표준 지시와 사이트맵 위치를 넣었다. 크롤링 허용 범위는
+기존과 같다(제한 없음) — 달라지는 것은 사이트맵을 알려 준다는 점뿐이다.
+
+배포 후 Cloudflare 가 Content Signals 주석을 앞에 붙여 합치는지 확인할 것.

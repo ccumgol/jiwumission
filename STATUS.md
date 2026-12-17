@@ -1,22 +1,21 @@
 # STATUS — jiwumission
-> 마지막 갱신: 2026-12-16 22:20 · 도메인 전환 끝. jiwumission.org 가 메인, jesusiswith.us 는 전체 301.
+> 마지막 갱신: 2026-12-16 22:50 · 도메인 전환 완전히 끝. Search Console 등록·주소 변경까지 접수됨.
 
 ## 진행 중
 - 없음 (전환 C·D단계 완료, 검증까지 끝)
 
 ## 남은 일 · 보류
-- [ ] Hostinger `.htaccess` 의 `JIWU-DIGEST-REDIRECT` 블록 삭제 — 전환으로 방향이 반대가 됨
-- [ ] E단계: Search Console 에 jiwumission.org 등록·사이트맵 제출·주소 변경 도구
 - [ ] Hostinger 워드프레스를 남길지 내릴지 — 사용자 판단 대기
 - [ ] 말씀카드 10건을 성경자료로 옮길지 — 사용자 판단 대기
 
 ## 이슈
 - canonical 태그가 아예 없다 (테마 기존 동작, 전환 전에도 0개). 도메인이 하나로 모여 급하진 않으나 넣는 편이 낫다 (12-16 확인)
-- robots.txt 에 `Sitemap:` 지시가 없다 (12-16 확인)
 - 로컬 `pnpm run build` 가 깨진다 — Homebrew Hugo 0.171.1 이 테마 상한 0.165.0 초과. CI(0.164.0)는 정상 (12-15 발견)
 - GitHub Actions node20 deprecation 경고
 
 ## 최근 완료
+- 12-16 Search Console 두 도메인 등록·사이트맵 2,130페이지 제출·주소 변경 접수, static/robots.txt 신설
+- 12-16 Hostinger .htaccess 의 JIWU-DIGEST-REDIRECT 블록 삭제 (서버에 백업 남김)
 - 12-16 이관분 중복 5건 + 고아 이미지 21개 삭제 (사용자 승인)
 - 12-16 jesusiswith.us 전체 301 → jiwumission.org (Cloudflare Single Redirect). 원인: `<base href>` + SRI/CORS 로 두 도메인 병행 불가
 - 12-16 본문 없던 이관 글 2건 처리 — NotebookLM 썸네일 발행·프리젠테이션 글 삭제 (커밋 c9e704a)
