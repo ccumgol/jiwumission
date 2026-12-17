@@ -178,3 +178,6 @@
 {{ with site.Params.metadata.author }}
   <meta name="twitter:creator" content="@{{ . }}" />
 {{ end }}
+
+<!-- 구조화 데이터 (JSON-LD) — 감사보고서 H-1 -->
+{{ partial "schema-jsonld.html" . }}

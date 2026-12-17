@@ -1,0 +1,167 @@
+{{/*
+  schema-jsonld.html — 구조화 데이터 (JSON-LD)
+  감사보고서_20260904.md 의 H-1 조치. basic-seo.html 끝에서 부른다.
+
+  담는 것
+    Organization / WebSite   모든 페이지 (아래 이유 참고)
+    Article                  content 섹션의 일반 글
+    Course                   /class/<시리즈>/ 목록 — 시리즈 하나가 강좌 하나다
+    BreadcrumbList           조상이 있는 모든 페이지
+
+  문자열을 손으로 짜지 않고 dict 로 만들어 jsonify 한다 —
+  제목·설명에 큰따옴표나 한글이 들어가도 깨지지 않는다.
+  <script> 안은 JS 문맥이라 safeJS 를 거치지 않으면 통째로 JS 문자열로 이스케이프된다.
+
+  담지 않은 것과 이유
+    ItemList      목록에 넣으려면 .Paginator 가 필요한데 본문의 `.Paginate $pages 12`
+                  와 충돌해 빌드가 깨진다. .Pages 로 대신하면 /bible/ 1,126건이
+                  머리글에 통째로 들어간다.
+    SearchAction  이 사이트 검색은 URL 질의가 없는 모달이라 검색 주소를 만들 수 없다.
+    FAQPage       Google 이 2026-05-07 전 사이트 대상 FAQ 리치 결과를 폐지했다.
+
+  알려진 한계 — 페이지네이션 하위 페이지 17개 (/class/ssg/page/2/ 등)
+    Hugo 는 그 페이지들의 .Permalink / .RelPermalink 로도 목록 1쪽 주소를 준다.
+    그래서 Course·BreadcrumbList 의 @id 가 1쪽을 가리키고 여러 URL 에서 겹친다.
+    머리글에서 .Paginator 를 불러 쪽 번호를 알아내면 위와 같은 이유로 빌드가 깨진다.
+    canonical 도 같은 이유로 1쪽을 가리키므로 스키마와 canonical 이 어긋나지는 않는다.
+    그 주소들은 사이트맵에도 넣지 않는다.
+*/}}
+
+{{- $lang := site.Language.Locale | default "ko-KR" -}}
+{{- $home := site.Home.Permalink -}}
+{{- $orgID := printf "%s#organization" $home -}}
+{{- $siteID := printf "%s#website" $home -}}
+{{- $graph := slice -}}
+
+{{/* ---------- 대표 이미지를 절대 URL 하나로 ---------- */}}
+{{- $imgPath := site.Params.metadata.image -}}
+{{- with .Params.images -}}{{- range first 1 . -}}{{- $imgPath = . -}}{{- end -}}{{- end -}}
+{{- with .Params.image -}}{{- $imgPath = . -}}{{- end -}}
+{{- $image := "" -}}
+{{- if hasPrefix $imgPath "http" -}}
+  {{- $image = $imgPath -}}
+{{- else if fileExists (printf "static/%s" $imgPath) -}}
+  {{- $image = $imgPath | absURL -}}
+{{- else -}}
+  {{- with .Resources.GetMatch (printf "*%s*" $imgPath) -}}{{- $image = .Permalink -}}{{- end -}}
+  {{- if not $image -}}
+    {{- with resources.Get $imgPath -}}{{- $image = .Permalink -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{/* ---------- Organization + WebSite ----------
+  @id 로만 참조하고 정의를 홈에만 두면, 다른 페이지에서 publisher·provider 가
+  이름도 로고도 없는 빈 참조가 된다. Google 은 Article 의 publisher 에 이름과
+  로고를 요구하므로 노드를 같은 문서 안에 함께 싣는다 (압축하면 수백 바이트).
+*/}}
+{{- $org := dict
+    "@type" "Organization"
+    "@id" $orgID
+    "name" (site.Params.logo_text | default site.Title)
+    "url" $home
+    "description" site.Params.metadata.description -}}
+{{- with resources.Get site.Params.logo -}}
+  {{- $org = merge $org (dict "logo" (dict
+      "@type" "ImageObject" "url" .Permalink "width" .Width "height" .Height)) -}}
+{{- end -}}
+{{- $sameAs := slice -}}
+{{- range hugo.Data.social.main -}}
+  {{- with .link -}}
+    {{- if hasPrefix . "http" -}}{{- $sameAs = $sameAs | append . -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- with $sameAs -}}{{- $org = merge $org (dict "sameAs" .) -}}{{- end -}}
+{{- $graph = $graph | append $org -}}
+
+{{- $graph = $graph | append (dict
+    "@type" "WebSite"
+    "@id" $siteID
+    "url" $home
+    "name" site.Title
+    "description" site.Params.metadata.description
+    "publisher" (dict "@id" $orgID)
+    "inLanguage" $lang) -}}
+
+{{/* ---------- Article ---------- */}}
+{{- if and .IsPage (not .IsHome) -}}
+  {{/* 워드프레스에서 넘어온 계정명은 저자가 아니다 — 기관 이름으로 돌린다 */}}
+  {{- $junkAuthors := slice "wp-connect" "MyLibrary" -}}
+  {{- $authorName := .Params.author | default site.Params.metadata.author -}}
+  {{- $author := dict "@type" "Person" "name" $authorName -}}
+  {{- if or (in $junkAuthors $authorName) (eq $authorName site.Params.metadata.author) -}}
+    {{- $author = dict "@id" $orgID -}}
+  {{- end -}}
+
+  {{- $article := dict
+      "@type" "Article"
+      "@id" (printf "%s#article" .Permalink)
+      "isPartOf" (dict "@id" $siteID)
+      "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+      "headline" (.Title | truncate 110 "")
+      "url" .Permalink
+      "author" $author
+      "publisher" (dict "@id" $orgID)
+      "inLanguage" $lang -}}
+  {{- with .Description | default .Params.summary | default .Summary -}}
+    {{- $article = merge $article (dict "description" (. | plainify | truncate 300 "")) -}}
+  {{- end -}}
+  {{- if not .Date.IsZero -}}
+    {{- $article = merge $article (dict
+        "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")) -}}
+  {{- end -}}
+  {{- if not .Lastmod.IsZero -}}
+    {{- $article = merge $article (dict
+        "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")) -}}
+  {{- end -}}
+  {{- with $image -}}{{- $article = merge $article (dict "image" .) -}}{{- end -}}
+  {{- with .Params.categories -}}
+    {{- $article = merge $article (dict "articleSection" (index . 0)) -}}
+  {{- end -}}
+  {{- with .Params.tags -}}{{- $article = merge $article (dict "keywords" .) -}}{{- end -}}
+  {{- $graph = $graph | append $article -}}
+{{- end -}}
+
+{{/* ---------- Course ---------- */}}
+{{- if and .IsSection (hasPrefix .RelPermalink "/class/") (ne .RelPermalink "/class/") -}}
+  {{- $course := dict
+      "@type" "Course"
+      "@id" (printf "%s#course" .Permalink)
+      "name" .Title
+      "url" .Permalink
+      "provider" (dict "@id" $orgID)
+      "inLanguage" $lang
+      "isAccessibleForFree" true
+      "hasCourseInstance" (dict "@type" "CourseInstance" "courseMode" "online") -}}
+  {{- with .Description | default .Summary -}}
+    {{- $course = merge $course (dict "description" (. | plainify | truncate 300 "")) -}}
+  {{- end -}}
+  {{- $graph = $graph | append $course -}}
+{{- end -}}
+
+{{/* ---------- BreadcrumbList (화면의 breadcrumb 와 같은 순서) ---------- */}}
+{{- if and (not .IsHome) .Ancestors -}}
+  {{- $items := slice (dict
+      "@type" "ListItem" "position" 1
+      "name" (T "home" | default "Home") "item" $home) -}}
+  {{- $pos := 1 -}}
+  {{- range .Ancestors.Reverse -}}
+    {{- if and (not .IsHome) (ne .Title "Pages") -}}
+      {{- $pos = add $pos 1 -}}
+      {{- $items = $items | append (dict
+          "@type" "ListItem" "position" $pos "name" .Title "item" .Permalink) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $pos = add $pos 1 -}}
+  {{- $items = $items | append (dict
+      "@type" "ListItem" "position" $pos "name" .Title "item" .Permalink) -}}
+  {{- $graph = $graph | append (dict
+      "@type" "BreadcrumbList"
+      "@id" (printf "%s#breadcrumb" .Permalink)
+      "itemListElement" $items) -}}
+{{- end -}}
+
+{{- with $graph -}}
+  <script type="application/ld+json">
+    {{- dict "@context" "https://schema.org" "@graph" . | jsonify | safeJS -}}
+  </script>
+{{- end -}}

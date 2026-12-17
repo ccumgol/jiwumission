@@ -332,6 +332,10 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
 
 ### 현재 진행 중
 ```
+- [시작 2026-12-17 / Agent-C] 스키마 마크업 (감사보고서 H-1)
+  계획: Organization + Article + BreadcrumbList JSON-LD. canonical 을 @id 로 쓴다.
+        기존 JSON-LD 유무부터 확인, 프로젝트 layouts 파티셜로 추가, Hugo 0.164.0 빌드 검증.
+  다음 단계: 감사보고서 H-1 요구사항과 현재 head 의 JSON-LD 확인
 - [완료 2026-12-17 / Agent-C] www.jiwumission.org → apex 301 (감사보고서 C-2)
   조치: Cloudflare jiwumission.org 존 Single Redirect `www.jiwumission.org -> jiwumission.org (301)`.
         템플릿 "Redirect from WWW to root", 매칭 `https://www.*` → `https://${1}`, 301, 쿼리 보존 켬.
