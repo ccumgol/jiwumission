@@ -290,6 +290,7 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
 
 | 날짜 | 갱신자 | 내용 |
 |---|---|---|
+| 2026-12-17 | Agent-C | JSON-LD 구조화 데이터 추가 (Organization·Article·Course·BreadcrumbList) — 감사보고서 H-1 해소 |
 | 2026-12-17 | Agent-C | www → apex 301 (Cloudflare Single Redirect) — 감사보고서 C-2 해소 |
 | 2026-12-17 | Agent-C | canonical 태그 전면 적용 (self-referencing) — 감사보고서 C-1 해소 |
 | 2026-12-16 | Agent-C | 23:30 자동 푸시 해제 + 관련 문서(CLAUDE·README·features·manual) 서술 정정 |
@@ -332,10 +333,14 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
 
 ### 현재 진행 중
 ```
-- [시작 2026-12-17 / Agent-C] 스키마 마크업 (감사보고서 H-1)
-  계획: Organization + Article + BreadcrumbList JSON-LD. canonical 을 @id 로 쓴다.
-        기존 JSON-LD 유무부터 확인, 프로젝트 layouts 파티셜로 추가, Hugo 0.164.0 빌드 검증.
-  다음 단계: 감사보고서 H-1 요구사항과 현재 head 의 JSON-LD 확인
+- [완료 2026-12-17 / Agent-C] JSON-LD 구조화 데이터 (감사보고서 H-1)
+  조치: layouts/partials/schema-jsonld.html 신설(167줄), basic-seo.html 끝에서 호출.
+        Organization·WebSite(전 페이지) / Article 1,708 / BreadcrumbList 2,425 / Course 9.
+        dict+jsonify 로 생성(한글·따옴표 안전), <script> 안이라 safeJS 필수.
+  검증: 빌드 4,686p 새 경고 없음 · 2,426 블록 전부 JSON 파싱 성공 · 빈 @id 참조 0 ·
+        Schema.org validator 라이브 3개 totalNumErrors 0.
+  부수 발견: content 에 author "wp-connect" 36 · "MyLibrary" 19 (워드프레스 잔재).
+        스키마에서는 기관으로 우회, 원고는 손대지 않음.
 - [완료 2026-12-17 / Agent-C] www.jiwumission.org → apex 301 (감사보고서 C-2)
   조치: Cloudflare jiwumission.org 존 Single Redirect `www.jiwumission.org -> jiwumission.org (301)`.
         템플릿 "Redirect from WWW to root", 매칭 `https://www.*` → `https://${1}`, 301, 쿼리 보존 켬.

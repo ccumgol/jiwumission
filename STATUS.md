@@ -1,5 +1,5 @@
 # STATUS — jiwumission
-> 마지막 갱신: 2026-12-17 01:40 · 도메인 전환·검색 복구·AI 크롤러 차단까지 끝. 열린 것은 작은 개선 항목뿐.
+> 마지막 갱신: 2026-12-17 02:40 · 도메인 전환·검색 복구·AI 크롤러 차단까지 끝. 열린 것은 작은 개선 항목뿐.
 
 ## 진행 중
 - 없음
@@ -9,6 +9,7 @@
 - [ ] 말씀카드 10건을 성경자료로 옮길지 — 사용자 판단 대기
 
 ## 이슈
+- 워드프레스 이관 잔재 `author: wp-connect` 36건 · `MyLibrary` 19건 — 사람 이름이 아니다. 스키마는 기관으로 우회했으나 원고는 그대로 (12-17 발견)
 - `robots.txt` 에 `Sitemap:` 지시가 없다. 저장소에 넣으면 Cloudflare 관리본(AI 학습 크롤러 31종 차단)을 대체하므로 넣지 않았다. 사이트맵은 Search Console 에 직접 제출돼 있어 Google 에는 문제 없음 (12-17 최종 확인)
 - 로컬 `pnpm run build` 가 깨진다 — Homebrew Hugo 0.171.1 이 테마 상한 0.165.0 초과. CI(0.164.0)는 정상. 검증은 CI 와 같은 판 바이너리로 하고 있다 (12-15 발견)
 - `mainSections = ["blog"]` 도 사라진 섹션을 가리킨다. 실제 사용처는 검색 모듈의 fallback 3곳뿐이고 `include_sections` 를 명시해 두어 **타지 않는다** — 지금은 무해하지만 정리하면 좋다 (12-17 확인)
@@ -16,6 +17,7 @@
 - Cloudflare AI 정책의 `Agents` 항목이 두 존에서 다르다 (jiwumission.org "Allow" / jesusiswith.us "Block on pages with ads"). 광고가 없는 사이트라 실효 차이 없음
 
 ## 최근 완료
+- 12-17 JSON-LD 구조화 데이터 (Organization·WebSite·Article·Course·BreadcrumbList) — 감사보고서 H-1 해소, Schema.org validator 오류 0
 - 12-17 www → apex 301 (Cloudflare Single Redirect) — 감사보고서 C-2 해소
 - 12-17 canonical 태그 전면 적용 (self-referencing, 2,838개) — 감사보고서 최우선 항목 C-1 해소
 - 12-16 23:30 자동 푸시 해제 — launchd 에이전트 내리고 plist 보관, CLAUDE.md·README·features·manual 서술 정정
