@@ -333,6 +333,14 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
 
 ### 현재 진행 중
 ```
+- [시작 2026-12-17 / Agent-C] og:image 보강 (감사보고서 Low — SNS·카카오톡 공유 썸네일)
+  실측: og:image 는 이미 있다(감사보고서 "전 페이지 부재"는 사실과 다름). 다만 빌드본
+        2,748개 중 854개 누락 → 별칭 399 제외 실제 455개. 원인은 basic-seo.html 이
+        `images/foo.webp` 같은 섹션 리소스를 못 찾는 것(공용 image.html 에는 있는
+        `.Parent.Resources.GetMatch` 분기가 없다). 추가로 og:image:type 이 `image/.png` 로 깨짐.
+  계획: basic-seo.html 의 og 이미지 블록을 재작성 — static → 페이지 리소스 → 섹션 리소스 →
+        assets 순으로 찾고, MIME 수정, og:image:alt 추가. 공유 호환 포맷 여부는 확인 후 결정.
+  다음 단계: webp OG 호환성 확인 → 파티셜 수정 → Hugo 0.164.0 빌드 → 전수 측정 → 커밋
 - [완료 2026-12-17 / Agent-C] JSON-LD 구조화 데이터 (감사보고서 H-1)
   조치: layouts/partials/schema-jsonld.html 신설(167줄), basic-seo.html 끝에서 호출.
         Organization·WebSite(전 페이지) / Article 1,708 / BreadcrumbList 2,425 / Course 9.

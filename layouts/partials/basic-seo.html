@@ -99,74 +99,140 @@
 
 
 <!-- ######### OpenGraph and Twitter image meta ############## -->
+{{/*
+  감사보고서 Low — SNS·카카오톡 공유 썸네일.
 
-<!-- check cdn/static image -->
-{{ if or (hasPrefix $imagePath "http") (fileExists (add `static/` (string $imagePath))) }}
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="{{ $imagePath | absURL }}" />
-  <meta property="og:image" content="{{ $imagePath | absURL }}" />
+  고친 것 세 가지:
+  1) 섹션 리소스를 못 찾던 문제. 원고 644개가 `image: "images/foo.webp"` 처럼
+     섹션 폴더의 이미지를 가리키는데, 옛 코드는 static/ 과 assets/ 와 페이지
+     번들 리소스만 봤다. 공용 image.html 에 있는 `.Parent.Resources` 분기가
+     빠져 있어 455개 페이지에 og:image 가 아예 없었다.
+  2) 이미지를 못 찾으면 태그를 통째로 생략하던 것 → 사이트 기본 이미지로 폴백.
+     이제 모든 페이지에 썸네일이 보장된다.
+  3) og:image:type 이 `image/.png` 로 나오던 것 (path.Ext 가 점을 포함).
+
+  공유처 호환을 위해 JPEG 파생본을 쓴다. WebP 를 거부한다는 카카오 공식 문서는
+  없지만 PC 카카오톡·LinkedIn 에서 깨진 사례 보고가 있고, 변환 비용이 낮다.
+  SVG 는 어느 공유처도 읽지 못하므로 기본 이미지로 돌린다.
+*/}}
+
+{{/* --- 1단계: 이미지 후보를 Hugo 리소스 또는 절대 URL 로 해석 --- */}}
+{{ $ogURL := "" }}
+{{ $ogRes := false }}
+{{ if hasPrefix $imagePath "http" }}
+  {{ $ogURL = $imagePath }}
+{{ else if fileExists (add `static/` (string $imagePath)) }}
+  {{ $ogURL = $imagePath | absURL }}
 {{ else }}
-  <!-- check cdn/static image -->
-
-  <!-- content and assets image path variable -->
-  {{ $contentImage:= .Resources.GetMatch (printf "*%s*" $imagePath) }}
-  {{ $assetImage:= fileExists (add `assets/` (string $imagePath)) }}
-
-
-  <!-- check image existence -->
-  {{ if or $contentImage $assetImage }}
-    <!-- content or assets folder detection -->
-    {{ if $contentImage }}
-      {{ .Scratch.Set "image-exists" $contentImage }}
-    {{ else if $assetImage }}
-      {{ .Scratch.Set "image-exists" (resources.Get $imagePath) }}
-    {{ end }}
-
-    {{ $image:= .Scratch.Get "image-exists" }}
-
-
-    <!-- image extension -->
-    {{ $imageExt:= path.Ext $image }}
-
-
-    <!-- If not SVG  -->
-    {{ if ne $imageExt `.svg` }}
-      {{ $imageWidth := $image.Width }}
-      {{ $imageHeight := $image.Height }}
-      {{ if (and (gt $imageWidth 144) (gt $imageHeight 144)) }}
-        <meta property="og:image" content="{{ $image.Permalink }}" />
-        <meta name="twitter:image" content="{{ $image.Permalink }}" />
-        <meta
-          name="twitter:card"
-          content="{{- if (and (gt $imageWidth 300) (gt $imageHeight 157) (not (eq $imageWidth $imageHeight))) -}}summary_large_image{{- else -}}summary{{- end -}}" />
-      {{ end }}
-      <!-- /if image gt 144px -->
-      <meta property="og:image:width" content="{{ $imageWidth }}" />
-      <meta property="og:image:height" content="{{ $imageHeight }}" />
-    {{ end }}
-
-
-    <!-- /if not svg -->
-    <meta
-      property="og:image:type"
-      content="image/{{- if eq $imageExt `.svg` -}}
-        svg+xml
-      {{- else -}}
-        {{- replaceRE `^jpg$` `jpeg` $imageExt -}}
-      {{- end -}}" />
+  {{ with .Resources.GetMatch $imagePath }}
+    {{ $ogRes = . }}
   {{ end }}
-
-
-  <!-- /if image exist -->
+  {{ if not $ogRes }}
+    {{ with .Parent }}
+      {{ with .Resources.GetMatch $imagePath }}
+        {{ $ogRes = . }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+  {{ if and (not $ogRes) (fileExists (add `assets/` (string $imagePath))) }}
+    {{ $ogRes = resources.Get $imagePath }}
+  {{ end }}
 {{ end }}
-<!-- /check cdn/static image -->
+
+{{/* --- 2단계: 부적합하면 사이트 기본 이미지로 폴백 --- */}}
+{{ $fallback := site.Params.metadata.image }}
+{{ if and (not $ogURL) (not $ogRes) }}
+  {{ with resources.Get $fallback }}
+    {{ $ogRes = . }}
+  {{ end }}
+{{ end }}
+{{ if $ogRes }}
+  {{ $ext := lower (strings.TrimPrefix "." (path.Ext $ogRes.RelPermalink)) }}
+  {{/* SVG 와 너무 작은 이미지(가로세로 200px 미만)는 공유처가 쓰지 못한다 */}}
+  {{ if or (eq $ext "svg") (lt $ogRes.Width 200) (lt $ogRes.Height 200) }}
+    {{ $ogRes = false }}
+    {{ with resources.Get $fallback }}
+      {{ $ogRes = . }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{/* --- 3단계: JPEG 파생본. 긴 변 1200 을 넘으면 줄인다 --- */}}
+{{ $ogImage := false }}
+{{ with $ogRes }}
+  {{ if or (gt .Width 1200) (gt .Height 1200) }}
+    {{ $ogImage = .Fit "1200x1200 jpg q85" }}
+  {{ else }}
+    {{ $ogImage = .Resize (printf "%dx jpg q85" .Width) }}
+  {{ end }}
+{{ end }}
+
+{{/* --- 4단계: 출력 --- */}}
+{{ $ogAlt := $title }}
+{{ if $ogImage }}
+  <meta property="og:image" content="{{ $ogImage.Permalink }}" />
+  <meta property="og:image:width" content="{{ $ogImage.Width }}" />
+  <meta property="og:image:height" content="{{ $ogImage.Height }}" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:alt" content="{{ $ogAlt }}" />
+  <meta name="twitter:image" content="{{ $ogImage.Permalink }}" />
+  <meta
+    name="twitter:card"
+    content="{{- if and (gt $ogImage.Width 300) (gt $ogImage.Height 157) (ne $ogImage.Width $ogImage.Height) -}}
+      summary_large_image
+    {{- else -}}
+      summary
+    {{- end -}}" />
+{{ else if $ogURL }}
+  <meta property="og:image" content="{{ $ogURL }}" />
+  <meta property="og:image:alt" content="{{ $ogAlt }}" />
+  <meta name="twitter:image" content="{{ $ogURL }}" />
+  <meta name="twitter:card" content="summary_large_image" />
+{{ end }}
 <!-- ######### /OpenGraph and Twitter image meta ############## -->
 
 <!-- ######### OpenGraph others meta ############## -->
+{{/*
+  같은 공유 카드의 결함 세 가지를 함께 고쳤다 (감사보고서 Low):
+  - 글까지 og:type 이 website 였다 → 본문 글은 article + 발행·수정 시각
+  - og:site_name·og:locale 부재 → 공유 카드에 사이트 이름이 뜨지 않았다
+  - twitter:creator="@JIWU Mission" → 공백이 들어가 유효한 핸들이 아니었다.
+    기관 계정 핸들(metadata.twitter)을 쓴다.
+*/}}
+{{ $ogLocale := "" }}
+{{ with site.Language.Locale }}
+  {{ $parts := split . "-" }}
+  {{ if eq (len $parts) 2 }}
+    {{ $ogLocale = printf "%s_%s" (lower (index $parts 0)) (upper (index $parts 1)) }}
+  {{ else }}
+    {{ $ogLocale = . }}
+  {{ end }}
+{{ end }}
 <meta property="og:title" content="{{ $title }}" />
 <meta property="og:description" content="{{ $description }}" />
-<meta property="og:type" content="website" />
 <meta property="og:url" content="{{ .Permalink }}" />
+<meta property="og:site_name" content="{{ site.Title }}" />
+{{ with $ogLocale }}
+  <meta property="og:locale" content="{{ . }}" />
+{{ end }}
+{{ if and .IsPage (not .IsHome) }}
+  <meta property="og:type" content="article" />
+  {{ if not .Date.IsZero }}
+    <meta
+      property="article:published_time"
+      content="{{ .Date.Format `2006-01-02T15:04:05Z07:00` }}" />
+  {{ end }}
+  {{ if not .Lastmod.IsZero }}
+    <meta
+      property="article:modified_time"
+      content="{{ .Lastmod.Format `2006-01-02T15:04:05Z07:00` }}" />
+  {{ end }}
+  {{ with .Params.categories }}
+    <meta property="article:section" content="{{ index . 0 }}" />
+  {{ end }}
+{{ else }}
+  <meta property="og:type" content="website" />
+{{ end }}
 
 <!-- ########## twitter others meta ############### -->
 <meta name="twitter:title" content="{{ $title }}" />
@@ -174,8 +240,6 @@
 
 {{ with site.Params.metadata.twitter }}
   <meta name="twitter:site" content="@{{ . }}" />
-{{ end }}
-{{ with site.Params.metadata.author }}
   <meta name="twitter:creator" content="@{{ . }}" />
 {{ end }}
 
