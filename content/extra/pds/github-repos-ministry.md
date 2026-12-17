@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — ⛪ 기독교 사역 및 비영리"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "교회 관리, 예배·찬양 송출, 성경 도구, 후원·자원봉사 등 비영리 행정 분야의 오픈소스 리포지터리 117개 목록입니다."
-description: "교회 관리, 예배·찬양 송출, 성경 도구, 후원·자원봉사 등 비영리 행정 분야의 오픈소스 리포지터리 117개 목록입니다."
+summary: "교회 관리, 예배·찬양 송출, 성경 도구, 후원·자원봉사 등 비영리 행정 분야의 오픈소스 리포지터리 118개 목록입니다."
+description: "교회 관리, 예배·찬양 송출, 성경 도구, 후원·자원봉사 등 비영리 행정 분야의 오픈소스 리포지터리 118개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,7 +12,7 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-교회 관리, 예배·찬양 송출, 성경 도구, 후원·자원봉사 등 비영리 행정. 현재 **117개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+교회 관리, 예배·찬양 송출, 성경 도구, 후원·자원봉사 등 비영리 행정. 현재 **118개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### ⛪ 기독교 사역 및 비영리 (Ministry & Non-Profit)
 
@@ -24,6 +24,7 @@ comments: false
 - [B1App](https://github.com/ChurchApps/B1App) - 코딩 없이 교회 홈페이지를 만들고 같은 내용을 교인용 모바일 앱으로 내보내는 오픈소스 교회 웹사이트 빌더. 설교 영상·주보·헌금 안내·소그룹 정보를 한 곳에서 관리한다(별 28개, MIT, TypeScript)
 - [B1Mobile](https://github.com/ChurchApps/B1Mobile) - 무료 교회 플랫폼 B1.church의 모바일 앱. 성도가 휴대폰으로 온라인 헌금·체크인·예배 중계·주소록을 이용(별 12개, TypeScript, MIT)
 - [BaryMusic](https://github.com/barypia/barymusic) - 찬양 곡 라이브러리와 콘티를 관리하고 외부 화면에 실시간 가사를 송출하는 웹 앱(윈도우 포터블·도커 제공, GPL-3.0)
+- [Believers Sword](https://github.com/JenuelDev/Believers-Sword) - 여러 번역본 읽기, 색깔별 형광펜, 묵상 노트, 기도 목록, 주석·번역 비교를 담은 무료 데스크톱 성경 앱. 윈도우·맥·리눅스, 오프라인 사용(별 49개, GPL-3.0)
 - [Bentopdf](https://github.com/alam00000/bentopdf) - 브라우저 내에서 WebAssembly로 구동되어 서버 전송 없이 안전하게 PDF를 편집·변환할 수 있는 프라이버시 중심 툴킷
 - [bible](https://github.com/thiagobodruk/bible) - 35개 언어·90개 역본의 성경 본문을 JSON과 XML로 정리해 바로 쓸 수 있게 한 데이터 저장소. 성경 앱·구절 검색·예배 자막 프로그램의 기초 데이터로 알맞다(별 740개, MIT)
 - [Bible (jessespencer)](https://github.com/jessespencer/bible) - 상호 참조 34만 개를 그린 아틀라스, 성경 인물 157명 연대표, 성경 암송 도우미를 담은 웹앱 모음(별 2개, MIT, TypeScript)

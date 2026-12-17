@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — 🤖 인공지능 및 에이전트"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구 분야의 오픈소스 리포지터리 179개 목록입니다."
-description: "코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구 분야의 오픈소스 리포지터리 179개 목록입니다."
+summary: "코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구 분야의 오픈소스 리포지터리 181개 목록입니다."
+description: "코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구 분야의 오픈소스 리포지터리 181개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,7 +12,7 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구. 현재 **179개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구. 현재 **181개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### 🤖 인공지능 및 에이전트 (AI & Agents)
 
@@ -103,6 +103,7 @@ comments: false
 - [Kronos](https://github.com/shiyu-coder/Kronos) - 주가 캔들 등 금융 시계열을 하나의 언어처럼 학습시킨 오픈소스 기반 모델(별 42,770개, MIT, Python)
 - [LangBot](https://github.com/langbot-app/LangBot) - AI 모델·Dify·n8n 워크플로를 디스코드·슬랙·텔레그램·위챗 등 메신저 봇으로 연결하는 플랫폼(별 23,002개, 트렌딩 일간 1위, Apache-2.0, Python)
 - [last30days-skill](https://github.com/mvanhorn/last30days-skill) - 주제를 주면 최근 30일간 레딧·X·유튜브·해커 뉴스 등의 실제 대화를 모아 근거와 함께 요약하는 AI 에이전트용 조사 스킬(별 70,771개, Python, MIT)
+- [localGPT](https://github.com/yazinsai/localgpt) - 내 컴퓨터의 올라마·LM Studio·llama.cpp·vLLM 모델을 아이폰·안드로이드에서 챗GPT처럼 쓰게 해 주는 앱. QR 코드로 연결(별 46개, HN Show HN, MIT, TypeScript)
 - [Locally Uncensored](https://github.com/PurpleDoubleD/locally-uncensored) - 채팅·이미지와 영상 생성·코딩 에이전트를 한 앱에 모은 윈도·리눅스용 로컬 AI 스튜디오, 도커·터미널·클라우드 없이 실행(별 6,291개, TypeScript, AGPL-3.0)
 - [LoopForge](https://github.com/Tencent/LoopForge) - 코딩 에이전트(Claude Code·Codex 등)가 도커 샌드박스에서 일하고 사람 승인 단계를 둔 작업 흐름(LOOP)을 되풀이하는 텐센트의 자체 호스팅 작업 공간(별 6천, Go, MIT)
 - [lossless-memory](https://github.com/aru-labs/lossless-memory) - 개인용 AI의 장기 기억을 요약 없이 원문 그대로 보관하고 모든 항목에 타임스탬프를 붙이는 도구(별 102개, Python, MIT)
@@ -127,6 +128,7 @@ comments: false
 - [oMLX](https://github.com/jundot/omlx) - KV 캐시를 메모리(핫)와 SSD(콜드) 두 계층에 유지해 컨텍스트가 바뀌어도 지난 맥락을 재사용하는 애플 실리콘용 로컬 LLM 추론 서버(맥 메뉴 막대 관리, LLM·VLM·OCR·임베딩·리랭커 지원)
 - [Omnara](https://github.com/omnara-ai/omnara) - 클로드 매니지드 에이전트나 오픈AI 에이전트 API 대신 내 서버에서 직접 돌릴 수 있는 오픈소스 에이전트 운영 플랫폼(별 3,175개, Apache-2.0, Go)
 - [OmniRoute](https://github.com/diegosouzapw/OmniRoute) - 290여 공급자·500여 모델을 단일 OpenAI 호환 엔드포인트로 묶는 MIT AI 게이트웨이(쿼터 인식 자동 폴백·토큰 압축)
+- [OpenAI Plugins](https://github.com/openai/plugins) - 오픈AI 코딩 도구 코덱스(Codex)용 공식 플러그인 예제 모음. 피그마·노션 연결, iOS·macOS 앱 개발, 웹앱 배포 등을 스킬·MCP 묶음으로 제공(별 11,204개, 트렌딩 일간, 라이선스 표기 없음, JavaScript)
 - [OpenClaw](https://github.com/steipete/openclaw) - 개인 하드웨어에서 메신저와 AI 에이전트를 연결해주는 비서
 - [opencode](https://github.com/anomalyco/opencode) - 터미널에서 돌아가는 오픈소스 코딩 에이전트로 로컬 모델 서버와 붙여 쓸 수 있다
 - [OpenComputer](https://github.com/diggerhq/opencomputer) - AI 개발 에이전트 데빈의 오픈소스 대안, 직접 설치해 AI에게 개발 작업을 맡길 수 있음(별 1,135개, TypeScript, Apache-2.0)

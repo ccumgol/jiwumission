@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — 🛡️ 보안"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "보안 점검, 프라이버시 보호, 취약점 분석 도구 분야의 오픈소스 리포지터리 29개 목록입니다."
-description: "보안 점검, 프라이버시 보호, 취약점 분석 도구 분야의 오픈소스 리포지터리 29개 목록입니다."
+summary: "보안 점검, 프라이버시 보호, 취약점 분석 도구 분야의 오픈소스 리포지터리 30개 목록입니다."
+description: "보안 점검, 프라이버시 보호, 취약점 분석 도구 분야의 오픈소스 리포지터리 30개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,7 +12,7 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-보안 점검, 프라이버시 보호, 취약점 분석 도구. 현재 **29개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+보안 점검, 프라이버시 보호, 취약점 분석 도구. 현재 **30개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### 🛡️ 보안 (Security)
 
@@ -44,4 +44,5 @@ comments: false
 - [Stroq](https://github.com/AGGIB/Stroq) - 클로드 코드·코덱스 세션을 분석해 외부 글이 시킨 명령과 유출된 키를 찾고 로컬 훅으로 막아 주는 감사 도구(별 약 85개, TypeScript, Apache-2.0)
 - [Talos](https://github.com/wjhuang88/talos) - 모델과 셸 사이에 권한 커널을 두어 파일 쓰기·삭제·git 쓰기·셸 실행·네트워크·MCP 호출을 정확한 인자에 묶어 단 한 번 30초만 허용하는 러스트 에이전트 런타임(Apache 2.0)
 - [ts-cms-ep-sfx](https://github.com/ApelegHQ/ts-cms-ep-sfx) - 브라우저 안에서 파일을 암호화해 '스스로 복호화되는 HTML 한 장'으로 만들어 주는 도구. AES-256-GCM과 CMS(PWRI) 표준을 쓰고 서버로 아무것도 보내지 않으며, OpenSSL로도 복호화할 수 있어 다른 도구와 호환된다(별 29개, TypeScript, Apache-2.0)
+- [Varlock](https://github.com/dmno-dev/varlock) - AI 코딩 에이전트에 비밀값을 노출하지 않도록 .env를 스키마로 관리하는 도구. 값 검사·민감값 표시·로그 속 비밀 가리기(별 5,585개, YouTube OrcDev 소개, MIT, TypeScript)
 - [VoidAccess](https://github.com/KatrielMoses/voidaccess) - 검색어에서 관계 그래프까지 13단계로 자동 분석하는 자체 호스팅 다크웹 위협 인텔리전스 플랫폼
