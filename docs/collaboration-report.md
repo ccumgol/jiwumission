@@ -290,6 +290,7 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
 
 | 날짜 | 갱신자 | 내용 |
 |---|---|---|
+| 2026-12-17 | Agent-C | www → apex 301 (Cloudflare Single Redirect) — 감사보고서 C-2 해소 |
 | 2026-12-17 | Agent-C | canonical 태그 전면 적용 (self-referencing) — 감사보고서 C-1 해소 |
 | 2026-12-16 | Agent-C | 23:30 자동 푸시 해제 + 관련 문서(CLAUDE·README·features·manual) 서술 정정 |
 | 2026-12-16 | Agent-C | 사이트 검색 복구(`include_sections` 가 사라진 blog 섹션을 가리킴, issue_report Issue 44) · jiwumission.org 존 AI 학습 크롤러 차단 |
@@ -331,6 +332,13 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
 
 ### 현재 진행 중
 ```
+- [완료 2026-12-17 / Agent-C] www.jiwumission.org → apex 301 (감사보고서 C-2)
+  조치: Cloudflare jiwumission.org 존 Single Redirect `www.jiwumission.org -> jiwumission.org (301)`.
+        템플릿 "Redirect from WWW to root", 매칭 `https://www.*` → `https://${1}`, 301, 쿼리 보존 켬.
+        기존 규칙 0개라 충돌 없음(1/10 사용). static/_redirects 는 경로만 매칭해 쓸 수 없다.
+        배포 시 "www 가 프록시되지 않을 수 있다" 경고 → DNS 는 건드리지 않고 규칙만 배포 후 실측 확인.
+  검증: www 전부 301 → apex (경로·쿼리 보존), apex 는 200 그대로, http://www 는 2단계로 apex 도달.
+        옛 도메인 jesusiswith.us·www 도 여전히 301 → apex 200.
 - [완료 2026-12-17 / Agent-C] canonical 태그 전면 적용 (감사보고서 C-1)
   원인: basic-seo.html 의 canonical 블록이 `{{ with .Params.canonical }}` 로 감싸여 있어
         프론트매터에 canonical: 을 적은 글에만 나왔다. 그런 글이 하나도 없어 전 사이트 0건.
