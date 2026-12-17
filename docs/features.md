@@ -12,7 +12,7 @@
 graph LR
   S["🤖 '예정됨' 예약 작업<br/>(매일 밤 IT뉴스 작성<br/>+ 추천 리포 목록 갱신)"] --> C
   N["📝 Notion / 직접 작성<br/>(강좌·성경자료 등 원고)"] --> C["content/*.md<br/>(내 맥북 저장소)"]
-  C -->|매일 23:30<br/>auto_push.sh| G["GitHub<br/>ccumgol/jiwumission"]
+  C -->|사람이 커밋·푸시| G["GitHub<br/>ccumgol/jiwumission"]
   G -->|push 감지| A["GitHub Actions<br/>Hugo 빌드"]
   A -->|wrangler 업로드| CF["Cloudflare Pages"]
   CF --> W["🌐 jesusiswith.us"]
@@ -31,27 +31,35 @@ graph LR
 | 시각 | 무엇이 실행되나 | 어디서 실행 | 설정 |
 |------|----------------|------------|------|
 | **밤 (23시경)** | IT뉴스 원고 작성 + 추천 리포 목록 갱신 | **'예정됨' 예약 작업 (AI)** | Claude의 예약 작업 목록 |
-| **23:30** (매일) | 원고 커밋 & GitHub 푸시 | 내 맥북 (launchd) | `com.jiwumission.autopush.plist` → `~/.scripts/auto_push.sh` |
+| ~~**23:30** (매일)~~ | ~~원고 커밋 & GitHub 푸시~~ | — | **2026-12-16 해제** (아래 설명) |
+| 수시 | 원고 커밋 & GitHub 푸시 | 사람이 직접 | `git add` → `git commit` → `git push` |
 | **푸시 직후** | Hugo 빌드 → Cloudflare 배포 | GitHub 서버 | `.github/workflows/deploy-cloudflare.yml` |
 | ~~06:00 KST~~ | ~~Cloudflare 재빌드 훅~~ | — | **2026-07-31 중단** (아래 설명) |
 
-### 23:30 — 로컬 자동 푸시 (`auto_push.sh`)
-순서대로 이런 일을 합니다:
-1. `git pull --rebase --autostash origin main` — 원격과 동기화 (작업 중 파일이 남아 있어도 실패하지 않음)
-2. 변경/신규 파일이 있으면 `git add -A` → `chore: 일일 자동 생성 컨텐츠 추가 [날짜]` 커밋
-3. `git push origin main` → 이 푸시가 GitHub Actions 빌드·배포를 자동 트리거
-4. 모든 과정을 `~/.scripts/auto_push.log`에 기록 (저장소 밖에 기록해 git을 더럽히지 않음)
+### ~~23:30 — 로컬 자동 푸시~~ — 2026-12-16 해제
 
-> **파일 관리**: 저장소의 `scripts/auto_push.sh`가 **유일한 원본**이고,
-> launchd가 실행하는 `~/.scripts/auto_push.sh`는 **그 파일을 가리키는 심볼릭 링크**입니다.
-> → 고칠 때 저장소 파일만 고치면 됩니다. (2026-07-31 정리)
+예전에는 `auto_push.sh` 가 매일 23:30 에 `git add -A` → 커밋 → 푸시를 했습니다.
+**지금은 스케줄이 해제돼 있고, 커밋·푸시는 사람이 직접 합니다.**
+
+- launchd 에이전트 `com.jiwumission.autopush` 를 `launchctl bootout` 했고, plist 는
+  `~/.scripts/com.jiwumission.autopush.plist.disabled-20261216` 으로 옮겼습니다.
+  `~/Library/LaunchAgents/` 에 없으므로 로그인해도 다시 등록되지 않습니다.
+- 사실 **2026-07-31 부터 이미 실행되지 않고 있었습니다** — `launchctl list` 의 마지막 종료
+  코드가 126(실행 불가)이고 `~/.scripts/auto_push.log` 의 마지막 기록이 2026-07-30,
+  `chore: 일일 자동 생성 컨텐츠 추가` 커밋도 07-30 이 마지막입니다. 같은 날 `~/.scripts/auto_push.sh`
+  를 Desktop 안 파일을 가리키는 심볼릭 링크로 바꾼 것과 맞아떨어져, launchd 에이전트의
+  Desktop 접근 권한(TCC) 문제로 보입니다. 그 사이에도 일일 원고는 계속 생성·커밋됐습니다.
+- `scripts/auto_push.sh` 는 저장소에 남아 있지만 **아무것도 실행하지 않습니다.**
+  되살리려면 보관한 plist 를 `~/Library/LaunchAgents/` 로 되돌리고
+  `launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.jiwumission.autopush.plist` 한 뒤,
+  launchd 에 Desktop 접근 권한을 줘야 합니다.
 
 ### 06:00 KST 재빌드 — 왜 중단했나
 예전에는 "예약된 미래 날짜 글을 매일 아침 발행"하려고 Deploy Hook을 호출했지만, **지금 구조에서는 불필요**함이 확인되어 중단했습니다(수동 실행은 그대로 가능).
 1. `buildFuture = true` 라서 미래 날짜 글도 **이미 빌드·배포**됩니다 (2026-12-31 QT 페이지가 이미 라이브 확인)
 2. 오늘의 QT 팝업·버튼은 **브라우저가 날짜를 계산**하므로 날짜가 바뀌어도 재빌드가 필요 없습니다
 3. 레이아웃에 **빌드 시점의 '오늘'을 쓰는 곳이 없습니다** (날짜만으로 바뀌는 화면 없음)
-4. 새 원고는 **23:30 푸시가 이미 배포를 트리거**합니다
+4. 새 원고는 **커밋·푸시가 배포를 트리거**합니다
 
 ---
 
@@ -122,7 +130,8 @@ Hugo는 기본적으로 **미래 날짜 글을 만들지 않습니다.** 이 옵
 ### 올라가는 경로 (2단계)
 1. **원고 작성** — **'예정됨'에 등록된 예약 작업(AI)** 이 매일 밤 그날의 IT뉴스를 조사·정리해
    `content/digest/daily-it-news/2026/2026-07-31.md` 로 저장합니다.
-2. **발행** — 23:30 `auto_push`가 커밋·푸시 → GitHub Actions 빌드 → Cloudflare 배포
+2. **발행** — 사람이 커밋·푸시 → GitHub Actions 빌드 → Cloudflare 배포
+   (2026-12-16 이전에는 23:30 `auto_push` 가 이 일을 했습니다)
 
 실제 로그(2026-07-30 23:30)에서도 `create mode 100644 content/digest/daily-it-news/2026/2026-07-31.md` 로 그날 뉴스가 자동 커밋된 것이 확인됩니다.
 
@@ -208,7 +217,7 @@ Hugo는 기본적으로 **미래 날짜 글을 만들지 않습니다.** 이 옵
 
 | 스크립트 | 용도 | 실행 방법 |
 |---------|------|----------|
-| `auto_push.sh` | 일일 커밋·푸시 (**유일 원본**, `~/.scripts/`는 심볼릭 링크) | launchd 매일 23:30 |
+| `auto_push.sh` | 일일 커밋·푸시 (**유일 원본**, `~/.scripts/`는 심볼릭 링크) | **쓰지 않음** — 2026-12-16 스케줄 해제 |
 | `gen_changelog.sh` | 커밋 기록 → 사이트 제작기 변경 이력 생성 | `bash scripts/gen_changelog.sh` (수동) |
 | `add_notion_video.py` | 노션 강좌 단위 폴더(`~/Desktop/Playground/Notion/<unit>_*`)의 제목·설명·길이로 `data/notion_videos.yaml` 에 영상 1편 추가/갱신 | `python3 scripts/add_notion_video.py 02-016 [유튜브ID]` (업로드 후) · 파트 합본은 `--compilation 03` (`합본_PART*/유튜브_제목_설명_PART03.md` 의 ✅ 줄·`## 제목`) |
 | `link_qt_to_overview.py` | 성경개론 내용구분에 QT 링크 삽입 (원고 완성분만, 여러 번 실행해도 안전) | `python3 scripts/link_qt_to_overview.py` (수동) |
@@ -231,7 +240,8 @@ Hugo는 기본적으로 **미래 날짜 글을 만들지 않습니다.** 이 옵
 ## 10. 점검 항목 — 조치 완료 (2026-07-31)
 
 실행 로그와 코드를 확인해 발견한 5가지 + 재빌드 필요성 검토 1가지를 모두 처리했습니다.
-**현재 정상 작동 중인 흐름(예약 작업의 IT뉴스 작성 → 23:30 푸시 → 자동 배포)은 건드리지 않았습니다.**
+**당시 정상 작동 중이던 흐름(예약 작업의 IT뉴스 작성 → 23:30 푸시 → 자동 배포)은 건드리지 않았습니다.**
+(23:30 푸시는 그 뒤 2026-07-31 부터 멈췄고 2026-12-16 에 해제했습니다 — 위 §2 참고.)
 
 ### ✅ 1) `updateRepos.js` — 사용 중지 (경로를 "고치지 않은" 이유)
 - **증상**: 매일 밤 `에러: IT 뉴스 폴더가 존재하지 않습니다: …/content/blog/daily-it-news` 로 실패.

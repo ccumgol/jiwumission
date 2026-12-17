@@ -382,6 +382,12 @@ pnpm run project-setup && pnpm run build -- --baseURL $CF_PAGES_URL
 
 ## 13. 로컬 자동 퍼블리시 및 Git Push 스케줄러 구성
 
+> **⚠️ 2026-12-16 해제됨.** 아래 자동 푸시 시스템은 **더 이상 동작하지 않습니다.**
+> launchd 에이전트를 내리고 plist 를 `~/.scripts/com.jiwumission.autopush.plist.disabled-20261216`
+> 으로 옮겼습니다. **커밋·푸시는 필요할 때 사람이 직접 합니다.**
+> (실제로는 2026-07-31 부터 이미 멈춰 있었습니다 — 종료 코드 126, Desktop 접근 권한 문제로 추정.)
+> 아래 내용은 되살릴 때를 위한 기록입니다.
+
 매일 로컬에서 AI 등으로 자동 생성되는 콘텐츠(IT 뉴스, 오늘의 QT 등)를 매일 특정 시각에 감지하여 자동으로 GitHub에 업로드(push)하고 배포하는 시스템입니다.
 
 ### 구성 요소
@@ -392,18 +398,21 @@ pnpm run project-setup && pnpm run build -- --baseURL $CF_PAGES_URL
    - macOS TCC 보안 정책(바탕화면 직접 접근 차단)을 우회하기 위해 사용자 홈 디렉토리 아래의 별도 숨김 폴더에 복사되어 실행됩니다.
 2. **Mac 백그라운드 스케줄러**: `~/Library/LaunchAgents/com.jiwumission.autopush.plist`
    - 매일 밤 11시 30분(`23:30`)에 `auto_push.sh` 스크립트를 무인 백그라운드 호출 (바탕화면 chdir 에러를 피하기 위해 WorkingDirectory 속성이 제거되었습니다.)
+   - **현재 이 경로에 plist 가 없습니다.** 보관본: `~/.scripts/com.jiwumission.autopush.plist.disabled-20261216`
 
 ### 모니터링 및 문제해결
 - 스크립트의 작동 및 Git 상태 로그: `~/.scripts/auto_push.log`
 - macOS launchd 자체 에러 로그: `~/.scripts/launchd_stderr.log`
 - 스케줄러 서비스 수동 재기동 및 즉시 트리거:
   ```bash
-  # 서비스 등록 해제
-  launchctl unload ~/Library/LaunchAgents/com.jiwumission.autopush.plist
-  # 서비스 신규 등록
-  launchctl load ~/Library/LaunchAgents/com.jiwumission.autopush.plist
+  # 되살리기: 보관본을 되돌린 뒤 등록
+  cp ~/.scripts/com.jiwumission.autopush.plist.disabled-20261216 \
+     ~/Library/LaunchAgents/com.jiwumission.autopush.plist
+  launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/com.jiwumission.autopush.plist
+  # 다시 내리기
+  launchctl bootout "gui/$(id -u)/com.jiwumission.autopush"
   # 수동 강제 1회 즉시 실행 테스트
-  launchctl start com.jiwumission.autopush
+  launchctl kickstart -k "gui/$(id -u)/com.jiwumission.autopush"
   ```
 
 ---
@@ -496,8 +505,9 @@ IT 뉴스(`content/digest/daily-it-news/*.md`)에서 매일 발행하는 리포�
    ```bash
    pnpm run update-repos
    ```
-2. **자동 실행 (스케줄러)**:
-   로컬 Mac의 백그라운드 일일 배포 프로세스(`auto_push.sh` 및 `~/.scripts/auto_push.sh`)에 이 스크립트 실행이 포함되어 있어, 매일 밤 23:30에 자동으로 수집·빌드되어 Git에 푸시됩니다.
+2. ~~**자동 실행 (스케줄러)**~~: **2026-12-16 해제.** 23:30 자동 푸시가 없어졌으므로
+   이 스크립트도 자동으로 돌지 않습니다. (애초에 `pnpm run update-repos` 는 실행하면 안 됩니다 —
+   CLAUDE.md 「절대 하지 않는 것」 참고.)
 
 ---
 

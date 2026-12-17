@@ -45,24 +45,23 @@ JIWU Mission 사역 홈페이지 **jesusiswith.us** 의 원본. Hugo Extended + 
 
 ---
 
-## ★ 밤 11시 30분 — 이 저장소에서 가장 중요한 사실
+## 커밋은 사람이 한다 — 자동 푸시는 없다
 
-`scripts/auto_push.sh` 가 launchd 로 **매일 23:30 에 자동 실행**된다.
+**2026-12-16 에 23:30 자동 푸시를 껐다.** 이제 **커밋·푸시는 전부 사람(또는 Agent)이 직접 한다.**
 
-```bash
-git pull --rebase --autostash origin main
-git add -A                     # ← 작업 트리 전체를 무조건 담는다
-git commit -m "chore: 일일 자동 생성 컨텐츠 추가 [날짜]"
-git push origin main           # ← push 되면 GitHub Actions 가 빌드·배포한다
-```
+- launchd 에이전트 `com.jiwumission.autopush` 를 `launchctl bootout` 하고 plist 를
+  `~/.scripts/com.jiwumission.autopush.plist.disabled-20261216` 으로 옮겨 두었다.
+  `~/Library/LaunchAgents/` 에 없으므로 로그인해도 다시 등록되지 않는다.
+- 사실 2026-07-31 부터 이미 돌지 않고 있었다 (종료 코드 126, 로그 마지막 기록 07-30).
+  Desktop 접근 권한(TCC) 문제로 보인다. 그 사이에도 일일 원고는 계속 생성·커밋됐다.
+- `scripts/auto_push.sh` 는 저장소에 남아 있지만 **아무것도 실행하지 않는다.**
+  되살리려면 보관해 둔 plist 를 `~/Library/LaunchAgents/` 로 되돌리고
+  `launchctl bootstrap gui/$(id -u) ...` 한 뒤, launchd 에 Desktop 접근 권한을 줘야 한다.
 
-**그래서 밤 11시 반에 저장소에 남아 있는 미완성 수정은 전부 자동으로 라이브에 나간다.**
-반쯤 고친 레이아웃, 시험 삼아 만든 파일, 실수로 넣은 자격 증명까지.
-
-- 작업 단위를 **작게 끊어 스스로 커밋**하거나, 마치기 전 `git status --short` 로 잔여물을 정리한다.
-- 오래 걸릴 실험은 **작업 브랜치에서** 한다 (이 스크립트는 `origin main` 만 본다).
-- 임시 파일은 저장소 안에 만들지 않는다 — 스크래치 디렉터리를 쓴다.
-- 로그는 `~/.scripts/auto_push.log` 에 있다.
+**그래서 달라지는 것:** 밤에 미완성 수정이 저절로 라이브에 나가는 일은 **이제 없다.**
+대신 **커밋하지 않으면 아무것도 배포되지 않는다** — 작업을 마쳤으면 직접 커밋·푸시한다.
+그래도 작업 단위를 작게 끊어 커밋하는 습관과, 마치기 전 `git status --short` 로 잔여물을
+확인하는 습관은 그대로 지킨다. 임시 파일은 저장소 안에 만들지 않고 스크래치 디렉터리를 쓴다.
 
 ---
 
@@ -101,7 +100,7 @@ git push origin main           # ← push 되면 GitHub Actions 가 빌드·배�
 - **타임존이 `America/New_York`** 이다. 날짜가 얽힌 화면을 고칠 때 KST 와 어긋나 생긴
   사고가 이미 있다 (issue_report Issue 30).
 - **`static/` 에 둔 것만 배포본에 그대로 실린다.** `content/` 에 두면 안 된다.
-- **`scripts/auto_push.sh` 가 유일한 원본**이다. `~/.scripts/auto_push.sh` 는 심볼릭 링크다.
+- **`scripts/auto_push.sh` 가 유일한 원본**이다 (`~/.scripts/auto_push.sh` 는 심볼릭 링크). 다만 2026-12-16 부터 **스케줄이 해제돼 실행되지 않는다** — 위 「커밋은 사람이 한다」 참고.
 - **`.claude/`·`.agent/` 는 `.gitignore` 대상**이다 — 새로 클론한 Agent 에게는 없다.
 
 ---
@@ -125,8 +124,8 @@ pnpm run build      # 배포와 같은 명령. 여기서 깨지면 배포도 깨
 
 ## 커밋
 
-`main` 직통이다. 대신 **작게 자주** 커밋한다 (23:30 자동 커밋에 미완성이 딸려가지
-않게 하는 방법이기도 하다). 형식은 `feat:` `fix:` `docs:` `refactor:` `style:` `chore:`.
+`main` 직통이다. 대신 **작게 자주** 커밋한다. 자동 푸시가 없으므로 **커밋하지 않으면
+배포되지 않는다** — 작업을 마쳤으면 직접 푸시한다. 형식은 `feat:` `fix:` `docs:` `refactor:` `style:` `chore:`.
 일일 콘텐츠는 기존 관례대로 `20260904` 형식을 쓴다.
 메시지에 **원인·조치·검증**을 담는다.
 

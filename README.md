@@ -8,7 +8,7 @@
 
 ```
 [로컬 글 작성 (Notion / Markdown)]
-      ↓ (수동 또는 launchd 스케줄러가 감지)
+      ↓ (사람이 직접 커밋·푸시)
 [GitHub 저장소 (ccumgol/jiwumission)]
       ↓ (커밋 push 또는 Daily Deploy Hook 스케줄)
 [Cloudflare Pages 빌드 컨테이너]
@@ -55,11 +55,14 @@ jiwumission/
 
 이 프로젝트는 매일 자동으로 생성되는 일간 뉴스 및 말씀(QT) 콘텐츠를 실시간으로 빌드 및 업로드하기 위해 두 가지 자동화 장치를 이용합니다.
 
-### 1) 로컬 Mac ➡️ GitHub 자동 Push 스케줄러
-- **실행본**: `~/.scripts/auto_push.sh`
-- **스케줄러 설정**: `~/Library/LaunchAgents/com.jiwumission.autopush.plist`
-- **작동**: 매일 밤 **11시 30분(23:30)**에 백그라운드 구동되어 로컬에 새로 생성된 IT뉴스/QT 문서를 감지하고 `git push`를 수행합니다.
-- **실행 이력 로깅**: `~/.scripts/auto_push.log`
+### 1) ~~로컬 Mac ➡️ GitHub 자동 Push 스케줄러~~ — **2026-12-16 해제됨**
+매일 23:30 에 `auto_push.sh` 가 작업 트리 전체를 커밋·푸시하던 launchd 스케줄러는
+**더 이상 쓰지 않습니다.** 커밋·푸시는 필요할 때 사람이 직접 합니다.
+
+- 실제로는 **2026-07-31 부터 이미 동작하지 않고 있었습니다** (종료 코드 126, 로그 마지막 기록 07-30).
+- plist 는 `~/.scripts/com.jiwumission.autopush.plist.disabled-20261216` 에 보관돼 있고,
+  `~/Library/LaunchAgents/` 에는 없으므로 다시 등록되지 않습니다.
+- `scripts/auto_push.sh` 는 저장소에 남아 있지만 **아무것도 실행하지 않습니다.**
 
 ### 2) GitHub ➡️ Cloudflare Pages 무인 재빌드 (Secrets 연동)
 - **실행본**: `.github/workflows/scheduled-publish.yml`

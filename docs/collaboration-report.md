@@ -290,6 +290,7 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
 
 | 날짜 | 갱신자 | 내용 |
 |---|---|---|
+| 2026-12-16 | Agent-C | 23:30 자동 푸시 해제 + 관련 문서(CLAUDE·README·features·manual) 서술 정정 |
 | 2026-12-16 | Agent-C | 사이트 검색 복구(`include_sections` 가 사라진 blog 섹션을 가리킴, issue_report Issue 44) · jiwumission.org 존 AI 학습 크롤러 차단 |
 | 2026-12-16 | Agent-C | Hostinger .htaccess 의 JIWU-DIGEST-REDIRECT 블록 삭제(서버에 백업). Search Console 에 두 도메인을 도메인 속성으로 등록(TXT 직접 추가), 사이트맵 2,130페이지 제출, 주소 변경 도구 실행. static/robots.txt 신설 |
 | 2026-12-16 | Agent-C | jesusiswith.us 전체 301 → jiwumission.org (D단계 앞당겨 실행). `<base href>` + SRI/CORS 때문에 두 도메인 병행이 불가능함을 브라우저 콘솔로 확인. 이관 글 2건 처리(NotebookLM 썸네일 발행·프리젠테이션 삭제). 중복 후보 5건 발견 |
@@ -329,6 +330,14 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
 
 ### 현재 진행 중
 ```
+- [완료 2026-12-16 / Agent-C] 23:30 자동 푸시 해제 (사용자 지시 — "필요에 따라 커밋 푸시하고 있어")
+  결과: `launchctl bootout gui/$(id -u)/com.jiwumission.autopush` 로 내리고, plist 를
+        `~/.scripts/com.jiwumission.autopush.plist.disabled-20261216` 으로 옮겼다 (삭제 아님).
+        `~/Library/LaunchAgents/` 에 없으므로 로그인해도 다시 등록되지 않는다. crontab 에도 없음.
+        `scripts/auto_push.sh` 는 저장소에 남겼다 — 되살릴 때 쓸 원본이다.
+  문서: CLAUDE.md 의 「★ 밤 11시 30분 — 가장 중요한 사실」 절을 「커밋은 사람이 한다」로 교체.
+        README 1)·features(머메이드·시계표·§2·§7·§8·§10)·manual(자동 푸시 절) 도 함께 정정.
+        content/ 의 사이트 제작기 글들은 당시 기록이므로 건드리지 않았다.
 - [완료 2026-12-16 / Agent-C] jiwumission.org 존 AI 학습 크롤러 차단 + 사이트 검색 복구
   결과: Cloudflare jiwumission.org → Security → AI Crawler and Agent access policies 에서
         Training 을 Allow → **Disallow** 로 바꿈 (jesusiswith.us 와 동일). Search 는 Allow 유지.
