@@ -333,14 +333,25 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
 
 ### 현재 진행 중
 ```
-- [시작 2026-12-17 / Agent-C] og:image 보강 (감사보고서 Low — SNS·카카오톡 공유 썸네일)
-  실측: og:image 는 이미 있다(감사보고서 "전 페이지 부재"는 사실과 다름). 다만 빌드본
-        2,748개 중 854개 누락 → 별칭 399 제외 실제 455개. 원인은 basic-seo.html 이
-        `images/foo.webp` 같은 섹션 리소스를 못 찾는 것(공용 image.html 에는 있는
-        `.Parent.Resources.GetMatch` 분기가 없다). 추가로 og:image:type 이 `image/.png` 로 깨짐.
-  계획: basic-seo.html 의 og 이미지 블록을 재작성 — static → 페이지 리소스 → 섹션 리소스 →
-        assets 순으로 찾고, MIME 수정, og:image:alt 추가. 공유 호환 포맷 여부는 확인 후 결정.
-  다음 단계: webp OG 호환성 확인 → 파티셜 수정 → Hugo 0.164.0 빌드 → 전수 측정 → 커밋
+- [완료 2026-12-17 / Agent-C] og:image 전면 보강 (감사보고서 Low)
+  실측: 감사보고서의 "og:image 전 페이지 부재"는 사실과 달랐다 — 태그는 있었고
+        빌드본 2,428개(별칭 제외) 중 455개에 없었다.
+  원인: ① basic-seo.html 이 섹션 리소스를 못 찾았다. 원고 644개가
+        `image: "images/foo.webp"` 로 섹션 폴더 이미지를 가리키는데, 공용
+        image.html 에 있는 `.Parent.Resources` 분기가 빠져 있었다.
+        ② 못 찾으면 태그를 통째로 생략했다. ③ og:image:type 이 `image/.png`.
+  조치: 해석 순서 static/CDN → 페이지 리소스 → 섹션 리소스 → assets,
+        실패·SVG·200px 미만이면 기본 이미지 폴백(전 페이지 보장),
+        JPEG 파생본(긴 변 1200 이하 q85), og:image:alt 추가, MIME 수정.
+        같은 블록: og:type article(+발행·수정 시각·섹션), og:site_name,
+        og:locale, twitter:creator 무효값 "@JIWU Mission" → @ccumgol.
+  검증: Hugo 0.164.0 빌드 4,686p 새 경고 없음 · 누락 455 → 2(static 원본 HTML) ·
+        2,426개 전부 og 이미지 메타 완비, 465개가 글별 고유 이미지 ·
+        라이브 무작위 20개 og:image 20/20, 이미지 URL 20/20 `200 image/jpeg` ·
+        기본·글별 이미지 두 장 직접 열어 화질 확인.
+  비용: 콜드 빌드 11초 → 24초, CI 전체 100초대 → 210초 (이미지 561 → 1,026).
+  남은 것: 기본 썸네일에 옛 도메인 jesusiswith.us 가 찍혀 있다(1,961개 사용).
+        QT 1,126건은 글별 이미지가 없어 전부 같은 썸네일. 둘 다 사용자 판단.
 - [완료 2026-12-17 / Agent-C] JSON-LD 구조화 데이터 (감사보고서 H-1)
   조치: layouts/partials/schema-jsonld.html 신설(167줄), basic-seo.html 끝에서 호출.
         Organization·WebSite(전 페이지) / Article 1,708 / BreadcrumbList 2,425 / Course 9.

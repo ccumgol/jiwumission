@@ -1,5 +1,5 @@
 # STATUS — jiwumission
-> 마지막 갱신: 2026-12-17 02:40 · 도메인 전환·검색 복구·AI 크롤러 차단까지 끝. 열린 것은 작은 개선 항목뿐.
+> 마지막 갱신: 2026-12-17 04:10 · 감사보고서 Critical 3건 + High 핵심 + 공유 썸네일까지 닫힘. 열린 것은 콘텐츠·디자인 판단 항목.
 
 ## 진행 중
 - 없음
@@ -9,6 +9,8 @@
 - [ ] 말씀카드 10건을 성경자료로 옮길지 — 사용자 판단 대기
 
 ## 이슈
+- 기본 공유 썸네일(`assets/images/og-image.png`)에 **옛 도메인 `jesusiswith.us`** 가 찍혀 있다. 1,961개 페이지가 이 이미지를 쓴다 (12-17 발견)
+- QT 1,126건에 글별 대표 이미지가 없어 공유 썸네일이 전부 같다 (12-17 확인)
 - 워드프레스 이관 잔재 `author: wp-connect` 36건 · `MyLibrary` 19건 — 사람 이름이 아니다. 스키마는 기관으로 우회했으나 원고는 그대로 (12-17 발견)
 - `robots.txt` 에 `Sitemap:` 지시가 없다. 저장소에 넣으면 Cloudflare 관리본(AI 학습 크롤러 31종 차단)을 대체하므로 넣지 않았다. 사이트맵은 Search Console 에 직접 제출돼 있어 Google 에는 문제 없음 (12-17 최종 확인)
 - 로컬 `pnpm run build` 가 깨진다 — Homebrew Hugo 0.171.1 이 테마 상한 0.165.0 초과. CI(0.164.0)는 정상. 검증은 CI 와 같은 판 바이너리로 하고 있다 (12-15 발견)
@@ -17,6 +19,7 @@
 - Cloudflare AI 정책의 `Agents` 항목이 두 존에서 다르다 (jiwumission.org "Allow" / jesusiswith.us "Block on pages with ads"). 광고가 없는 사이트라 실효 차이 없음
 
 ## 최근 완료
+- 12-17 og:image 전면 보강 — 누락 455개 → 2개, JPEG 파생본·og:image:alt·og:type article·og:site_name·og:locale, twitter:creator 무효값 수정 (커밋 840da15)
 - 12-17 JSON-LD 구조화 데이터 (Organization·WebSite·Article·Course·BreadcrumbList) — 감사보고서 H-1 해소, Schema.org validator 오류 0
 - 12-17 www → apex 301 (Cloudflare Single Redirect) — 감사보고서 C-2 해소
 - 12-17 canonical 태그 전면 적용 (self-referencing, 2,838개) — 감사보고서 최우선 항목 C-1 해소
