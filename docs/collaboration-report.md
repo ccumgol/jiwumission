@@ -334,6 +334,9 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
         Training 을 Allow → **Disallow** 로 바꿈 (jesusiswith.us 와 동일). Search 는 Allow 유지.
         Agents 는 두 존이 다름 — jesusiswith.us "Block on pages with ads" / jiwumission.org "Allow".
         광고가 없는 사이트라 실효 차이가 없어 그대로 뒀다. 맞추려면 같은 화면에서 바꾼다.
+  곁가지 발견: 23:30 자동 푸시가 2026-07-31 부터 멈춰 있다 (exit 126). CLAUDE.md 가 "가장 중요한
+        사실" 로 적어 둔 '밤 11시 반에 작업 트리 전체가 자동 커밋·배포된다' 가 지금은 사실이 아니다.
+        고치려면 launchd 에이전트에 Desktop 접근 권한을 줘야 한다 — 사용자 작업.
   결과2: 검색이 0건이던 원인은 `[search] include_sections = ["blog"]` — 사라진 섹션.
         실제 섹션으로 교체하고 색인 본문을 800자로 잘랐다 (issue_report Issue 44).
 - [완료 2026-12-16 / Agent-C] 전환 마무리 — .htaccess 정리 + Search Console
