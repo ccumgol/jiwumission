@@ -290,6 +290,7 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
 
 | 날짜 | 갱신자 | 내용 |
 |---|---|---|
+| 2026-12-16 | Agent-C | jesusiswith.us 전체 301 → jiwumission.org (D단계 앞당겨 실행). `<base href>` + SRI/CORS 때문에 두 도메인 병행이 불가능함을 브라우저 콘솔로 확인. 이관 글 2건 처리(NotebookLM 썸네일 발행·프리젠테이션 삭제). 중복 후보 5건 발견 |
 | 2026-12-16 | Agent-C | 도메인 전환 C단계 완료 — jiwumission.org 가 Hugo 로 전환. Bulk Redirect 412건 활성화. jesusiswith.us 전체 301 은 미실행 |
 | 2026-12-16 | Agent-C | 이관분 나머지 40건을 섹션 관례에 맞춤(author·categories·summary). 전환 후 깨질 PDF 링크 10개를 `static/pdf/` 로 내재화. 본문 빈 글 2건 draft 처리 |
 | 2026-12-16 | Claude (**Agent-C**) | **자료실로 들여온 17건을 섹션 관례에 맞춰 정리.** 워드프레스에서 그대로 옮겨 와 구조가 어긋나 있었다 — `categories: ["blog"]` 라 **'자료실' 카테고리 페이지에 아예 나오지 않았고**, author 가 `wp-connect`, 요약은 본문을 180자에서 자른 토막글이었다. 넷을 고쳤다: categories 에 `"자료실"` 추가 · author `Gihyun Park` · 요약·설명을 글마다 한 문장으로 새로 씀(44~144자) · lastmod 추가. 본문 첫 줄에 제목이 h2 로 겹치던 3건도 제거. 결과: 자료실 29건이 `/categories/자료실/` 목록(6~8페이지)에 들어왔다. **주의 — `자료실` 은 섹션 전용 분류가 아니다**: 성경개론 66건도 `["성경개론", "자료실"]` 로 같은 분류를 쓰고 있어 그 목록은 총 96건·8페이지다. 빌드 4,681페이지, 라이브 일치 확인 |
@@ -326,21 +327,14 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
 
 ### 현재 진행 중
 ```
-- [시작 2026-12-16 20:19 / Agent-C] jiwumission.org 네임서버를 Cloudflare 로 교체 (B단계)
-  계획: 교체 직전 Hostinger 권위 NS vs Cloudflare NS 응답 전수 대조 → 사용자가 Hostinger 에서 NS 교체
-        → dig 전파 확인 → 메일 수·발신 검증. 문제가 있으면 NS 를 Hostinger 로 되돌린다 (원상복구됨)
-  진행: 대조 불일치 0건 확인 → 20:28 Hostinger 에서 NS 를 karl/vera.ns.cloudflare.com 로 교체.
-        레지스트리 즉시 반영, TLD·리졸버는 전파 대기 (두 NS 응답이 같아 끊기는 것 없음)
-  진행: 메일 수·발신 검증 완료(사용자). TLD 위임 전파 대기 중 — 그 사이 이관분 40건 섹션 관례 정리 완료
-  진행: 21:19~21:28 C단계 완료 — Pages 커스텀 도메인 추가, Bulk Redirect 412건 배포, baseURL 전환(a08f01c). 검증 통과
-  다음 단계: jesusiswith.us 전체 301 켤지 사용자 확인 → Hostinger .htaccess 정리 → E단계(Search Console)
-- [대기 2026-12-16 19:30 / Agent-C] 도메인 전환 — A단계 완료, B단계 대기
-  완료: Cloudflare 존·DNS 26개(프록시 0)·Bulk Redirects 412건(Inactive)
-        워드프레스 미매칭 81건 Hugo 이관 (커밋 67fbda5)
-  확인: Hostinger NS 와 Cloudflare NS 응답 불일치 0건 → NS 교체는 무해
-  다음 단계: 오늘 20:00 ET B단계 — Hostinger 네임서버를
-            karl/vera.ns.cloudflare.com 으로 교체 → 메일 검증 → C단계
-  하드 스톱 23:00 (23:30 자동 커밋 전에 정리)
+- [완료 2026-12-16 / Agent-C] 도메인 전환 D단계 — jesusiswith.us 전체 301
+  원인: baseURL 전환 후 jesusiswith.us 가 스타일 없이 깨져 보임.
+        layouts/partials/basic-seo.html:4 의 <base href="{{ .Permalink }}"> 가
+        jesusiswith.us 페이지에도 jiwumission.org 를 심어 CSS 가 교차 출처가 되고,
+        integrity(SRI) 가 걸려 있어 CORS 없이는 브라우저가 CSS 를 차단했다.
+  조치: Cloudflare jesusiswith.us 존에 Single Redirect 301 (경로·쿼리 보존) 배포.
+  검증: apex·www·하위경로·쿼리 전부 301 → 최종 200, 첫 화면 브라우저로 확인.
+  다음 단계: 중복 후보 5건 사용자 판단 대기 → Hostinger .htaccess 역방향 블록 삭제 → E단계(Search Console)
 ```
 
 ### 사용자에게 남은 것 (읽고 지우세요)

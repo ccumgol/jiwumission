@@ -236,3 +236,95 @@ www.jiwumission.org  CNAME  www.jiwumission.org.cdn.hstgr.net
 
 - `unmatched-list.txt` 81건: 전환 후 404 가 된다. 짝을 알려주거나 버린다
 - 워드프레스 사이트 자체를 어떻게 할지 (Hostinger 에 남길지, 내릴지)
+
+---
+
+## 2-4. D단계 완료 기록 — jesusiswith.us 전체 301 (2026-12-16 21:5x EST)
+
+### 왜 앞당겼나 — 두 도메인 병행은 애초에 불가능했다
+
+C단계로 `baseURL` 을 `jiwumission.org` 로 바꾼 뒤, 사용자가 jesusiswith.us 를
+열어 보니 **스타일이 전부 빠진 깨진 화면**이었다. 로고가 두 번 찍히고 검은 띠만 남았다.
+
+처음에 Agent 는 `curl` 로 상태 코드만 재고 "온전히 나온다"고 보고했다. **틀린 보고였다.**
+200 은 HTML 이 왔다는 뜻일 뿐 CSS 가 적용됐다는 뜻이 아니다. 브라우저로 직접 열어
+콘솔을 보고서야 원인이 나왔다.
+
+```
+Subresource Integrity: The resource 'https://jiwumission.org/css/style.<hash>.css'
+has an integrity attribute, but the resource requires the request to be CORS enabled
+to check the integrity, and it is not. The resource has been blocked.
+```
+
+원인은 `layouts/partials/basic-seo.html:4` 의
+
+```go-html-template
+<base href="{{ .Permalink }}" />
+```
+
+`.Permalink` 은 `baseURL` 을 따르므로, **jesusiswith.us 로 받은 페이지에도
+`<base href=https://jiwumission.org/>` 가 박힌다.** 그러면
+
+1. 상대 경로 `/css/style.<hash>.css` 가 **교차 출처**가 된다
+2. 그 link 에는 `integrity` 가 붙어 있다 → 브라우저는 CORS 응답을 요구한다
+3. Pages 는 `Access-Control-Allow-Origin` 을 주지 않는다 → **CSS 차단**
+4. ServiceWorker 등록도 교차 출처라 실패하고, RUM 비콘도 CORS 로 막힌다
+
+CSS·SRI 해시는 두 도메인이 **바이트까지 동일**했다(확인함). 파일 문제가 아니라
+`<base>` 태그가 만든 출처 불일치였다.
+
+**그래서 두 도메인을 모두 제대로 보이게 할 수는 없다.** SRI 를 떼거나 CORS 헤더를
+붙여 CSS 를 살려도, `<base>` 때문에 모든 링크·폼·이미지가 jiwumission.org 로 향하는
+껍데기가 된다. Hugo 는 baseURL 이 하나인 구조다.
+→ 사용자 판단으로 **A안(전체 301)** 을 D단계 일정보다 앞당겨 실행했다.
+
+### 무엇을 했나
+
+Cloudflare `jesusiswith.us` 존 → Rules → Redirect Rules →
+템플릿 "Redirect to a different domain" 으로 **Single Redirect** 1건 생성.
+
+| 항목 | 값 |
+|---|---|
+| 규칙 이름 | `jesusiswith.us -> jiwumission.org (301)` |
+| 조건 | All incoming requests (apex·www 모두) |
+| Type | Dynamic |
+| Expression | `concat("https://jiwumission.org", http.request.uri.path)` |
+| Status code | 301 - Permanent Redirect |
+| Preserve query string | 켬 |
+
+Bulk Redirect(계정 단위)가 아니라 **존 단위 Single Redirect** 다. C단계에서 만든
+`wp_to_hugo_20261216` Bulk Redirect 규칙과는 별개이고 서로 간섭하지 않는다.
+
+### 검증 (실측)
+
+```
+jesusiswith.us/                   301 → https://jiwumission.org/
+jesusiswith.us/bible/rain-card/   301 → https://jiwumission.org/bible/rain-card/
+jesusiswith.us/extra/pds/         301 → https://jiwumission.org/extra/pds/
+jesusiswith.us/class/ssg/?a=1     301 → https://jiwumission.org/class/ssg/?a=1   ← 쿼리 보존
+www.jesusiswith.us/               301 → https://jiwumission.org/
+리다이렉트 따라간 최종 상태        전부 200
+jiwumission.org/                  200  (브라우저로 확인 — 스타일·메뉴·히어로 정상)
+옛 워드프레스 URL                  301 (C단계 Bulk Redirect 그대로 동작)
+```
+
+### 되돌리는 법
+
+Cloudflare `jesusiswith.us` 존 → Rules → Redirect Rules →
+`jesusiswith.us -> jiwumission.org (301)` 규칙을 **비활성화(토글 끄기) 또는 삭제**.
+즉시 돌아간다. 다만 **되돌려도 jesusiswith.us 는 다시 깨진 화면**이 된다 —
+위의 `<base>` 문제가 그대로이기 때문이다. 온전히 되돌리려면 `hugo.toml` 의
+`baseURL` 도 `https://jesusiswith.us/` 로 되돌려야 한다(= C단계 롤백).
+
+301 은 브라우저가 오래 캐시한다. 되돌린 직후 "아직 넘어간다"는 흔한 증상이며,
+시크릿 창이나 캐시 비우기로 확인한다.
+
+### 남은 것
+
+- Hostinger `.htaccess` 의 `JIWU-DIGEST-REDIRECT` 블록 — 방향이 반대가 됐으므로 삭제 대상
+- canonical 태그 부재 (테마 기존 동작). 지금은 도메인이 하나로 모였으므로 급하지 않지만
+  SEO 상 넣는 편이 낫다
+- robots.txt 에 `Sitemap:` 지시 없음
+- 본문에 `jesusiswith.us` 를 적어 둔 원고 135개 (매일IT 서명줄 등) — 이제 전부 301 로
+  넘어가므로 깨지지는 않는다
+- E단계: Search Console 에 jiwumission.org 등록·사이트맵 제출·주소 변경 도구
