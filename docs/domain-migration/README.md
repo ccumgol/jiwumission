@@ -403,13 +403,51 @@ TXT 는 1.1.1.1 · 8.8.8.8 · 9.9.9.9 에서 **즉시** 보였고, 양쪽 모두
 
 되돌리려면 jesusiswith.us 속성 → 설정 → 주소 변경 → **이전 취소**.
 
-### (3) robots.txt
+### (3) robots.txt — 손대려다 되돌렸다 (중요)
 
-라이브 robots.txt 에 `User-agent`·`Disallow`·`Sitemap` 이 **하나도 없었다.** 저장소에도
-Hugo 빌드본에도 robots.txt 가 없었고, **Cloudflare 의 Content Signals 기능이 만들어 내보내던 것**이다
-(저작권 관련 주석 덩어리만 있음).
+**먼저 정정.** 이 문서 2-3장에 "robots.txt 에 User-agent·Disallow 도 없고 content-signals
+주석만 있다"고 적었는데 **틀렸다.** 파일 앞 20줄과 끝 12줄만 보고 판단한 것이고, 실제로는
+가운데에 지시가 가득했다. 전체를 봐야 했다.
 
-`static/robots.txt` 를 만들어 표준 지시와 사이트맵 위치를 넣었다. 크롤링 허용 범위는
-기존과 같다(제한 없음) — 달라지는 것은 사이트맵을 알려 준다는 점뿐이다.
+원래 robots.txt (Cloudflare 가 엣지에서 내보내던 것, 2,676 bytes · 130줄):
 
-배포 후 Cloudflare 가 Content Signals 주석을 앞에 붙여 합치는지 확인할 것.
+```
+User-agent: *
+Content-Signal: search=yes,ai-train=no,use=reference
+Allow: /
+
+User-agent: Amazonbot        Disallow: /
+User-agent: Applebot-Extended Disallow: /
+User-agent: Bytespider       Disallow: /
+User-agent: CCBot            Disallow: /
+User-agent: ClaudeBot        Disallow: /
+User-agent: GPTBot           Disallow: /
+User-agent: Google-Extended  Disallow: /
+... (AI 크롤러 약 30종 차단)
+```
+
+여기에 `Sitemap:` 지시만 없었다. 그래서 `static/robots.txt` 를 만들어 넣었는데,
+**저장소 파일이 Cloudflare 가 관리하던 파일을 통째로 대체해 AI 크롤러 차단 30종이
+전부 사라졌다** (라이브 68 bytes). 약 40분간 그 상태였다.
+
+Cloudflare 설정(AI Crawl Control → Preferences)의 **Enable Bot Preference Sync** 는 켜져 있고
+설명은 "prepends your robots.txt with your configured Cloudflare settings" 다. 실제로 같은
+계정의 `yangmirae.net` 은 **Cloudflare 블록 + 원본 robots.txt(Sitemap 포함)** 가 합쳐져 나온다.
+그런데 jiwumission.org 에서는 5분을 기다려도 합쳐지지 않았다 (Pages 라서 다를 수 있다).
+
+→ **`static/robots.txt` 를 지워 원래대로 되돌렸다.** Cloudflare 가 다시 관리한다.
+
+원본을 되살릴 수 있었던 이유: **`jesusiswith.us/robots.txt` 는 존 단위 301 을 타지 않고 200 으로
+Cloudflare 관리본을 그대로 내보낸다** (엣지에서 직접 응답하기 때문). 거기서 원문을 받아 대조했다.
+
+#### 남은 선택지
+
+사이트맵은 **이미 Search Console 에 직접 제출**돼 2,130페이지가 읽혔으므로 robots.txt 의
+`Sitemap:` 지시는 없어도 Google 에는 문제가 없다. 그래도 넣고 싶다면:
+
+1. **그대로 둔다** (현재). Cloudflare 가 AI 크롤러 목록을 최신으로 유지해 준다. `Sitemap:` 없음.
+2. 복원한 전체 내용 + `Sitemap:` 한 줄을 `static/robots.txt` 에 넣는다. 둘 다 얻지만
+   **AI 크롤러 목록이 그 시점에 고정**되고, 나중에 Cloudflare 가 앞에 붙이기 시작하면 중복된다.
+3. Bot Preference Sync 를 끄고 robots.txt 를 저장소에서 직접 관리한다. 목록 관리는 수동이 된다.
+
+사용자 판단 대기.
