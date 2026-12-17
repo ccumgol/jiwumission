@@ -1,12 +1,13 @@
 ---
 title: "딥 리서치(Deep Research)용 프롬프트 작성 시 고려할 사항"
 date: "2025-09-29T01:43:00Z"
-author: "wp-connect"
-summary: "Deep Research용 프롬프트 제작시 고려할 사항 <aside> 🎯 Gemini, ChatGPT, Grok과 같은 인공지능 챗봇을 사용할 때 Deep Research가 필요한 경우가 있어. 그런데 무료버전의 챗봇 서비스에서는 Deep Research의 횟수 등이 제한되어서 일반 챗봇 서비스를 사용할 때처럼 자주 이용"
-description: "Deep Research용 프롬프트 제작시 고려할 사항 <aside> 🎯 Gemini, ChatGPT, Grok과 같은 인공지능 챗봇을 사용할 때 Deep Research가 필요한 경우가 있어. 그런데 무료버전의 챗봇 서비스에서는 Deep Research의 횟수 등이 제한되어서 일반 챗봇 서비스를 사용할 때처럼 자주 이용"
+author: "Gihyun Park"
+summary: "횟수가 제한된 Deep Research 를 헛되이 쓰지 않도록, 일반 챗봇용과 구별되는 프롬프트 작성법을 정리했습니다."
+description: "횟수가 제한된 Deep Research 를 헛되이 쓰지 않도록, 일반 챗봇용과 구별되는 프롬프트 작성법을 정리했습니다."
 comments: false
-categories: ["blog"]
+categories: ["AI & Tech"]
 wordpress_url: "https://jiwumission.org/ai-deepresearch/"
+lastmod: 2026-12-16
 ---
 ## Deep Research용 프롬프트 제작시 고려할 사항
 

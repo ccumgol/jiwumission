@@ -1,13 +1,14 @@
 ---
 title: "Perplexity로 매일 원하는 시간에 나만의 뉴스 브리핑 받기"
 date: "2026-02-10T16:45:37Z"
-author: "wp-connect"
-summary: "동영상 요약 매일 아침, 내가 관심 있는 주제의 최신 소식을 자동으로 정리해서 받아볼 수 있다면 어떨까요? 하루가 마무리될 때 그날의 주식변동 리포트를 받아보는 것은요? Perplexity의 ‘Tasks’ 기능을 사용하면 AI가 원하는 시간에 맞춤 뉴스 브리핑을 이메일이나 알림으로 보내줍니다. 무료 계정으로도 충분히 활용"
-description: "동영상 요약 매일 아침, 내가 관심 있는 주제의 최신 소식을 자동으로 정리해서 받아볼 수 있다면 어떨까요? 하루가 마무리될 때 그날의 주식변동 리포트를 받아보는 것은요? Perplexity의 ‘Tasks’ 기능을 사용하면 AI가 원하는 시간에 맞춤 뉴스 브리핑을 이메일이나 알림으로 보내줍니다. 무료 계정으로도 충분히 활용"
+author: "Gihyun Park"
+summary: "Perplexity 의 Tasks 기능으로 원하는 시간에 맞춤 뉴스 브리핑을 받는 방법입니다. 무료 계정으로도 충분합니다."
+description: "Perplexity 의 Tasks 기능으로 원하는 시간에 맞춤 뉴스 브리핑을 받는 방법입니다. 무료 계정으로도 충분합니다."
 image: "images/Perplexity로-매일-원하는-시간에-나만의-뉴스-브리핑-받기-1.webp"
 comments: false
-categories: ["blog"]
+categories: ["AI & Tech"]
 wordpress_url: "https://jiwumission.org/perplexity%eb%a1%9c-%eb%a7%a4%ec%9d%bc-%ec%9b%90%ed%95%98%eb%8a%94-%ec%8b%9c%ea%b0%84%ec%97%90-%eb%82%98%eb%a7%8c%ec%9d%98-%eb%89%b4%ec%8a%a4-%eb%b8%8c%eb%a6%ac%ed%95%91-%eb%b0%9b%ea%b8%b0/"
+lastmod: 2026-12-16
 ---
 ![image](images/Perplexity로-매일-원하는-시간에-나만의-뉴스-브리핑-받기-1.webp)
 

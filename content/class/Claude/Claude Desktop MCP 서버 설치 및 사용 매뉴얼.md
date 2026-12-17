@@ -1,12 +1,13 @@
 ---
 title: "Claude Desktop MCP 서버 설치 및 사용 매뉴얼"
 date: "2025-04-26T00:07:03Z"
-author: "wp-connect"
-summary: "이 매뉴얼은 Claude Desktop 앱에서 제가 사용하고 있는 Model Context Protocol(MCP) 서버의 설치 및 구성 방법을 안내합니다. 목차 MCP 서버 개요 Brave Search MCP 서버 Filesystem MCP 서버 Sequential Thinking MCP 서버 YouTube Data M"
-description: "이 매뉴얼은 Claude Desktop 앱에서 제가 사용하고 있는 Model Context Protocol(MCP) 서버의 설치 및 구성 방법을 안내합니다. 목차 MCP 서버 개요 Brave Search MCP 서버 Filesystem MCP 서버 Sequential Thinking MCP 서버 YouTube Data M"
+author: "Gihyun Park"
+summary: "Claude Desktop 에서 실제로 쓰고 있는 MCP 서버들을 어떻게 설치하고 구성하는지 서버별로 정리한 매뉴얼입니다."
+description: "Claude Desktop 에서 실제로 쓰고 있는 MCP 서버들을 어떻게 설치하고 구성하는지 서버별로 정리한 매뉴얼입니다."
 comments: false
-categories: ["blog"]
+categories: ["blog", "Claude"]
 wordpress_url: "https://jiwumission.org/claude-desktop-mcp-%ec%84%9c%eb%b2%84-%ec%84%a4%ec%b9%98-%eb%b0%8f-%ec%82%ac%ec%9a%a9-%eb%a7%a4%eb%89%b4%ec%96%bc/"
+lastmod: 2026-12-16
 ---
 이 매뉴얼은 Claude Desktop 앱에서 제가 사용하고 있는 Model Context Protocol(MCP) 서버의 설치 및 구성 방법을 안내합니다.
 

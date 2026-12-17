@@ -1,13 +1,14 @@
 ---
 title: "Model Context Protocol (MCP) 쉽게 이해하기"
 date: "2025-04-25T23:03:36Z"
-author: "wp-connect"
-summary: "MCP란 무엇인가요? Model Context Protocol(MCP)은 AI 모델이 외부 세계와 소통할 수 있게 해주는 표준화된 방법입니다. 쉽게 설명하자면, AI가 다양한 도구와 정보를 사용할 수 있도록 연결해주는 ‘통역사’ 역할을 한다고 생각하면 됩니다. 예를 들어, 여러분이 AI 비서에게 “오늘 날씨는 어때?”라고"
-description: "MCP란 무엇인가요? Model Context Protocol(MCP)은 AI 모델이 외부 세계와 소통할 수 있게 해주는 표준화된 방법입니다. 쉽게 설명하자면, AI가 다양한 도구와 정보를 사용할 수 있도록 연결해주는 ‘통역사’ 역할을 한다고 생각하면 됩니다. 예를 들어, 여러분이 AI 비서에게 “오늘 날씨는 어때?”라고"
+author: "Gihyun Park"
+summary: "AI 를 바깥 도구와 이어 주는 통역사에 빗대어, MCP 가 무엇이고 어떤 구조로 작동하는지 쉽게 설명합니다."
+description: "AI 를 바깥 도구와 이어 주는 통역사에 빗대어, MCP 가 무엇이고 어떤 구조로 작동하는지 쉽게 설명합니다."
 image: "images/Model-Context-Protocol-MCP-쉽게-이해하기-1.webp"
 comments: false
-categories: ["blog"]
+categories: ["blog", "Claude"]
 wordpress_url: "https://jiwumission.org/model-context-protocol-mcp-%ec%89%bd%ea%b2%8c-%ec%9d%b4%ed%95%b4%ed%95%98%ea%b8%b0/"
+lastmod: 2026-12-16
 ---
 ![image](images/Model-Context-Protocol-MCP-쉽게-이해하기-1.webp)
 

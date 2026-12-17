@@ -1,13 +1,14 @@
 ---
 title: "AI 관련 분야"
 date: "2025-09-28T20:38:48Z"
-author: "wp-connect"
-summary: "현대 AI 산업을 11개의 카테고리로 구분하여 정리하였습니다. 완벽하지 않을지는 모르지만 AI와 관련된 여러 뉴스들을 이해하는데 도움이 되리라 생각됩니다."
-description: "현대 AI 산업을 11개의 카테고리로 구분하여 정리하였습니다. 완벽하지 않을지는 모르지만 AI와 관련된 여러 뉴스들을 이해하는데 도움이 되리라 생각됩니다."
+author: "Gihyun Park"
+summary: "LLM 을 가진 곳, 하드웨어를 설계하는 곳, 만드는 곳, 서비스를 돌리는 곳처럼 설명하기 좋은 기준으로 AI 분야를 나눠 봅니다."
+description: "LLM 을 가진 곳, 하드웨어를 설계하는 곳, 만드는 곳, 서비스를 돌리는 곳처럼 설명하기 좋은 기준으로 AI 분야를 나눠 봅니다."
 image: "images/AI-관련-분야-1.webp"
 comments: false
-categories: ["blog"]
+categories: ["AI & Tech"]
 wordpress_url: "https://jiwumission.org/ai-business/"
+lastmod: 2026-12-16
 ---
 ![image](images/AI-관련-분야-1.webp)
 

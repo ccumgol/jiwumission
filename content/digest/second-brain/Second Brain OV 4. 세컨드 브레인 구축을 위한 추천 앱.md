@@ -1,12 +1,13 @@
 ---
 title: "Second Brain OV 4. 세컨드 브레인 구축을 위한 추천 앱"
 date: "2025-12-03T23:50:53Z"
-author: "wp-connect"
-summary: "4. 세컨드 브레인 구축을 위한 추천 앱 및 프로그램 4.1. 세컨드 브레인 시스템을 구축하는 데 도움이 되는 앱과 프로그램들 Notion: 데이터베이스 기능이 강력하여 PARA 시스템 구축에 최적화. 다양한 템플릿과 유연한 구조. Obsidian: 로컬 파일 기반으로 보안성이 높고, 노트 간 연결(백링크) 및 그래프 뷰"
-description: "4. 세컨드 브레인 구축을 위한 추천 앱 및 프로그램 4.1. 세컨드 브레인 시스템을 구축하는 데 도움이 되는 앱과 프로그램들 Notion: 데이터베이스 기능이 강력하여 PARA 시스템 구축에 최적화. 다양한 템플릿과 유연한 구조. Obsidian: 로컬 파일 기반으로 보안성이 높고, 노트 간 연결(백링크) 및 그래프 뷰"
+author: "Gihyun Park"
+summary: "Notion·Obsidian·Readwise 등 세컨드 브레인 구축에 쓸 만한 앱을 역할별로 소개하는 개요 4편입니다."
+description: "Notion·Obsidian·Readwise 등 세컨드 브레인 구축에 쓸 만한 앱을 역할별로 소개하는 개요 4편입니다."
 comments: false
-categories: ["blog"]
+categories: ["세컨드브레인"]
 wordpress_url: "https://jiwumission.org/second-brain-ov-4-%ec%84%b8%ec%bb%a8%eb%93%9c-%eb%b8%8c%eb%a0%88%ec%9d%b8-%ea%b5%ac%ec%b6%95%ec%9d%84-%ec%9c%84%ed%95%9c-%ec%b6%94%ec%b2%9c-%ec%95%b1/"
+lastmod: 2026-12-16
 ---
 ## 4. 세컨드 브레인 구축을 위한 추천 앱 및 프로그램
 

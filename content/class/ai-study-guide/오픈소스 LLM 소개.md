@@ -1,12 +1,13 @@
 ---
 title: "오픈소스 LLM 소개"
 date: "2025-09-29T01:02:45Z"
-author: "wp-connect"
-summary: "오픈소스 LLM 2025년 9월 기준 최신 오픈소스 LLM 추천 2025년 들어 오픈소스 대형 언어 모델(LLM) 생태계는 빠르게 진화하고 있어요. Meta의 Llama 시리즈, Mistral AI의 모델, Google의 Gemma 등 주요 플레이어들이 지속적으로 업데이트를 출시하며, 상용화와 커스터마이징이 쉬워졌습니다."
-description: "오픈소스 LLM 2025년 9월 기준 최신 오픈소스 LLM 추천 2025년 들어 오픈소스 대형 언어 모델(LLM) 생태계는 빠르게 진화하고 있어요. Meta의 Llama 시리즈, Mistral AI의 모델, Google의 Gemma 등 주요 플레이어들이 지속적으로 업데이트를 출시하며, 상용화와 커스터마이징이 쉬워졌습니다."
+author: "Gihyun Park"
+summary: "Llama·Mistral·Gemma 등 주요 오픈소스 LLM 을 성능과 라이선스를 기준으로 추천합니다. 2025년 9월 기준입니다."
+description: "Llama·Mistral·Gemma 등 주요 오픈소스 LLM 을 성능과 라이선스를 기준으로 추천합니다. 2025년 9월 기준입니다."
 comments: false
-categories: ["blog"]
+categories: ["AI & Tech"]
 wordpress_url: "https://jiwumission.org/ai-opensource/"
+lastmod: 2026-12-16
 ---
 ## 오픈소스 LLM
 

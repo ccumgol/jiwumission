@@ -1,13 +1,14 @@
 ---
 title: "나의 공부법 – Suno AI를 배워보자"
 date: "2026-05-07T09:32:07Z"
-author: "wp-connect"
-summary: "아래의 내용은 공부를 해 가는 Workflow를 설명한 것입니다. 굳이 Suno AI가 아니라도 새로운 서비스나 개념을 공부하고, 그것을 매뉴얼로 만드는 과정은 모두 적용해 볼 수 있습니다. ‘Suno AI’에 해당하는 내용에 다른 서비스도 적용해 보세요. 작업 공간 준비 데스크탑(바탕화면)에 ‘Workspace’ 폴더를"
-description: "아래의 내용은 공부를 해 가는 Workflow를 설명한 것입니다. 굳이 Suno AI가 아니라도 새로운 서비스나 개념을 공부하고, 그것을 매뉴얼로 만드는 과정은 모두 적용해 볼 수 있습니다. ‘Suno AI’에 해당하는 내용에 다른 서비스도 적용해 보세요. 작업 공간 준비 데스크탑(바탕화면)에 ‘Workspace’ 폴더를"
+author: "Gihyun Park"
+summary: "새로운 서비스를 익혀 매뉴얼로 만들기까지의 공부 흐름을, Suno AI 를 예로 들어 보여 줍니다."
+description: "새로운 서비스를 익혀 매뉴얼로 만들기까지의 공부 흐름을, Suno AI 를 예로 들어 보여 줍니다."
 image: "images/나의-공부법-–-Suno-AI를-배워보자-1.webp"
 comments: false
-categories: ["blog"]
+categories: ["AI & Tech"]
 wordpress_url: "https://jiwumission.org/%eb%82%98%ec%9d%98-%ea%b3%b5%eb%b6%80%eb%b2%95-suno-ai%eb%a5%bc-%eb%b0%b0%ec%9b%8c%eb%b3%b4%ec%9e%90/"
+lastmod: 2026-12-16
 ---
 아래의 내용은 공부를 해 가는 Workflow를 설명한 것입니다. 굳이 Suno AI가 아니라도 새로운 서비스나 개념을 공부하고, 그것을 매뉴얼로 만드는 과정은 모두 적용해 볼 수 있습니다. ‘Suno AI’에 해당하는 내용에 다른 서비스도 적용해 보세요.
 

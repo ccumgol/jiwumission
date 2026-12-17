@@ -1,13 +1,14 @@
 ---
 title: "빅테크 LLM 서비스 비교"
 date: "2025-09-28T23:23:12Z"
-author: "wp-connect"
-summary: "2025년 기준으로 주요 빅테크 기업들의 LLM(대형 언어 모델) 서비스를 정리한 것입니다. 대상 기업은 OpenAI, Google, Microsoft, Meta, Amazon, Apple, Anthropic, xAI로 한정했습니다. 정보는 최신 벤치마크(예: MMLU, HumanEval), 공식 발표, 그리고 시장 분석"
-description: "2025년 기준으로 주요 빅테크 기업들의 LLM(대형 언어 모델) 서비스를 정리한 것입니다. 대상 기업은 OpenAI, Google, Microsoft, Meta, Amazon, Apple, Anthropic, xAI로 한정했습니다. 정보는 최신 벤치마크(예: MMLU, HumanEval), 공식 발표, 그리고 시장 분석"
+author: "Gihyun Park"
+summary: "OpenAI·Google·Anthropic 등 여덟 곳의 LLM 서비스를 특징과 무료·유료 차이로 비교했습니다. 2025년 9월 기준입니다."
+description: "OpenAI·Google·Anthropic 등 여덟 곳의 LLM 서비스를 특징과 무료·유료 차이로 비교했습니다. 2025년 9월 기준입니다."
 image: "images/빅테크-LLM-서비스-비교-1.webp"
 comments: false
-categories: ["blog"]
+categories: ["AI & Tech"]
 wordpress_url: "https://jiwumission.org/ai-llm/"
+lastmod: 2026-12-16
 ---
 ![image](images/빅테크-LLM-서비스-비교-1.webp)
 

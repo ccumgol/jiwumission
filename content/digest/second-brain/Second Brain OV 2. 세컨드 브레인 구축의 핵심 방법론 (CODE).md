@@ -1,12 +1,13 @@
 ---
 title: "Second Brain OV 2. 세컨드 브레인 구축의 핵심 방법론 (CODE)"
 date: "2025-12-03T23:45:18Z"
-author: "wp-connect"
-summary: "2. 세컨드 브레인 구축의 핵심 방법론: CODE 시스템 티아고 포르테는 세컨드 브레인을 구축하고 활용하는 4단계 워크플로우인 CODE 시스템을 제안합니다. CODE는 **Capture(수집), Organize(정리), Distill(추출), Express(표현)**의 약자입니다. 단계 의미 목표 Capture (수집)"
-description: "2. 세컨드 브레인 구축의 핵심 방법론: CODE 시스템 티아고 포르테는 세컨드 브레인을 구축하고 활용하는 4단계 워크플로우인 CODE 시스템을 제안합니다. CODE는 **Capture(수집), Organize(정리), Distill(추출), Express(표현)**의 약자입니다. 단계 의미 목표 Capture (수집)"
+author: "Gihyun Park"
+summary: "수집·정리·추출·표현으로 이어지는 CODE 시스템을 단계별로 정리한 개요 2편입니다."
+description: "수집·정리·추출·표현으로 이어지는 CODE 시스템을 단계별로 정리한 개요 2편입니다."
 comments: false
-categories: ["blog"]
+categories: ["세컨드브레인"]
 wordpress_url: "https://jiwumission.org/second-brain-ov-2-%ec%84%b8%ec%bb%a8%eb%93%9c-%eb%b8%8c%eb%a0%88%ec%9d%b8-%ea%b5%ac%ec%b6%95%ec%9d%98-%ed%95%b5%ec%8b%ac-%eb%b0%a9%eb%b2%95%eb%a1%a0-code/"
+lastmod: 2026-12-16
 ---
 ## 2. 세컨드 브레인 구축의 핵심 방법론: CODE 시스템
 

@@ -1,12 +1,13 @@
 ---
 title: "TV에 컨텐츠 공유하는 방법"
 date: "2025-09-29T00:34:47Z"
-author: "wp-connect"
-summary: "셀폰 또는 컴퓨터의 영상을 TV에서 보고 싶다 TV가 스마트 TV인가? 스마트 TV라면 컨텐츠 공유를 지원하는 TV인지 확인해야 합니다. 컨텐츠 공유를 지원하지 않는 TV라면… 포트의 종류 TV의 포트 종류를 확인하여 적절한 연결 방법을 선택할 수 있습니다. 무선 연결 방법 스마트 TV를 만들어주는 ‘스트리밍 기기(디바이"
-description: "셀폰 또는 컴퓨터의 영상을 TV에서 보고 싶다 TV가 스마트 TV인가? 스마트 TV라면 컨텐츠 공유를 지원하는 TV인지 확인해야 합니다. 컨텐츠 공유를 지원하지 않는 TV라면… 포트의 종류 TV의 포트 종류를 확인하여 적절한 연결 방법을 선택할 수 있습니다. 무선 연결 방법 스마트 TV를 만들어주는 ‘스트리밍 기기(디바이"
+author: "Gihyun Park"
+summary: "휴대폰이나 컴퓨터 화면을 TV 로 보내는 방법을, TV 종류와 포트에 따라 나눠 안내합니다."
+description: "휴대폰이나 컴퓨터 화면을 TV 로 보내는 방법을, TV 종류와 포트에 따라 나눠 안내합니다."
 comments: false
-categories: ["blog"]
+categories: ["blog", "컴퓨터 기초"]
 wordpress_url: "https://jiwumission.org/tv%ec%97%90-%ec%bb%a8%ed%85%90%ec%b8%a0-%ea%b3%b5%ec%9c%a0%ed%95%98%eb%8a%94-%eb%b0%a9%eb%b2%95/"
+lastmod: 2026-12-16
 ---
 ## 셀폰 또는 컴퓨터의 영상을 TV에서 보고 싶다
 

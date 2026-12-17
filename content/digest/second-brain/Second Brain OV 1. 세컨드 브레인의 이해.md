@@ -1,12 +1,13 @@
 ---
 title: "Second Brain OV 1. 세컨드 브레인의 이해"
 date: "2025-12-03T23:41:16Z"
-author: "wp-connect"
-summary: "개요 동영상 1. 세컨드 브레인의 이해 1.1. 세컨드 브레인(Second Brain)이란 무엇인가? 세컨드 브레인은 생산성 전문가인 **티아고 포르테(Tiago Forte)**가 제안한 개념으로, 우리의 생물학적 뇌(첫 번째 뇌)가 아닌 디지털 공간에 아이디어, 통찰, 정보, 지식 등을 체계적으로 저장하고 관리하며 활용"
-description: "개요 동영상 1. 세컨드 브레인의 이해 1.1. 세컨드 브레인(Second Brain)이란 무엇인가? 세컨드 브레인은 생산성 전문가인 **티아고 포르테(Tiago Forte)**가 제안한 개념으로, 우리의 생물학적 뇌(첫 번째 뇌)가 아닌 디지털 공간에 아이디어, 통찰, 정보, 지식 등을 체계적으로 저장하고 관리하며 활용"
+author: "Gihyun Park"
+summary: "티아고 포르테가 제안한 세컨드 브레인이 무엇이고 왜 필요한지 짚는 개요 1편입니다."
+description: "티아고 포르테가 제안한 세컨드 브레인이 무엇이고 왜 필요한지 짚는 개요 1편입니다."
 comments: false
-categories: ["blog"]
+categories: ["세컨드브레인"]
 wordpress_url: "https://jiwumission.org/second-brain-ov-1-%ec%84%b8%ec%bb%a8%eb%93%9c-%eb%b8%8c%eb%a0%88%ec%9d%b8%ec%9d%98-%ec%9d%b4%ed%95%b4/"
+lastmod: 2026-12-16
 ---
 ### 개요 동영상
 

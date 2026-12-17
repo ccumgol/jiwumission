@@ -1,13 +1,14 @@
 ---
 title: "Inkscape를 사용하여 흑백 이미지를 벡터화하기"
 date: "2025-05-03T11:10:29Z"
-author: "wp-connect"
-summary: "Inkscape로 흑백 그림을 벡터로 만드는 방법Inkscape는 무료 벡터 그래픽 툴로, 흑백(단색) 이미지를 손쉽게 벡터로 변환할 수 있습니다. 아래 단계별로 따라해보세요. Inkscape 실행 및 이미지 불러오기• Inkscape를 실행합니다.• 상단 메뉴에서 파일 > 가져오기(Import) 또는 파일 > 열기(Op"
-description: "Inkscape로 흑백 그림을 벡터로 만드는 방법Inkscape는 무료 벡터 그래픽 툴로, 흑백(단색) 이미지를 손쉽게 벡터로 변환할 수 있습니다. 아래 단계별로 따라해보세요. Inkscape 실행 및 이미지 불러오기• Inkscape를 실행합니다.• 상단 메뉴에서 파일 > 가져오기(Import) 또는 파일 > 열기(Op"
+author: "Gihyun Park"
+summary: "무료 벡터 도구 Inkscape 로 흑백 그림을 벡터로 바꾸는 과정을 단계별로 따라 합니다."
+description: "무료 벡터 도구 Inkscape 로 흑백 그림을 벡터로 바꾸는 과정을 단계별로 따라 합니다."
 image: "images/Inkscape를-사용하여-흑백-이미지를-벡터화하기-1.webp"
 comments: false
-categories: ["blog"]
+categories: ["blog", "컴퓨터 기초"]
 wordpress_url: "https://jiwumission.org/inkscape%eb%a5%bc-%ec%82%ac%ec%9a%a9%ed%95%98%ec%97%ac-%ed%9d%91%eb%b0%b1-%ec%9d%b4%eb%af%b8%ec%a7%80%eb%a5%bc-%eb%b2%a1%ed%84%b0%ed%99%94%ed%95%98%ea%b8%b0/"
+lastmod: 2026-12-16
 ---
 ![image](images/Inkscape를-사용하여-흑백-이미지를-벡터화하기-1.webp)
 
