@@ -290,6 +290,7 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
 
 | 날짜 | 갱신자 | 내용 |
 |---|---|---|
+| 2026-12-17 | Agent-C | canonical 태그 전면 적용 (self-referencing) — 감사보고서 C-1 해소 |
 | 2026-12-16 | Agent-C | 23:30 자동 푸시 해제 + 관련 문서(CLAUDE·README·features·manual) 서술 정정 |
 | 2026-12-16 | Agent-C | 사이트 검색 복구(`include_sections` 가 사라진 blog 섹션을 가리킴, issue_report Issue 44) · jiwumission.org 존 AI 학습 크롤러 차단 |
 | 2026-12-16 | Agent-C | Hostinger .htaccess 의 JIWU-DIGEST-REDIRECT 블록 삭제(서버에 백업). Search Console 에 두 도메인을 도메인 속성으로 등록(TXT 직접 추가), 사이트맵 2,130페이지 제출, 주소 변경 도구 실행. static/robots.txt 신설 |
@@ -330,6 +331,12 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
 
 ### 현재 진행 중
 ```
+- [완료 2026-12-17 / Agent-C] canonical 태그 전면 적용 (감사보고서 C-1)
+  원인: basic-seo.html 의 canonical 블록이 `{{ with .Params.canonical }}` 로 감싸여 있어
+        프론트매터에 canonical: 을 적은 글에만 나왔다. 그런 글이 하나도 없어 전 사이트 0건.
+  조치: .Permalink 를 기본값으로 삼는 self-referencing canonical. 프론트매터 값이 있으면 우선.
+  검증: 빌드 2,838/2,840 삽입 · 표본 400개 자기 주소 대조 400/400 일치 · 라이브 20개 확인.
+  남음: C-2 www→apex 301 (canonical 로 신호는 잡혔으나 301 이 더 깨끗하다).
 - [완료 2026-12-16 / Agent-C] 23:30 자동 푸시 해제 (사용자 지시 — "필요에 따라 커밋 푸시하고 있어")
   결과: `launchctl bootout gui/$(id -u)/com.jiwumission.autopush` 로 내리고, plist 를
         `~/.scripts/com.jiwumission.autopush.plist.disabled-20261216` 으로 옮겼다 (삭제 아님).
