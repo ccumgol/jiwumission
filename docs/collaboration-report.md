@@ -290,6 +290,7 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
 
 | 날짜 | 갱신자 | 내용 |
 |---|---|---|
+| 2026-12-16 | Agent-C | 사이트 검색 복구(`include_sections` 가 사라진 blog 섹션을 가리킴, issue_report Issue 44) · jiwumission.org 존 AI 학습 크롤러 차단 |
 | 2026-12-16 | Agent-C | Hostinger .htaccess 의 JIWU-DIGEST-REDIRECT 블록 삭제(서버에 백업). Search Console 에 두 도메인을 도메인 속성으로 등록(TXT 직접 추가), 사이트맵 2,130페이지 제출, 주소 변경 도구 실행. static/robots.txt 신설 |
 | 2026-12-16 | Agent-C | jesusiswith.us 전체 301 → jiwumission.org (D단계 앞당겨 실행). `<base href>` + SRI/CORS 때문에 두 도메인 병행이 불가능함을 브라우저 콘솔로 확인. 이관 글 2건 처리(NotebookLM 썸네일 발행·프리젠테이션 삭제). 중복 후보 5건 발견 |
 | 2026-12-16 | Agent-C | 도메인 전환 C단계 완료 — jiwumission.org 가 Hugo 로 전환. Bulk Redirect 412건 활성화. jesusiswith.us 전체 301 은 미실행 |
@@ -328,6 +329,13 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
 
 ### 현재 진행 중
 ```
+- [완료 2026-12-16 / Agent-C] jiwumission.org 존 AI 학습 크롤러 차단 + 사이트 검색 복구
+  결과: Cloudflare jiwumission.org → Security → AI Crawler and Agent access policies 에서
+        Training 을 Allow → **Disallow** 로 바꿈 (jesusiswith.us 와 동일). Search 는 Allow 유지.
+        Agents 는 두 존이 다름 — jesusiswith.us "Block on pages with ads" / jiwumission.org "Allow".
+        광고가 없는 사이트라 실효 차이가 없어 그대로 뒀다. 맞추려면 같은 화면에서 바꾼다.
+  결과2: 검색이 0건이던 원인은 `[search] include_sections = ["blog"]` — 사라진 섹션.
+        실제 섹션으로 교체하고 색인 본문을 800자로 잘랐다 (issue_report Issue 44).
 - [완료 2026-12-16 / Agent-C] 전환 마무리 — .htaccess 정리 + Search Console
   .htaccess: JIWU-DIGEST-REDIRECT 9줄 삭제. 지우기 전 서버에 .htaccess.bak-20261216 백업.
             Hostinger 는 저장 후 Deploy 를 따로 눌러야 반영된다.

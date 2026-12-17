@@ -1,0 +1,59 @@
+{{- $allSections := slice -}}
+{{- range site.Home.Sections -}}
+  {{- $allSections = $allSections | append .Section -}}
+{{- end -}}
+
+{{- $include_all_sections := site.Params.search.include_all_sections -}}
+
+{{- $search_sections := $allSections -}}
+{{- if not $include_all_sections -}}
+{{- $search_sections = site.Params.search.include_sections | default site.Params.mainSections -}}
+{{- end -}}
+
+{{- $searchablePages := (where site.RegularPages "Section" "in" $search_sections) -}}
+{{- if site.Params.search.include_list_pages -}}
+{{- $searchablePages = (where site.Pages "Section" "in" $search_sections) -}}
+{{- end -}}
+
+{{- $totalPagesLength := len $searchablePages -}}
+
+[{{- range $i, $e := $searchablePages -}}
+{{- if not .Params.ignoreSearch -}}
+
+{{- $date:= time.Format ":date_long" .PublishDate -}}
+
+{{- $.Scratch.Delete "image" -}}
+{{- $.Scratch.Delete "imageSM" -}}
+
+{{- if .Params.image -}}
+  {{- $.Scratch.Set "image" (partial "searchImage" (dict "Src" .Params.image "Size" "420x" "Command" "Resize")) -}}
+  {{- $.Scratch.Set "imageSM" (partial "searchImage" (dict "Src" .Params.image "Size" "100x100" "Command" "Fill")) -}}
+{{- else if .Params.images -}}
+  {{- range first 1 .Params.images -}}
+  {{- $.Scratch.Set "image" (partial "searchImage" (dict "Src" . "Size" "420x" "Command" "Resize")) -}}
+  {{- $.Scratch.Set "imageSM" (partial "searchImage" (dict "Src" . "Size" "100x100" "Command" "Fill")) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $image:= $.Scratch.Get "image" -}}
+{{- $imageSM:= $.Scratch.Get "imageSM" -}}
+
+{
+  "section": "{{.Section | humanize}}",
+  "slug": "{{- .RelPermalink -}}",
+  "title": "{{- htmlEscape .Title -}}",
+  "description": "{{- htmlEscape .Description}}",
+  "date": "{{- $date -}}",
+  "image": {{$image | jsonify}},
+  "imageSM": {{$imageSM | jsonify}},
+  "searchKeyword": "{{- htmlEscape .Params.search_keyword -}}",
+  "categories": "{{- if .Params.categories -}}{{- delimit .Params.categories `, ` -}}{{- end -}}",
+  "tags": "{{- if .Params.tags -}}{{- delimit .Params.tags `, ` -}}{{- end -}}",
+  {{/* 본문은 앞 800자만 담는다 — 전문을 담으면 색인이 17 MB(압축 5.4 MB)가 되어
+     방문자가 검색을 열 때마다 내려받는다. 800자면 약 3.4 MB(압축 1.0 MB).
+     바꾸려면 아래 숫자만 고친다. 원본: _vendor/.../hugo-modules/search/ */}}
+  "content": {{- substr $e.Plain 0 800 | jsonify -}}
+}{{- if ne $i (sub $totalPagesLength 1) -}},{{- end -}}
+
+{{- end -}}
+{{- end -}}]

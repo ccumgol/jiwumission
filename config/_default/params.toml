@@ -35,7 +35,7 @@ exclude = []
 [search]
 enable = true
 primary_color = "#121212"
-include_sections = ["blog"]
+include_sections = ["bible", "class", "digest", "extra", "weekly-ai-trends"]
 show_image = true
 show_description = true
 show_tags = true

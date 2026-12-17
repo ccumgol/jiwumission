@@ -847,3 +847,43 @@ ERR_PNPM_ADDING_TO_ROOT  Running this command will add the dependency to the wor
 - 소식지: `newsletter.html` 콘텐츠 컬럼 `text-left` → `text-center md:text-left`(모바일 중앙 / 데스크탑 좌측).
 - 부수 변경: 대표간사 링크 아래 `note` 안내문 추가, 푸터 카카오 아이콘 링크를 `pf.kakao.com/_xlxhxnUG/chat`으로, 푸터 버튼 문구 「Presentation」→「기관 소개」, 연락처 전화번호 삭제.
 **결론/교훈**: (1) 항목 수가 바뀌는 카드 영역은 열 수를 항목 수에 맞춰 조정해야 가운데 정렬이 유지됩니다. (2) 아이콘 줄을 확실히 한 줄로 유지하려면 `inline-block`보다 `flex + flex-wrap:nowrap`이 안전합니다. (3) Hugo `image` 파티셜은 큰 이미지를 `<picture>`로 감싸므로, 고정 비율 컨테이너(원형 아바타 등)를 꽉 채우려면 `Size`+`Command="Fill"`로 정사각형 단일 `<img>`를 만들어야 합니다.
+
+---
+
+## Issue 44. 사이트 검색이 아무것도 못 찾음 — `searchindex.json` 이 빈 배열
+
+**발생 시점**: 2026-12-16, 사용자가 "사이트에서 검색 기능이 작동을 하지 않는 것 같다"고 알림.
+**현상**:
+- 헤더 돋보기로 검색창은 열리는데 무엇을 쳐도 결과 0건.
+- 라이브 `https://jiwumission.org/searchindex.json` 이 **2 bytes = `[]`**.
+- (`/search/` 는 404 지만 이건 정상 — 이 테마의 검색은 별도 페이지가 아니라 모달이다.)
+
+**원인**: `config/_default/params.toml` 의 `[search] include_sections = ["blog"]`.
+검색 색인 템플릿(`_vendor/.../hugo-modules/search/layouts/_default/list.searchindex.json`)은
+`where site.RegularPages "Section" "in" $search_sections` 로 대상을 고른다. 그런데
+**`content/blog/` 는 섹션 개편 때 사라졌다** (CLAUDE.md 가 말하는 `/databank/*`·`/blog/*` 두 차례
+개편의 흔적). 존재하지 않는 섹션만 지정돼 있으니 대상 0건 → 색인이 `[]`.
+같은 줄의 `mainSections = ["blog"]` 도 함께 낡아 있다.
+
+**해결**:
+1. `include_sections` 를 실제 섹션으로 교체 — `["bible", "class", "digest", "extra", "weekly-ai-trends"]`
+   (authors·contact·pages·sections 은 본문 콘텐츠가 아니라 제외). 대상 1,707개.
+2. 그대로 빌드하면 색인이 **17 MB(압축 5.4 MB)** 가 된다 — 방문자가 검색을 열 때마다 내려받는
+   크기다. 본문 길이 중앙값이 4,424자라 전문을 담으면 이렇게 된다.
+   `layouts/_default/list.searchindex.json` 으로 테마 템플릿을 덮어써 본문을 `substr 0 800` 로 잘랐다.
+
+   | 본문 | 원본 | gzip |
+   |---|---|---|
+   | 없음 | 0.75 MB | 0.12 MB |
+   | 앞 500자 | 2.45 MB | 0.69 MB |
+   | **앞 800자 (채택)** | **3.39 MB** | **1.03 MB** |
+   | 전체 | 16.48 MB | 5.43 MB |
+
+**검증**: Hugo 0.164.0(CI 와 같은 판)으로 빌드해 `--baseURL http://localhost:8099/` 로 띄우고
+브라우저에서 직접 검색 — 「창세기」 225건 0.010초, 「NotebookLM」 9건 0.004초, 섹션·카테고리·
+하이라이트 모두 정상.
+
+**결론/교훈**: (1) 섹션을 개편하면 **URL 리다이렉트만이 아니라 섹션 이름을 적어 둔 설정**
+(`mainSections`, `[search] include_sections`)도 같이 고쳐야 한다. 조용히 0건이 되므로 아무도
+모른다. (2) 전문 검색 색인은 콘텐츠가 1,700편쯤 되면 통째로 담을 수 없다 — 담을 길이를 정해야
+한다. 숫자는 `layouts/_default/list.searchindex.json` 한 줄에 있다.

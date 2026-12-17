@@ -17,6 +17,8 @@
 - GitHub Actions node20 deprecation 경고
 
 ## 최근 완료
+- 12-16 사이트 검색 복구 — `include_sections` 가 사라진 `blog` 섹션을 가리켜 색인이 비어 있었다 (issue_report Issue 44)
+- 12-16 jiwumission.org 존 AI 학습 크롤러 차단 (Training: Disallow)
 - 12-16 Search Console 두 도메인 등록·사이트맵 2,130페이지 제출·주소 변경 접수
 - 12-16 Hostinger .htaccess 의 JIWU-DIGEST-REDIRECT 블록 삭제 (서버에 백업 남김)
 - 12-16 이관분 중복 5건 + 고아 이미지 21개 삭제 (사용자 승인)
