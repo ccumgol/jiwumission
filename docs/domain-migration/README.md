@@ -73,6 +73,51 @@ for t in MX TXT CAA A; do
 done
 ```
 
+## 2-2. B단계 완료 기록 (2026-12-16 20:28 ET)
+
+**네임서버를 Cloudflare 로 교체했다.** Hostinger hPanel → jiwumission.org →
+DNS / Nameservers → Change nameservers.
+
+| | |
+|---|---|
+| 교체 전 | `artemis.dns-parking.com` · `hermes.dns-parking.com` ← **되돌릴 때 이 값** |
+| 교체 후 | `karl.ns.cloudflare.com` · `vera.ns.cloudflare.com` |
+| 레지스트리(whois) | 즉시 반영 확인 |
+| .org TLD 위임 | 교체 시점엔 아직 옛 값 (TTL 3,439초 남음) |
+| 공개 리졸버 | 아직 옛 NS. 기존 NS 레코드 TTL 이 86,400초라 최대 24시간 |
+
+**교체 직전 관문 — 응답 전수 대조에서 불일치 0건.** 두 네임서버가 같은 답을 주므로
+전파 중 어느 쪽을 보든 결과가 같다. 그래서 전파를 기다리는 동안 끊기는 것이 없다.
+
+```
+MX   1 SMTP.GOOGLE.COM.            (양쪽 동일)
+TXT  SPF · DMARC · google._domainkey · anthropic 소유확인   (양쪽 동일)
+CAA  12건                           (양쪽 동일)
+CNAME www · autoconfig · autodiscover · hostingermail-a/b/c._domainkey
+      · Google 소유확인 2건        (양쪽 동일)
+A/AAAA apex                         (양쪽 동일)
+```
+
+재확인 명령 (이름·유형별 1:1 대조):
+
+```bash
+for t in MX TXT CAA A AAAA; do
+  diff <(dig +short @artemis.dns-parking.com jiwumission.org $t | sort) \
+       <(dig +short @karl.ns.cloudflare.com  jiwumission.org $t | sort) && echo "$t OK"
+done
+```
+
+전파 확인:
+
+```bash
+whois jiwumission.org | grep -i 'name server'          # 레지스트리 (가장 먼저 바뀜)
+dig +norecurse @$(dig +short org. NS | head -1) jiwumission.org NS   # .org TLD 위임
+dig +short @8.8.8.8 jiwumission.org NS                 # 공개 리졸버 (가장 늦게)
+```
+
+**남은 것:** 사용자가 `info@jiwumission.org` 로 메일 1통 수·발신 검증.
+문제가 있으면 Hostinger 에서 NS 를 위 '교체 전' 값으로 되돌리면 원상복구된다.
+
 ## 3. 실행 순서
 
 ### A. Cloudflare 에 존 추가 (사이트는 아직 안 바뀜)

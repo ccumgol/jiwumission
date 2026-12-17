@@ -324,6 +324,12 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
 
 ### 현재 진행 중
 ```
+- [시작 2026-12-16 20:19 / Agent-C] jiwumission.org 네임서버를 Cloudflare 로 교체 (B단계)
+  계획: 교체 직전 Hostinger 권위 NS vs Cloudflare NS 응답 전수 대조 → 사용자가 Hostinger 에서 NS 교체
+        → dig 전파 확인 → 메일 수·발신 검증. 문제가 있으면 NS 를 Hostinger 로 되돌린다 (원상복구됨)
+  진행: 대조 불일치 0건 확인 → 20:28 Hostinger 에서 NS 를 karl/vera.ns.cloudflare.com 로 교체.
+        레지스트리 즉시 반영, TLD·리졸버는 전파 대기 (두 NS 응답이 같아 끊기는 것 없음)
+  다음 단계: 사용자 메일 수·발신 검증 → TLD 위임 전파 확인 → C단계 (Pages 커스텀 도메인)
 - [대기 2026-12-16 19:30 / Agent-C] 도메인 전환 — A단계 완료, B단계 대기
   완료: Cloudflare 존·DNS 26개(프록시 0)·Bulk Redirects 412건(Inactive)
         워드프레스 미매칭 81건 Hugo 이관 (커밋 67fbda5)
