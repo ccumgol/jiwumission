@@ -1,5 +1,5 @@
 ######################## default configuration ####################
-baseURL = "https://jesusiswith.us/"
+baseURL = "https://jiwumission.org/"
 title = "JIWU Mission | Jesus is with us"
 locale = "ko-kr"
 theme = "hugoplate"
