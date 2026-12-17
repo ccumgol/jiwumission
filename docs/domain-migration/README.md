@@ -403,51 +403,43 @@ TXT 는 1.1.1.1 · 8.8.8.8 · 9.9.9.9 에서 **즉시** 보였고, 양쪽 모두
 
 되돌리려면 jesusiswith.us 속성 → 설정 → 주소 변경 → **이전 취소**.
 
-### (3) robots.txt — 손대려다 되돌렸다 (중요)
+### (3) robots.txt — 손대려다 되돌렸다
 
-**먼저 정정.** 이 문서 2-3장에 "robots.txt 에 User-agent·Disallow 도 없고 content-signals
-주석만 있다"고 적었는데 **틀렸다.** 파일 앞 20줄과 끝 12줄만 보고 판단한 것이고, 실제로는
-가운데에 지시가 가득했다. 전체를 봐야 했다.
-
-원래 robots.txt (Cloudflare 가 엣지에서 내보내던 것, 2,676 bytes · 130줄):
-
-```
-User-agent: *
-Content-Signal: search=yes,ai-train=no,use=reference
-Allow: /
-
-User-agent: Amazonbot        Disallow: /
-User-agent: Applebot-Extended Disallow: /
-User-agent: Bytespider       Disallow: /
-User-agent: CCBot            Disallow: /
-User-agent: ClaudeBot        Disallow: /
-User-agent: GPTBot           Disallow: /
-User-agent: Google-Extended  Disallow: /
-... (AI 크롤러 약 30종 차단)
-```
-
-여기에 `Sitemap:` 지시만 없었다. 그래서 `static/robots.txt` 를 만들어 넣었는데,
-**저장소 파일이 Cloudflare 가 관리하던 파일을 통째로 대체해 AI 크롤러 차단 30종이
-전부 사라졌다** (라이브 68 bytes). 약 40분간 그 상태였다.
-
+`static/robots.txt` 를 만들어 `Sitemap:` 지시를 넣었더니, 저장소 파일이 Cloudflare 가
+엣지에서 내보내던 관리본을 **통째로 대체**했다 (라이브 1,248 bytes → 68 bytes).
 Cloudflare 설정(AI Crawl Control → Preferences)의 **Enable Bot Preference Sync** 는 켜져 있고
-설명은 "prepends your robots.txt with your configured Cloudflare settings" 다. 실제로 같은
-계정의 `yangmirae.net` 은 **Cloudflare 블록 + 원본 robots.txt(Sitemap 포함)** 가 합쳐져 나온다.
-그런데 jiwumission.org 에서는 5분을 기다려도 합쳐지지 않았다 (Pages 라서 다를 수 있다).
+설명은 "prepends your robots.txt with your configured Cloudflare settings" 인데, 실제로는
+합쳐 주지 않았다 (5분 관찰). 같은 계정의 `yangmirae.net` 에서는 Cloudflare 블록 + 원본
+robots.txt 가 제대로 합쳐져 나오므로, Pages 라서 다르게 동작하는 것으로 보인다.
 
-→ **`static/robots.txt` 를 지워 원래대로 되돌렸다.** Cloudflare 가 다시 관리한다.
+→ **`static/robots.txt` 를 지워 되돌렸다.** 라이브는 1,248 bytes 로 원상복구됐다.
 
-원본을 되살릴 수 있었던 이유: **`jesusiswith.us/robots.txt` 는 존 단위 301 을 타지 않고 200 으로
-Cloudflare 관리본을 그대로 내보낸다** (엣지에서 직접 응답하기 때문). 거기서 원문을 받아 대조했다.
+#### 두 존의 설정이 다르다 — 이걸 알아야 한다
 
-#### 남은 선택지
+| | 크기 | `User-agent:` | `Content-Signal:` |
+|---|---|---|---|
+| jiwumission.org | 1,248 bytes | **0줄** | **0개** |
+| jesusiswith.us | 2,676 bytes | 33줄 | 1개 |
 
-사이트맵은 **이미 Search Console 에 직접 제출**돼 2,130페이지가 읽혔으므로 robots.txt 의
-`Sitemap:` 지시는 없어도 Google 에는 문제가 없다. 그래도 넣고 싶다면:
+`jesusiswith.us` 존에는 `Content-Signal: search=yes,ai-train=no,use=reference` 와 함께
+ClaudeBot · GPTBot · CCBot · Google-Extended · Bytespider · Amazonbot 등 **AI 크롤러
+약 30종의 `Disallow: /`** 가 설정돼 있다. **`jiwumission.org` 존에는 아무 지시도 없다 —
+권리 유보 안내 주석만 있다.**
 
-1. **그대로 둔다** (현재). Cloudflare 가 AI 크롤러 목록을 최신으로 유지해 준다. `Sitemap:` 없음.
-2. 복원한 전체 내용 + `Sitemap:` 한 줄을 `static/robots.txt` 에 넣는다. 둘 다 얻지만
-   **AI 크롤러 목록이 그 시점에 고정**되고, 나중에 Cloudflare 가 앞에 붙이기 시작하면 중복된다.
-3. Bot Preference Sync 를 끄고 robots.txt 를 저장소에서 직접 관리한다. 목록 관리는 수동이 된다.
+이제 메인이 `jiwumission.org` 이므로, 옛 도메인에만 걸려 있던 이 보호가 사실상 **빠진
+상태**다. Cloudflare `jiwumission.org` 존 → AI Crawl Control 에서 같은 설정을 적용할 수 있다.
+
+(참고: `jesusiswith.us/robots.txt` 는 존 단위 301 을 타지 않고 200 으로 응답한다 —
+Cloudflare 가 엣지에서 직접 내보내기 때문이다. 그래서 설정을 비교할 수 있었다.)
+
+#### 사이트맵 지시
+
+사이트맵은 **이미 Search Console 에 직접 제출**돼 2,130페이지가 읽혔으므로 robots.txt 에
+`Sitemap:` 이 없어도 Google 에는 문제가 없다. 넣고 싶다면 선택지는:
+
+1. **그대로 둔다** (현재).
+2. `static/robots.txt` 에 원하는 지시 전체 + `Sitemap:` 을 직접 쓴다. Cloudflare 관리본은
+   대체되므로 권리 유보 주석이 사라지는 것을 감수해야 한다.
+3. Bot Preference Sync 를 끄고 robots.txt 를 저장소에서 전적으로 관리한다.
 
 사용자 판단 대기.

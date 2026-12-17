@@ -9,7 +9,8 @@
 - [ ] 말씀카드 10건을 성경자료로 옮길지 — 사용자 판단 대기
 
 ## 이슈
-- robots.txt 에 `Sitemap:` 지시가 없다. 넣으려면 Cloudflare 가 관리하는 AI 크롤러 차단 30종과 공존시킬 방법을 정해야 한다 — 선택지 3가지는 docs/domain-migration/README.md 2-5 (3) (12-16)
+- **jiwumission.org 존에는 AI 크롤러 차단이 하나도 없다** (주석뿐). 옛 도메인 jesusiswith.us 존에는 ClaudeBot·GPTBot 등 약 30종 차단이 걸려 있다 — 메인이 바뀌었으니 같은 설정을 옮겨야 한다 (12-16 발견)
+- robots.txt 에 `Sitemap:` 지시가 없다. 저장소에 넣으면 Cloudflare 관리본을 대체한다 — 선택지는 docs/domain-migration/README.md 2-5 (3) (12-16)
 - canonical 태그가 아예 없다 (테마 기존 동작, 전환 전에도 0개). 도메인이 하나로 모여 급하진 않으나 넣는 편이 낫다 (12-16 확인)
 - 로컬 `pnpm run build` 가 깨진다 — Homebrew Hugo 0.171.1 이 테마 상한 0.165.0 초과. CI(0.164.0)는 정상 (12-15 발견)
 - GitHub Actions node20 deprecation 경고
