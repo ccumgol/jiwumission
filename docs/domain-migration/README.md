@@ -432,6 +432,20 @@ ClaudeBot · GPTBot · CCBot · Google-Extended · Bytespider · Amazonbot 등 *
 (참고: `jesusiswith.us/robots.txt` 는 존 단위 301 을 타지 않고 200 으로 응답한다 —
 Cloudflare 가 엣지에서 직접 내보내기 때문이다. 그래서 설정을 비교할 수 있었다.)
 
+#### 되돌린 뒤의 실제 상태 (12-16 23:00 실측)
+
+| 주소 | 응답 | 캐시 헤더 |
+|---|---|---|
+| `www.jiwumission.org/robots.txt` | **1,248 bytes** (Cloudflare 관리본, 복구됨) | `no-store` / BYPASS |
+| `jiwumission.pages.dev/robots.txt` | **1,248 bytes** (복구됨) | — |
+| `jiwumission.org/robots.txt` (apex) | **68 bytes** (지운 우리 파일) | `s-maxage=604800` / HIT |
+
+apex 만 아직 옛 파일을 준다. Cloudflare 캐시를 그 URL 로 두 번 비웠고(MISS 확인) 그래도
+같은 68 bytes 가 돌아왔다 — 엣지 캐시가 아니라 Cloudflare 쪽 robots.txt 처리(Bot Preference
+Sync 의 호스트별 스냅샷)가 우리 파일을 들고 있는 것으로 보인다. `s-maxage` 가 7일이므로
+늦어도 그 안에, 보통은 다음 동기화에 www 와 같아진다. 내용 자체는 `User-agent: * / Allow: / /
+Sitemap:` 라 해로운 것은 없다. **다시 확인할 것.**
+
 #### 사이트맵 지시
 
 사이트맵은 **이미 Search Console 에 직접 제출**돼 2,130페이지가 읽혔으므로 robots.txt 에

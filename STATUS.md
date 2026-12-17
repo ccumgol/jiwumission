@@ -9,6 +9,7 @@
 - [ ] 말씀카드 10건을 성경자료로 옮길지 — 사용자 판단 대기
 
 ## 이슈
+- jiwumission.org(apex) 의 robots.txt 가 아직 지운 옛 파일 68 bytes 를 준다 (www·pages.dev 는 복구됨). 캐시 비우기 2회로도 안 바뀜 — 7일 안에 자동 복구 예상, 다시 확인 필요 (12-16)
 - **jiwumission.org 존에는 AI 크롤러 차단이 하나도 없다** (주석뿐). 옛 도메인 jesusiswith.us 존에는 ClaudeBot·GPTBot 등 약 30종 차단이 걸려 있다 — 메인이 바뀌었으니 같은 설정을 옮겨야 한다 (12-16 발견)
 - robots.txt 에 `Sitemap:` 지시가 없다. 저장소에 넣으면 Cloudflare 관리본을 대체한다 — 선택지는 docs/domain-migration/README.md 2-5 (3) (12-16)
 - canonical 태그가 아예 없다 (테마 기존 동작, 전환 전에도 0개). 도메인이 하나로 모여 급하진 않으나 넣는 편이 낫다 (12-16 확인)
