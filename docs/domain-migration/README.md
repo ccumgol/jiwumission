@@ -118,6 +118,74 @@ dig +short @8.8.8.8 jiwumission.org NS                 # 공개 리졸버 (가�
 **남은 것:** 사용자가 `info@jiwumission.org` 로 메일 1통 수·발신 검증.
 문제가 있으면 Hostinger 에서 NS 를 위 '교체 전' 값으로 되돌리면 원상복구된다.
 
+## 2-3. C단계 + D단계 일부 완료 기록 (2026-12-16 21:19~21:28 ET)
+
+**jiwumission.org 가 워드프레스에서 Hugo(Cloudflare Pages)로 전환됐다.**
+
+| | 전 | 후 |
+|---|---|---|
+| apex | CNAME `jiwumission.org.cdn.hstgr.net` (DNS only) | CNAME `jiwumission.pages.dev` (**proxied**) |
+| www | CNAME `www.jiwumission.org.cdn.hstgr.net` (DNS only) | CNAME `jiwumission.pages.dev` (**proxied**) |
+| baseURL | `https://jesusiswith.us/` | `https://jiwumission.org/` (커밋 a08f01c) |
+| Bulk Redirect | 목록만 있고 규칙 없음 | 규칙 `wp_to_hugo_20261216` 배포됨 (412건, 301) |
+
+### ⚠ 절차서 순서의 구멍 — C 와 D 는 붙여서 해야 한다
+
+절차서는 C(커스텀 도메인) → D(리다이렉트) 순인데 **그 사이에 404 창이 생긴다.**
+빌드본에 옛 워드프레스 경로가 **하나도 없다**(412건 전부 없음)는 것을 미리 실측했고,
+커스텀 도메인을 붙인 직후 실제로 404 를 확인한 뒤 곧바로 리다이렉트를 켰다.
+**실제 404 창 약 2분.** 다음에 같은 일을 한다면 규칙을 미리 Draft 로 만들어 두고
+커스텀 도메인 활성화 직후 Deploy 만 누르면 창을 더 줄일 수 있다.
+
+### ⚠ Cloudflare API 는 POST 가 막힌다
+
+`fetch` 로 보낸 POST 를 Cloudflare 자체 WAF 가 **403 (Attention Required)** 으로 막는다.
+GET 은 통과한다 (`X-Cross-Site-Security: dash` 를 붙여도 POST 는 안 된다).
+**변경 작업은 대시보드 UI 로 클릭해서 해야 한다.**
+
+### 검증 (21:28~21:37 실측)
+
+```
+GitHub Actions           completed success
+https://jiwumission.org/ 200   www 도 200
+사이트맵                 2,134 URL 전부 jiwumission.org
+og:url                   https://jiwumission.org/...  (HTML 에 jesusiswith.us 0회)
+옛 워드프레스 URL 표본   10/10 → 301 → 200
+주요 경로                / · /bible/rain-card/ · /extra/pds/ · /class/ssg/
+                         · /digest/second-brain/ · /pdf/성경통독표.pdf  전부 200
+MX                       smtp.google.com 불변, SPF 불변
+```
+
+> 세는 방법 주의: 사이트맵 XML 은 한 줄이라 `grep -c '<loc>'` 는 **1** 을 준다.
+> `grep -o '<loc>' | wc -l` 로 세야 한다. 글 URL 이 퍼센트 인코딩된 한글이라
+> `grep 'href=/bible/...'` 류도 0 이 나온다. **제목이나 -o 로 센다.**
+
+### 되돌리는 법
+
+Pages → jiwumission → Custom domains 에서 `jiwumission.org` · `www` 를 제거하고,
+DNS 에 CNAME 두 개를 되살린다 (둘 다 **proxied=false**):
+
+```
+jiwumission.org      CNAME  jiwumission.org.cdn.hstgr.net
+www.jiwumission.org  CNAME  www.jiwumission.org.cdn.hstgr.net
+```
+
+### 남은 것
+
+- [ ] `jesusiswith.us` → `jiwumission.org` 전체 301 (Redirect Rule 1개) — **아직 안 켬.**
+      지금 두 도메인이 같은 내용을 각각 200 으로 서비스한다
+- [ ] Hostinger `.htaccess` 의 `JIWU-DIGEST-REDIRECT` 블록 삭제 (방향이 반대가 됐다)
+- [ ] E단계 — Search Console 등록·사이트맵 제출·주소 변경 도구
+
+### 전환과 별개로 확인된 기존 문제
+
+- **canonical 태그가 아예 없다.** 전환 전 jesusiswith.us 도 0개였으니 테마의 기존 동작이다.
+  두 도메인이 같은 내용을 내보내는 지금은 중복 콘텐츠 위험이 있어, 전체 301 을 켜기 전까지는
+  그대로 둔다
+- **robots.txt 에 `Sitemap:` 지시가 없다.** E단계에서 함께 처리
+- 본문에 `jesusiswith.us` 를 적어 둔 원고가 **135개** 있다 (매일IT 서명줄 등).
+  깨지지는 않지만 전체 301 을 켜면 한 번 더 넘어가게 된다
+
 ## 3. 실행 순서
 
 ### A. Cloudflare 에 존 추가 (사이트는 아직 안 바뀜)

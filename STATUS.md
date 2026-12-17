@@ -1,13 +1,12 @@
 # STATUS — jiwumission
-> 마지막 갱신: 2026-12-16 20:45 · 도메인 전환 B단계 완료, .org 위임 전파 대기 중
+> 마지막 갱신: 2026-12-16 21:40 · jiwumission.org 가 Hugo 로 전환 완료, 마무리 단계 남음
 
 ## 진행 중
-- 도메인 전환: 네임서버를 Cloudflare 로 교체 완료. `.org` TLD 위임 전파를 기다리는 중
-- C단계 준비 완료 — `cutover-c` 브랜치에 baseURL·CNAME 변경이 올라가 있다 (아직 main 아님)
+- 도메인 전환: C단계까지 끝났다. jiwumission.org 가 Hugo 를 서비스하고 옛 URL 412건은 301 로 넘어간다
 
 ## 남은 일 · 보류
-- [ ] C단계 — Pages 커스텀 도메인 추가 후 `cutover-c` 머지 (전파 완료가 선행 조건)
-- [ ] D단계 — Bulk Redirects 412건 활성화, jesusiswith.us 전체 301, Hostinger .htaccess 블록 삭제
+- [ ] jesusiswith.us → jiwumission.org 전체 301 — 사용자 확인 대기 (12-16부터)
+- [ ] Hostinger .htaccess 의 JIWU-DIGEST-REDIRECT 블록 삭제 (방향이 반대가 됐다)
 - [ ] E단계 — Search Console 등록·사이트맵 제출·주소 변경 도구
 - [ ] 본문이 빈 글 2건(draft 처리됨) — 지울지 새로 쓸지 사용자 판단 (12-16부터)
 - [ ] 전환 후 Hostinger 워드프레스를 남길지 내릴지 (12-16부터)
@@ -17,6 +16,7 @@
   검증은 0.164.0 바이너리를 따로 받아 쓰고 있다 (CI 와 같은 판)
 
 ## 최근 완료
+- 12-16 C단계 — jiwumission.org 를 Hugo 로 전환, Bulk Redirect 412건 (커밋 a08f01c)
 - 12-16 이관분 40건 섹션 관례 정리 + PDF 5종 내재화 + 빈 글 2건 draft
 - 12-16 도메인 전환 B단계 — 네임서버 교체, 응답 전수 대조 불일치 0건 (커밋 aff16a2)
 - 12-16 자료실 17건 구조 정리 (커밋 5c95a7c)

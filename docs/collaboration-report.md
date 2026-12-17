@@ -290,6 +290,7 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
 
 | 날짜 | 갱신자 | 내용 |
 |---|---|---|
+| 2026-12-16 | Agent-C | 도메인 전환 C단계 완료 — jiwumission.org 가 Hugo 로 전환. Bulk Redirect 412건 활성화. jesusiswith.us 전체 301 은 미실행 |
 | 2026-12-16 | Agent-C | 이관분 나머지 40건을 섹션 관례에 맞춤(author·categories·summary). 전환 후 깨질 PDF 링크 10개를 `static/pdf/` 로 내재화. 본문 빈 글 2건 draft 처리 |
 | 2026-12-16 | Claude (**Agent-C**) | **자료실로 들여온 17건을 섹션 관례에 맞춰 정리.** 워드프레스에서 그대로 옮겨 와 구조가 어긋나 있었다 — `categories: ["blog"]` 라 **'자료실' 카테고리 페이지에 아예 나오지 않았고**, author 가 `wp-connect`, 요약은 본문을 180자에서 자른 토막글이었다. 넷을 고쳤다: categories 에 `"자료실"` 추가 · author `Gihyun Park` · 요약·설명을 글마다 한 문장으로 새로 씀(44~144자) · lastmod 추가. 본문 첫 줄에 제목이 h2 로 겹치던 3건도 제거. 결과: 자료실 29건이 `/categories/자료실/` 목록(6~8페이지)에 들어왔다. **주의 — `자료실` 은 섹션 전용 분류가 아니다**: 성경개론 66건도 `["성경개론", "자료실"]` 로 같은 분류를 쓰고 있어 그 목록은 총 96건·8페이지다. 빌드 4,681페이지, 라이브 일치 확인 |
 | 2026-12-16 | Claude (**Agent-C**) | **이관한 81건 중 중복 24건 삭제**(사용자 지시) — 이슬비카드 11 · Affinity 7 · 세컨드브레인 5 · 컴초보 1. 새로 들여온 쪽만 지우려고 각 파일이 이관 커밋 67fbda5 가 추가한 것인지 확인한 뒤 삭제했고, 그 글만 쓰던 이미지 42개(7.2MB)도 함께 지웠다(공유 이미지 0). 원본 전부 무사 확인. 빌드 4,681페이지. **최종 57건 추가** |
@@ -331,7 +332,8 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
   진행: 대조 불일치 0건 확인 → 20:28 Hostinger 에서 NS 를 karl/vera.ns.cloudflare.com 로 교체.
         레지스트리 즉시 반영, TLD·리졸버는 전파 대기 (두 NS 응답이 같아 끊기는 것 없음)
   진행: 메일 수·발신 검증 완료(사용자). TLD 위임 전파 대기 중 — 그 사이 이관분 40건 섹션 관례 정리 완료
-  다음 단계: .org TLD 위임이 Cloudflare 로 넘어가면 C단계 — Pages 커스텀 도메인 추가 후 `cutover-c` 브랜치 머지
+  진행: 21:19~21:28 C단계 완료 — Pages 커스텀 도메인 추가, Bulk Redirect 412건 배포, baseURL 전환(a08f01c). 검증 통과
+  다음 단계: jesusiswith.us 전체 301 켤지 사용자 확인 → Hostinger .htaccess 정리 → E단계(Search Console)
 - [대기 2026-12-16 19:30 / Agent-C] 도메인 전환 — A단계 완료, B단계 대기
   완료: Cloudflare 존·DNS 26개(프록시 0)·Bulk Redirects 412건(Inactive)
         워드프레스 미매칭 81건 Hugo 이관 (커밋 67fbda5)
