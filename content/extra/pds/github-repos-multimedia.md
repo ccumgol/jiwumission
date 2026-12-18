@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — 🎬 멀티미디어 및 창작"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "영상·오디오·이미지 제작과 편집, 창작용 도구 분야의 오픈소스 리포지터리 50개 목록입니다."
-description: "영상·오디오·이미지 제작과 편집, 창작용 도구 분야의 오픈소스 리포지터리 50개 목록입니다."
+summary: "영상·오디오·이미지 제작과 편집, 창작용 도구 분야의 오픈소스 리포지터리 52개 목록입니다."
+description: "영상·오디오·이미지 제작과 편집, 창작용 도구 분야의 오픈소스 리포지터리 52개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,7 +12,7 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-영상·오디오·이미지 제작과 편집, 창작용 도구. 현재 **50개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+영상·오디오·이미지 제작과 편집, 창작용 도구. 현재 **52개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### 🎬 멀티미디어 및 창작 (Multimedia & Creation)
 
@@ -22,6 +22,7 @@ comments: false
 - [AutoClip](https://github.com/zhouxiaoka/autoclip) - 긴 영상 링크를 넣으면 AI가 볼 만한 대목을 골라 쇼츠·릴스용 짧은 영상으로 잘라 주고 자막·표지·게시 글까지 만드는 데스크톱 프로그램(별 13,407개, Python, MIT)
 - [Blender Agent Skills](https://github.com/EL4CTEO/blender-skills) - 모델링·리깅·애니메이션 등 블렌더 3D 작업 28가지를 AI 코딩 에이전트용 스킬로 묶은 모음(별 5,056개, Python, MIT)
 - [Cap](https://github.com/CapSoftware/Cap) - 화면·카메라·마이크를 한 번에 담아 로컬 저장하거나 자체 스토리지로 공유하는 오픈소스 Loom 대체 화면 녹화 도구(맥·윈도우, 2만 1천 star, Rust)
+- [cinetic](https://github.com/Leonxlnx/cinetic) - AI 코딩 에이전트가 연출하는 코드 기반 출시 영상·모션 그래픽 제작 도구(별 3,972개, TypeScript, MIT)
 - [ComfyUI](https://github.com/Comfy-Org/ComfyUI) - 노드를 선으로 이어 이미지·영상 생성 모델의 작업 흐름을 조립하는 GUI이자 백엔드(별 139,599개, Python, GPL-3.0)
 - [Compositor](https://github.com/robbietilton/Compositor) - 피사체 선택·배경 제거·콘텐츠 인식 채우기를 지원하는 맥용 무료 포토샵 대안(별 1만 6,900개, MIT, Swift)
 - [Disc Image Studio](https://github.com/JiaFeiMiao-K-Cat/DiscImageStudio) - 그림을 CD·DVD·블루레이 기록면에 맨눈으로 보이게 새겨 주는 굽기용 데이터 생성 도구(별 약 7,200개, C#, GPL-3.0)
@@ -29,6 +30,7 @@ comments: false
 - [ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) - 코딩 에이전트용 로컬 영상 편집 FFmpeg 도구 42개와 MCP 서버(별 1.2만, Python, MIT)
 - [FreeVideo](https://github.com/FlashML-org/FreeVideo) - VRAM 8GB PC에서도 MiniMax H3 영상 생성 모델을 돌려 AI 영상을 만드는 로컬 도구(별 5,555개, Python, Apache-2.0)
 - [Horizon](https://github.com/horizon-rust/horizon) - 마인크래프트 자바 에디션 26.3을 러스트로 새로 만든 비공식 클라이언트·서버. 기존 세계와 서버를 그대로 사용, 정품 필요(별 14,582개, 트렌딩 일간, LGPL-3.0, Rust)
+- [humanoit](https://github.com/azakhary/humanoit) - 몸·얼굴 조각, 머리카락, 옷 디자인, 애니메이션까지 하는 웹 기반 오픈소스 3D 캐릭터 편집기(별 2,154개, JavaScript, MIT)
 - [HyperFlow H3 Flash](https://github.com/Video-Rebirth/hyperflow-h3-flash) - 영상·오디오 동시 생성 확산 모델을 137억 매개변수·4~8단계로 압축한 INT8/GGUF 버전(별 138개, Python, Apache-2.0)
 - [hyperframes](https://github.com/heygen-com/hyperframes) - HTML로 화면을 작성하면 그대로 완성된 영상으로 렌더링해주는 에이전트용 영상 제작 프레임워크(별 4만 7천여 개, TypeScript, Apache-2.0, GSAP·Puppeteer·ffmpeg 기반)
 - [img2threejs](https://github.com/img2threejs/img2threejs) - 사진 한 장 속 물체를 메시 파일 대신 절차적 Three.js 코드로 복원해 용량이 작고 애니메이션을 붙이기 쉬운 3D 모델로 만들어주는 도구(별 1만 6천여 개, Apache-2.0, Python)
