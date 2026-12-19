@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — 💻 개발 도구 및 가상화"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "에디터·CI·컨테이너·가상화 등 개발자용 도구 분야의 오픈소스 리포지터리 87개 목록입니다."
-description: "에디터·CI·컨테이너·가상화 등 개발자용 도구 분야의 오픈소스 리포지터리 87개 목록입니다."
+summary: "에디터·CI·컨테이너·가상화 등 개발자용 도구 분야의 오픈소스 리포지터리 88개 목록입니다."
+description: "에디터·CI·컨테이너·가상화 등 개발자용 도구 분야의 오픈소스 리포지터리 88개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,7 +12,7 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-에디터·CI·컨테이너·가상화 등 개발자용 도구. 현재 **87개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+에디터·CI·컨테이너·가상화 등 개발자용 도구. 현재 **88개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### 💻 개발 도구 및 가상화 (Dev Tools & Virtualization)
 
@@ -55,6 +55,7 @@ comments: false
 - [Homebrew](https://github.com/Homebrew/brew) - 맥·리눅스에서 가장 널리 쓰이는 오픈소스 패키지 관리자. 7.0.0에서 네이티브 맥 GUI 앱(BrewUI), 내장 취약점 점검 `brew vulns`와 자체 보안 권고 DB, 리눅스 Landlock 샌드박스를 도입했다(별 4만 9천여 개, BSD-2-Clause, Ruby)
 - [k10s](https://github.com/p10node/k10s) - 마우스로 클릭해서 쓰는 쿠버네티스 터미널 UI. 즉시 검색·로그·파드 접속·포트 포워딩과 테마 7종, 상황을 이해하는 AI 도우미를 의존성 없는 Go 단일 바이너리로 제공한다(별 295개, Apache-2.0, Go)
 - [Kakehashi](https://github.com/wie-project/kakehashi) - JIT 없이 Mach-O를 로드하고 BSD 시스템콜을 번역해 리눅스 ARM64에서 macOS 바이너리를 실행하는 유저스페이스 변환 계층
+- [Kitten Red](https://github.com/FedNazar/KittenRed) - zlib -9에 가까운 압축률과 LZ4급 해제 속도를 내는 C 압축 라이브러리, 한 번 압축·여러 번 해제용(별 40개, C, BSD-2-Clause)
 - [KiviDB](https://github.com/kividbio/kividb) - Redis·Valkey 명령어와 호환되면서 전문 검색과 벡터 검색을 내장한 멀티스레드 인메모리 데이터베이스(별 379개, AGPL-3.0, Rust)
 - [Klepton](https://github.com/shinyquagsire23/Klepton) - JIT 없이 Quest·안드로이드 XR APK를 visionOS와 macOS에서 실행하는 리링커 겸 호환 계층
 - [Laravel Go](https://github.com/laravel/go) - PHP 라라벨을 Go로 옮긴 공식 풀스택 웹 프레임워크, 라우팅·ORM·마이그레이션·작업 큐 내장(별 482, Go, MIT)
