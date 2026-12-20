@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — 📅 생산성 및 노트"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "노트·할 일·일정·가계부 등 개인 생산성 도구 분야의 오픈소스 리포지터리 74개 목록입니다."
-description: "노트·할 일·일정·가계부 등 개인 생산성 도구 분야의 오픈소스 리포지터리 74개 목록입니다."
+summary: "노트·할 일·일정·가계부 등 개인 생산성 도구 분야의 오픈소스 리포지터리 75개 목록입니다."
+description: "노트·할 일·일정·가계부 등 개인 생산성 도구 분야의 오픈소스 리포지터리 75개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,7 +12,7 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-노트·할 일·일정·가계부 등 개인 생산성 도구. 현재 **74개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+노트·할 일·일정·가계부 등 개인 생산성 도구. 현재 **75개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### 📅 생산성 및 노트 (Productivity & Notes)
 
@@ -34,6 +34,7 @@ comments: false
 - [FluidVoice](https://github.com/altic-dev/FluidVoice) - 음성을 내 컴퓨터 안에서 글로 바꿔 주는 맥용 받아쓰기·회의 기록 앱. macOS 15 이상(별 13,618개, YouTube The Next New Thing 소개, GPL-3.0, Swift)
 - [FSNotes](https://github.com/glushchenko/fsnotes) - 맥·아이폰용 네이티브 마크다운 메모 앱. 서버나 계정 없이 메모를 평범한 텍스트 파일로 저장하고 아이클라우드로 동기화하며, 빠른 검색·태그·암호 잠금 폴더를 지원한다(별 7,524개, MIT, Swift)
 - [Ghostfolio](https://github.com/ghostfolio/ghostfolio) - 주식·ETF·예금 등 여러 계좌에 흩어진 자산을 한 화면에 모아 배분 비율·수익률·수수료를 보여 주는 자체 호스팅 오픈소스 자산 관리 도구(다중 통화, 별 9천여 개, AGPL-3.0, TypeScript)
+- [Google Workspace CLI](https://github.com/googleworkspace/cli) - 지메일·드라이브·시트·캘린더 등 구글 워크스페이스 API를 명령줄에서 다루는 커뮤니티 CLI, AI 에이전트 업무 자동화에 유용(별 32,849개, Rust, Apache-2.0)
 - [Habo](https://github.com/xpavle00/Habo) - 회원가입 없이 쓰는 미니멀 습관 추적 앱으로 종단간 암호화 동기화와 자체 서버 운영을 지원(별 1,549개, GPL-3.0, Flutter, 안드로이드·iOS 무료)
 - [Handy](https://github.com/cjpais/Handy) - 인터넷 연결 없이 내 컴퓨터 안에서만 음성을 텍스트로 바꿔 주는 무료 오픈소스 받아쓰기 앱. 녹음 내용이 외부로 전송되지 않는다(별 3만 1,991개, MIT, Rust, 윈도우·맥·리눅스)
 - [Hex](https://github.com/anomalyco/hex) - 음성을 클라우드로 보내지 않고 내 컴퓨터 안에서 바로 글자로 바꿔 주는 맥·윈도·리눅스용 로컬 음성 받아쓰기 앱. 오픈코드를 만든 anomalyco 팀 작품(별 약 3,200개, Rust, MIT)

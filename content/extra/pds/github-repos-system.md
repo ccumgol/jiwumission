@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — 🛠️ 시스템 및 유틸리티"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "운영체제 도구, 파일·미디어 변환, 작은 실용 유틸리티 분야의 오픈소스 리포지터리 38개 목록입니다."
-description: "운영체제 도구, 파일·미디어 변환, 작은 실용 유틸리티 분야의 오픈소스 리포지터리 38개 목록입니다."
+summary: "운영체제 도구, 파일·미디어 변환, 작은 실용 유틸리티 분야의 오픈소스 리포지터리 39개 목록입니다."
+description: "운영체제 도구, 파일·미디어 변환, 작은 실용 유틸리티 분야의 오픈소스 리포지터리 39개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,7 +12,7 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-운영체제 도구, 파일·미디어 변환, 작은 실용 유틸리티. 현재 **38개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+운영체제 도구, 파일·미디어 변환, 작은 실용 유틸리티. 현재 **39개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### 🛠️ 시스템 및 유틸리티 (System & Utilities)
 
@@ -20,6 +20,7 @@ comments: false
 - [alpstuga-esphome](https://github.com/tuct/alpstuga-esphome) - 이케아 ALPSTUGA 공기질 측정기에 ESP32를 붙여 온도 보정과 모든 측정값을 와이파이(ESPHome)로 보내는 개조 프로젝트(별 44개, HN 121점, MIT, C++)
 - [dontallow](https://github.com/johncassil/dontallow) - macOS에서 브라우저를 켤 때마다 반복되는 "로컬 네트워크의 기기를 찾도록 허용" 팝업에 '허용 안 함'을 자동으로 눌러 주는 작은 상주 도구(스위프트 파일 하나, 유휴 CPU 0, MIT)
 - [drivesync](https://github.com/scaleninja/drivesync) - 구글 드라이브의 파일·폴더를 깃과 비슷한 사용감으로 아주 빠르게 동기화하는 명령줄 도구(Rust, MIT)
+- [ESP-DECT](https://github.com/ESP-DECT/esp-dect) - DECT 칩 없이 5달러 ESP32-S3로 무선 전화기 기지국을 만드는 실험 프로젝트, 일반 무선 전화기로 실제 통화·SIP·홈어시스턴트 연결(별 144개, C, AGPL-3.0)
 - [Filee](https://github.com/KnifeLemon/Filee) - 이미지·PDF·오피스 문서·한글(HWP/HWPX)·영상·오디오·전자책·압축파일 등 255가지 형식을 업로드 없이 오프라인으로 변환해 주는 무료 파일 변환기(별 10,285개, MIT, C#)
 - [FinceptTerminal](https://github.com/Fincept-Corporation/FinceptTerminal) - 주식·외환·원자재 시세와 경제지표를 한 화면에서 다루는 오픈소스 데스크톱 금융 분석 터미널(C++20·Qt6, AGPL-3.0)
 - [Anydoc](https://github.com/firecrawl/anydoc) - Word·PPT·Excel·OpenDocument·RTF·EPUB·CSV·PDF 등 14개 포맷을 깨끗한 GitHub Flavored Markdown으로 바꾸는 러스트 라이브러리(ML 모델·외부 서비스 없이 변환 중앙값 5ms 미만, Node·파이썬·WASM 바인딩)

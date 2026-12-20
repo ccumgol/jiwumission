@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — 🎬 멀티미디어 및 창작"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "영상·오디오·이미지 제작과 편집, 창작용 도구 분야의 오픈소스 리포지터리 52개 목록입니다."
-description: "영상·오디오·이미지 제작과 편집, 창작용 도구 분야의 오픈소스 리포지터리 52개 목록입니다."
+summary: "영상·오디오·이미지 제작과 편집, 창작용 도구 분야의 오픈소스 리포지터리 53개 목록입니다."
+description: "영상·오디오·이미지 제작과 편집, 창작용 도구 분야의 오픈소스 리포지터리 53개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,7 +12,7 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-영상·오디오·이미지 제작과 편집, 창작용 도구. 현재 **52개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+영상·오디오·이미지 제작과 편집, 창작용 도구. 현재 **53개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### 🎬 멀티미디어 및 창작 (Multimedia & Creation)
 
@@ -29,6 +29,7 @@ comments: false
 - [Doory](https://github.com/shaongitbd/doory) - 브라우저에서 포스터·카드뉴스·SNS 이미지를 만드는 오픈소스 캔바(Canva) 대안. 자체 호스팅으로 구독료 없이 운영할 수 있다(별 773개, TypeScript)
 - [ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) - 코딩 에이전트용 로컬 영상 편집 FFmpeg 도구 42개와 MCP 서버(별 1.2만, Python, MIT)
 - [FreeVideo](https://github.com/FlashML-org/FreeVideo) - VRAM 8GB PC에서도 MiniMax H3 영상 생성 모델을 돌려 AI 영상을 만드는 로컬 도구(별 5,555개, Python, Apache-2.0)
+- [GNM](https://github.com/google/GNM) - 구글의 3D 파라메트릭 사람 모델 생태계, 고정밀 머리 모델 GNM Head와 사진 한 장으로 3D 얼굴을 추정하는 GNM Prediction 포함(별 4,166개, Python, Apache-2.0)
 - [Horizon](https://github.com/horizon-rust/horizon) - 마인크래프트 자바 에디션 26.3을 러스트로 새로 만든 비공식 클라이언트·서버. 기존 세계와 서버를 그대로 사용, 정품 필요(별 14,582개, 트렌딩 일간, LGPL-3.0, Rust)
 - [humanoit](https://github.com/azakhary/humanoit) - 몸·얼굴 조각, 머리카락, 옷 디자인, 애니메이션까지 하는 웹 기반 오픈소스 3D 캐릭터 편집기(별 2,154개, JavaScript, MIT)
 - [HyperFlow H3 Flash](https://github.com/Video-Rebirth/hyperflow-h3-flash) - 영상·오디오 동시 생성 확산 모델을 137억 매개변수·4~8단계로 압축한 INT8/GGUF 버전(별 138개, Python, Apache-2.0)
