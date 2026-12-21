@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — 🎬 멀티미디어 및 창작"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "영상·오디오·이미지 제작과 편집, 창작용 도구 분야의 오픈소스 리포지터리 53개 목록입니다."
-description: "영상·오디오·이미지 제작과 편집, 창작용 도구 분야의 오픈소스 리포지터리 53개 목록입니다."
+summary: "영상·오디오·이미지 제작과 편집, 창작용 도구 분야의 오픈소스 리포지터리 55개 목록입니다."
+description: "영상·오디오·이미지 제작과 편집, 창작용 도구 분야의 오픈소스 리포지터리 55개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,10 +12,11 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-영상·오디오·이미지 제작과 편집, 창작용 도구. 현재 **53개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+영상·오디오·이미지 제작과 편집, 창작용 도구. 현재 **55개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### 🎬 멀티미디어 및 창작 (Multimedia & Creation)
 
+- [ACE Music V1 Flash](https://github.com/ACE-Music/ACE-Music-V1-Flash) - 설명과 가사로 최대 10분짜리 노래를 내 컴퓨터에서 만드는 오픈소스 음악 AI, 30개 언어 지원(별 7,083개, Apache-2.0)
 - [ArtCraft](https://github.com/storytold/artcraft) - 아티스트·디자이너·영상 제작자를 위한 창작 엔진. 프롬프트에 결과를 맡기지 않고 장면과 요소를 직접 배치·조정하면서 3D·이미지·영상 작업을 한곳에서 진행한다(별 7,627개, Rust)
 - [Audacity](https://github.com/audacity/audacity) - 20년 넘게 이어진 무료 오픈소스 오디오 편집기. 2026년 9월 4.0 정식 버전을 내며 해커뉴스 최상단에 올랐고, 팟캐스트·설교 녹음·유튜브 내레이션 다듬기에 여전히 가장 실용적인 선택(1만 8천 star, C++)
 - [Audionaut](https://github.com/kvoltmer/Audionaut) - JUCE로 만든 크로스 플랫폼 멀티트랙 오디오 편집·녹음 프로그램
@@ -57,6 +58,7 @@ comments: false
 - [Rembrandt](https://github.com/thesnarkitecht/rembrandt) - RAW 현상·마스크 보정·기기 내 AI 보정까지 되는 무료 사진 편집·관리 프로그램. 계정 가입도 구독료도 추적도 없고 맥·윈도우·리눅스에서 모두 돌아가는 어도비 라이트룸 대안(별 99개, GPL-3.0)
 - [SCM](https://github.com/allenv0/SCM) - 맥에서 폴더 안의 모든 사진과 동영상의 모든 프레임까지 AI로 검색해 주는 도구. 전부 로컬에서 돌아가 사진을 외부로 올리지 않는다(별 369개, JavaScript, MIT, 해커뉴스 Show HN 163점)
 - [Spotatui](https://github.com/LargeModGames/spotatui) - 스포티파이 네이티브 스트리밍에 로컬 파일·Subsonic·라디오·Qobuz·유튜브 소스를 함께 붙인 Rust 터미널 음악 플레이어(별 1,680개, MIT)
+- [Supergif](https://github.com/jordanful/supergif) - 비슷한 화질에서 파일 크기를 26~32% 줄인다고 밝힌 새 GIF 인코더, 맥·리눅스 지원(별 167개, Rust)
 - [text-to-cad](https://github.com/earthtojake/text-to-cad) - 만들고 싶은 부품을 문장으로 설명하면 실제 CAD 모델로 만들어 STL·3MF·STEP 파일로 내보내는 도구. 3D 프린터로 바로 뽑을 수 있어 거치대·브래킷 같은 간단한 맞춤 부품 제작에 쓸 수 있다(별 20,684개, MIT, Python)
 - [TinyDVD](https://github.com/boutell/tinydvd) - DVD의 메뉴와 부가 영상을 살린 채 용량을 75% 줄여 주는 도구(별 80개, Python, MIT)
 - [Unlimited-SVG](https://github.com/baidu/Unlimited-SVG) - 바이두가 공개한 이미지→편집 가능한 SVG 변환 모델, 약 5억 활성 파라미터로 로컬 실행(별 2,825, Python, MIT)
