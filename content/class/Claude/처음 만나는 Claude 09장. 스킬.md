@@ -2,7 +2,7 @@
 title: "처음 만나는 Claude 09장. 스킬"
 date: "2026-12-13T06:08:00.000Z"
 author: "Gihyun Park"
-lastmod: "2026-12-13"
+lastmod: "2026-12-19"
 summary: "이 장에서는 Claude의 스킬을 업무 매뉴얼로 활용하는 방법과 문서 스킬, 커넥터·플러그인의 차이, 스킬 제작 및 글투 설정 방법을 소개합니다."
 description: "이 장에서는 Claude의 스킬을 업무 매뉴얼로 활용하는 방법과 문서 스킬, 커넥터·플러그인의 차이, 스킬 제작 및 글투 설정 방법을 소개합니다."
 image: "images/처음-만나는-Claude-09장.-스킬.webp"
@@ -203,6 +203,8 @@ ECC(원래 저장소 이름 everything-claude-code, 지금은 affaan-m/ECC)는 �
 
 - canva·notion은 커넥터만으로도 충분할 수 있어요. 스킬까지 필요할 때 플러그인으로 넣어요.
 - 새로 나온 플러그인: Claude Science(베타, Pro 이상), Intuit QuickBooks(미국, 모든 플랜).
+- Claude Science는 따로 쓰던 독립 앱이 12-16에 종료됐어요(Enterprise는 2027-01-08). 이제 [claude.ai/science](https://claude.ai/science)에서 켜고, 예전 자료는 [claude.ai/move-claude-science](https://claude.ai/move-claude-science)에서 옮겨요. (2026-12 추가)
+- 플러그인 로그인을 Claude 계정으로 할 수 있어요. **Sign in with Claude**(Claude로 로그인, 베타)를 지원하는 22개 플러그인(Airtable, Lucid, [monday.com](http://monday.com/), [WordPress.com](http://wordpress.com/), Zapier 등)은 따로 가입하지 않고 Claude 계정으로 연결돼요. Free~Team 플랜. (2026-12 추가)
 
 ### 실제로 써 본 장면
 
@@ -309,3 +311,5 @@ Claude가 쓴 글이 어딘가 번역한 글처럼 딱딱하게 느껴진 적 �
 - 가짜 영수증으로 정리를 한 번 같이 한 뒤 “방금 한 순서를 스킬로 저장해 줘”라고 부탁하고, 저장 전에 순서를 읽어 그날만의 예외를 빼 보세요.
 
 맡기되, 확인은 내가. Claude와 함께 일하는 습관을 만들어 보세요.
+
+> 🔄 2026-12-19 최신 정보 반영: Claude Science 독립 앱 종료 안내, Sign in with Claude(플러그인 로그인) 추가

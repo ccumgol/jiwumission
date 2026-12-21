@@ -2,7 +2,7 @@
 title: "구글 AI, 일하는 방식으로 연결하기 ⑤ Workspace 속 Gemini — Gmail·Docs·Sheets·Slides"
 date: "2026-11-05T04:10:00.000Z"
 author: "Gihyun Park"
-lastmod: "2026-12-14"
+lastmod: "2026-12-19"
 summary: "이 문서는 Google Workspace 각 에디션별 Gemini 기능 포함 범위와 사용 방법을 정리하고, 비영리·개인 계정의 AI 활용 차이와 실습 가이드를 제공하는 안내 페이지입니다."
 description: "이 문서는 Google Workspace 각 에디션별 Gemini 기능 포함 범위와 사용 방법을 정리하고, 비영리·개인 계정의 AI 활용 차이와 실습 가이드를 제공하는 안내 페이지입니다."
 tags: ["잎새 61호"]
@@ -16,7 +16,7 @@ categories: ["AI & Tech", "blog"]
 
 {{< youtube 1ZRTjp5ABDM >}}
 
-> **구글 AI, 일하는 방식으로 연결하기** 5편 / 전 12편 · 2026년 11월 작성, 12월 9일 점검
+> **구글 AI, 일하는 방식으로 연결하기** 5편 / 전 12편 · 2026년 11월 작성, 12월 19일 점검
 > 난이도: 초급 · 필요한 플랜: Workspace 에디션별로 다름 (Starter는 Gmail 중심, Standard 이상에서 Docs·Sheets·Slides·Drive) / 개인은 AI Plus 이상에서 Gmail의 Gemini, AI Pro 이상에서 Docs·Sheets·Slides·Drive의 Gemini
 > 개인 계정: ⚠️ · 기관(Workspace) 계정: ✅ · 한국어: ✅
 
@@ -55,6 +55,10 @@ Workspace 가격 페이지(날짜 표기 없음) 기준입니다. 가격은 사�
 
 정리하면, **Starter는 Gmail, Vids, Gemini 앱 중심**이고, **Docs·Sheets·Slides·Drive 안에서 Gemini를 쓰려면 Standard 이상**이 필요합니다. 6편에서 다룰 Meet의 Gemini도 Standard 이상에 속합니다.
 
+2026-12-18부터 새 모델 **Gemini Helium**이 Workspace에 들어오고 있습니다(공식, 2026-12-18). Gemini 앱에서는 바로 쓸 수 있고 비영리 에디션도 대상입니다. Docs에서 함께 쓰기, Sheets에서 표 만들기, Slides에서 발표 자료 전체·개별 슬라이드 만들기와 고치기, Apps Script 코딩 기능은 12-18부터 순차 제공되며, 보이기까지 15일 넘게 걸릴 수 있습니다.
+
+업무용 **Gemini agent**도 Business 요금제에 들어왔습니다(공식). 새로 직접 가입한 고객은 2026-12-11부터 기본으로 켜지고, 기존 고객은 2026-12-16부터 최고 관리자가 한 번 동의(opt-in)해야 켜지며, 둘 다 2027년 1월까지 차례로 열립니다. Starter는 웹·모바일에서만 쓰고, Standard·Plus는 Gmail·Docs·Drive·Calendar·Chat·Workspace Studio 안에서도 씁니다. 비영리 에디션은 공지에 언급이 없으니 관리자 콘솔에서 확인하세요.
+
 신규 가입 할인도 있습니다. 가격 페이지에는 신규 고객에게 "처음 3개월 50% 할인"($3.50 / $7 / $11, Starter / Standard / Plus)이 표시되고, 각주에는 "첫 20명, 12개월"이라는 조건도 적혀 있어 서로 엇갈립니다. 표시되는 할인 기간 날짜는 가입일에 따라 달라집니다. Starter에서 Plus까지는 최대 300명까지 가입할 수 있습니다. 프로모션의 세부 조건은 변경될 수 있으니 가입 화면에서 확인하세요.
 
 별도의 **AI Expanded Access** 애드온은 Workspace Studio 자동화 확대, 이미지·영상 생성, 실시간 통역을 확대합니다. 가격은 확인하지 못했습니다.
@@ -81,7 +85,7 @@ Workspace 가격 페이지(날짜 표기 없음) 기준입니다. 가격은 사�
 | --- | --- |
 | 무료 개인 계정 | Gemini 앱, Gemini Notebook, 채팅 안 파일 편집 가능 (Docs·Sheets·Slides 속 Gemini 포함 여부는 확인 못 함) |
 | Google AI Plus | Gmail의 Gemini가 포함된 것으로 표기됨. AI Plus는 월 $4.99(공식 요금제 페이지, 2026-12-06 확인). 할인 행사 중에는 가입 화면 금액이 다를 수 있음 |
-| Google AI Pro | Gemini 4 Neon 등 상위 기능. 요금제 페이지에 Docs·Sheets·Drive·Slides 속 Gemini가 포함으로 표기됨(공식, 2026-12-09 확인). 일부 언어에서만 제공된다고 적혀 있고 언어 목록은 표기되지 않음 |
+| Google AI Pro | Gemini 4 Neon 등 상위 기능. 2026-12-18부터 Docs·Sheets·Slides 속 Gemini Helium 기능이 순차 제공됨(공식, Ultra 포함). 요금제 페이지에 Docs·Sheets·Drive·Slides 속 Gemini가 포함으로 표기됨(공식, 2026-12-09 확인). 일부 언어에서만 제공된다고 적혀 있고 언어 목록은 표기되지 않음 |
 
 > 💡 **팁**
 > 개인 계정에서 Docs나 Sheets에 Gemini 아이콘이 보이지 않아도 고장이 아닙니다. 에디션이나 플랜 차이일 수 있습니다. 이 경우 Gemini 앱에서 문서를 직접 만들거나 편집하는 방법(2편)으로 대신할 수 있습니다.
