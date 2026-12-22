@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — 📦 기타 / 미분류"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "위 분류에 들어가지 않는 프로젝트 분야의 오픈소스 리포지터리 21개 목록입니다."
-description: "위 분류에 들어가지 않는 프로젝트 분야의 오픈소스 리포지터리 21개 목록입니다."
+summary: "위 분류에 들어가지 않는 프로젝트 분야의 오픈소스 리포지터리 22개 목록입니다."
+description: "위 분류에 들어가지 않는 프로젝트 분야의 오픈소스 리포지터리 22개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,7 +12,7 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-위 분류에 들어가지 않는 프로젝트. 현재 **21개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+위 분류에 들어가지 않는 프로젝트. 현재 **22개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### 📦 기타 / 미분류 (Uncategorized)
 
@@ -31,6 +31,7 @@ comments: false
 - [modem-thing](https://github.com/bkovac/modem-thing) - 20달러짜리 4G 무선 핫스팟 하드웨어를 개조해 문자 메시지만 주고받는 단순한 기기로 만드는 프로젝트. 스마트폰 알림에서 벗어나려는 "멍청한 폰" 계열 하드웨어 해킹(별 22개, Python, MIT)
 - [NightWatch](https://github.com/rsutcliffe/nightwatch) - 오늘 밤 하늘이 맑아지는 시간대를 찾아 주고 촬영할 천체 순위를 매겨 장비를 펼 만한 밤인지 알려주는 무료 macOS 메뉴바 앱(별 88개, Swift, MIT)
 - [OpenConstructionDesign](https://github.com/datadrivenconstruction/OpenConstructionDesign) - JSON 건물 설명으로 오프라인에서 BIM 모델을 만드는 러스트 기반 무료 CAD·BIM 편집기, IFC·MCP 지원(별 103, Rust, AGPL-3.0)
+- [openpilot](https://github.com/commaai/openpilot) - 전용 기기를 달아 325종 이상 차량의 운전 보조 기능을 높여 주는 오픈소스 소프트웨어(별 66,564개, Python, MIT)
 - [OpenRCT2](https://github.com/OpenRCT2/OpenRCT2) - 롤러코스터 타이쿤 2를 현대 환경에서 돌아가게 다시 만든 오픈소스 게임 (멀티플레이 지원)
 - [OpenStock](https://github.com/Open-Dev-Society/OpenStock) - 비싼 금융 정보 플랫폼을 대신하는 오픈소스 주식 정보 서비스. 실시간 시세 조회, 종목별 맞춤 알림, 기업 상세 정보 탐색을 무료로 제공한다(별 1만 6,810개, TypeScript, AGPL-3.0)
 - [PlainWeb (pwb)](https://github.com/plainprince/pwb) - 서버 없이 사용자끼리 연결하는 탈중앙 웹 스택 실험, 어니언 라우팅 도메인·가십 네트워크·전용 브라우저 포함(별 118개, HN 201점, GPL-3.0, Rust)

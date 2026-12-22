@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — 🤖 인공지능 및 에이전트"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구 분야의 오픈소스 리포지터리 182개 목록입니다."
-description: "코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구 분야의 오픈소스 리포지터리 182개 목록입니다."
+summary: "코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구 분야의 오픈소스 리포지터리 183개 목록입니다."
+description: "코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구 분야의 오픈소스 리포지터리 183개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,7 +12,7 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구. 현재 **182개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구. 현재 **183개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### 🤖 인공지능 및 에이전트 (AI & Agents)
 
@@ -120,6 +120,7 @@ comments: false
 - [needle](https://github.com/cactus-compute/needle) - 휴대폰·웨어러블·스마트홈·로봇·마이크로컨트롤러 같은 초소형 기기에서 도구 호출과 구조화 추출, 임베딩을 수행하는 8~29MB 크기의 2비트 자동화 파운데이션 모델(별 1만 1,899개, Apache-2.0)
 - [nesformer](https://github.com/dbreunig/nesformer) - 닌텐도 패미컴(NES)의 6502 CPU와 메모리를 큐원 3.5 모델 가중치 안에 컴파일해 넣어, 언어 모델이 토큰을 예측하며 슈퍼마리오를 돌리는 실험 프로젝트(Python)
 - [Nobuzz (Claudette)](https://github.com/adnanakil/nobuzz) - 클로드의 마지막 답변을 Gemini CLI에 통과시켜 클릭베이트 말투를 평범한 문장으로 바꿔주는 Claude Code 스킬(`/debuzz`)
+- [NOCA](https://github.com/NVIDIA/NOCA) - 분리된 가상 컴퓨터에서 AI가 화면을 보고 프로그램·브라우저를 조작하게 하는 엔비디아의 연구용 도구(별 8,637개, Python, Apache-2.0)
 - [NPC-Forge](https://github.com/gioblu/NPC-Forge) - 머신러닝이나 대규모 언어모델 없이 CPU만으로 돌아가는 규칙 기반 대화형 에이전트 제작 프레임워크. 게임 NPC나 터미널 비서를 GPU 없이 만들 수 있다(199 star, AGPL-3.0, Python)
 - [Obsidian Skills](https://github.com/obsidianmd/obsidian-skills) - 옵시디언 공식 AI 에이전트 스킬 모음. 옵시디언 CLI와 마크다운·Bases·JSON Canvas 형식을 에이전트가 다루게 함(별 52,592개, Shell, MIT)
 - [Octop](https://github.com/TencentCloud/Octop) - 텐센트클라우드가 공개한 자체 호스팅형 AI 어시스턴트. 다중 사용자·다중 에이전트를 지원해 서버 한 대로 팀 전체가 각자 계정으로 쓸 수 있다(별 7,718개, Python, MIT)
