@@ -333,15 +333,15 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
 
 ### 현재 진행 중
 ```
-- [시작 2026-12-23 / Agent-C] digest/ai-study-guide 섹션 소개 파일 추가 (사용자 요청)
-  계획: 다른 digest 폴더와 같은 형식의 _index.md 추가 → 목록 주소 404 와 기본 공유 이미지 해소.
-  다음 단계: 커밋·푸시 → Actions 성공 → 라이브 목록·og:image 확인
+- [완료 2026-12-23 / Agent-C] digest/ai-study-guide 섹션 소개 파일 추가 (사용자 요청, 커밋 987a39c)
+  조치: 다른 digest 폴더와 같은 형식의 _index.md 추가 (제목 "AI 특집"). 메뉴는 건드리지 않음.
+  검증: Actions 성공 · 라이브 목록 200, 글 3편 노출 · og:image 3/3 글별 고유 이미지(200 image/jpeg).
 - [완료 2026-12-23 / Agent-C] AI 특집 글 3편 배포 (사용자 요청, 커밋 5b7475b)
   조치: 노션 동기화로 들어온 content/digest/ai-study-guide/ (글 3·이미지 3)를 커밋·푸시.
         같은 시점의 다른 미커밋 원고(content/class/Claude 위젯 글·이미지)는 건드리지 않았다.
   검증: Actions 배포 성공 · 라이브 3개 주소 200, 영상 임베드 3/3, /digest/ 목록에 노출.
         로컬 빌드는 Hugo 0.171.1 문제(STATUS 이슈)로 하지 못했고 12-22 21:00 빌드본으로 대신 확인.
-  남은 것: 폴더에 _index.md 가 없어 /digest/ai-study-guide/ 는 404, og:image 는 기본 이미지. 사용자 판단.
+  이후: _index.md 가 없어 생긴 목록 404·기본 og:image 는 위 항목에서 해소.
 - [완료 2026-12-17 / Agent-C] og:image 전면 보강 (감사보고서 Low)
   실측: 감사보고서의 "og:image 전 페이지 부재"는 사실과 달랐다 — 태그는 있었고
         빌드본 2,428개(별칭 제외) 중 455개에 없었다.

@@ -1,5 +1,5 @@
 # STATUS — jiwumission
-> 마지막 갱신: 2026-12-23 10:40 · AI 특집 글 3편(/digest/ai-study-guide/) 배포됨. 감사보고서 Critical·High 는 이미 닫힘.
+> 마지막 갱신: 2026-12-23 12:47 · AI 특집 글 3편과 목록(/digest/ai-study-guide/) 배포됨. 감사보고서 Critical·High 는 이미 닫힘.
 
 ## 진행 중
 - 없음
@@ -9,7 +9,6 @@
 - [ ] 말씀카드 10건을 성경자료로 옮길지 — 사용자 판단 대기
 
 ## 이슈
-- `content/digest/ai-study-guide/` 에 `_index.md` 가 없어 섹션으로 잡히지 않는다 — 목록 주소가 404, 글 3편의 공유 썸네일이 기본 이미지로 나온다. 다른 digest 폴더에는 모두 있다 (12-23 발견)
 - 기본 공유 썸네일(`assets/images/og-image.png`)에 **옛 도메인 `jesusiswith.us`** 가 찍혀 있다. 1,961개 페이지가 이 이미지를 쓴다 (12-17 발견)
 - QT 1,126건에 글별 대표 이미지가 없어 공유 썸네일이 전부 같다 (12-17 확인)
 - 워드프레스 이관 잔재 `author: wp-connect` 36건 · `MyLibrary` 19건 — 사람 이름이 아니다. 스키마는 기관으로 우회했으나 원고는 그대로 (12-17 발견)
@@ -20,7 +19,7 @@
 - Cloudflare AI 정책의 `Agents` 항목이 두 존에서 다르다 (jiwumission.org "Allow" / jesusiswith.us "Block on pages with ads"). 광고가 없는 사이트라 실효 차이 없음
 
 ## 최근 완료
-- 12-23 AI 특집 글 3편 배포 — 새 AI 모델 총정리, 무료·유료 AI 에이전트. 라이브 3개 페이지와 영상 임베드 확인 (커밋 5b7475b)
+- 12-23 AI 특집 글 3편 배포 — 새 AI 모델 총정리, 무료·유료 AI 에이전트. 라이브 3개 페이지와 영상 임베드 확인 · 섹션 소개 파일로 목록 404·기본 공유 이미지 해소 (커밋 5b7475b, 987a39c)
 - 12-23 구글 AI 시리즈 1~12편 + 업데이트 문서에 유튜브 영상 임베드 — 노션에 넣고 동기화된 원고를 커밋. 라이브 13개 페이지에서 임베드 확인 (커밋 8cb77fc)
 - 12-17 og:image 전면 보강 — 누락 455개 → 2개, JPEG 파생본·og:image:alt·og:type article·og:site_name·og:locale, twitter:creator 무효값 수정 (커밋 840da15)
 - 12-17 JSON-LD 구조화 데이터 (Organization·WebSite·Article·Course·BreadcrumbList) — 감사보고서 H-1 해소, Schema.org validator 오류 0
