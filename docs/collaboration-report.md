@@ -333,6 +333,9 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
 
 ### 현재 진행 중
 ```
+- [시작 2026-12-23 / Agent-C] digest/ai-study-guide 섹션 소개 파일 추가 (사용자 요청)
+  계획: 다른 digest 폴더와 같은 형식의 _index.md 추가 → 목록 주소 404 와 기본 공유 이미지 해소.
+  다음 단계: 커밋·푸시 → Actions 성공 → 라이브 목록·og:image 확인
 - [완료 2026-12-23 / Agent-C] AI 특집 글 3편 배포 (사용자 요청, 커밋 5b7475b)
   조치: 노션 동기화로 들어온 content/digest/ai-study-guide/ (글 3·이미지 3)를 커밋·푸시.
         같은 시점의 다른 미커밋 원고(content/class/Claude 위젯 글·이미지)는 건드리지 않았다.
