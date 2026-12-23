@@ -2,7 +2,7 @@
 title: "구글 AI, 일하는 방식으로 연결하기 ⑪ 개인 에이전트와 앱 만들기 — Task, AI Studio"
 date: "2026-11-05T04:20:00.000Z"
 author: "Gihyun Park"
-lastmod: "2026-12-19"
+lastmod: "2026-12-23"
 summary: "이 문서는 개인 계정 전용 AI Task와 AI Studio Build 등 다양한 Google AI 기능을 소개하고, 계정 종류와 플랜에 따라 사용 가능한 기능 및 기관 계정 대안을 설명하는 내용입니다."
 description: "이 문서는 개인 계정 전용 AI Task와 AI Studio Build 등 다양한 Google AI 기능을 소개하고, 계정 종류와 플랜에 따라 사용 가능한 기능 및 기관 계정 대안을 설명하는 내용입니다."
 tags: ["잎새 67호"]
@@ -13,6 +13,8 @@ notion_id: "40f091c2-84f6-81b2-8668-ef85d525be02"
 categories: ["AI & Tech"]
 참고내용: "시즌 5 · 구글 AI 연결하기 · EP.11"
 ---
+
+{{< youtube uo1bT5X7tao >}}
 
 > **구글 AI, 일하는 방식으로 연결하기** 11편 / 전 12편 · 2026년 11월 작성, 12월 19일 점검
 > 난이도: 중급 · 필요한 플랜: 미국·한국 등 6개국은 무료(Task), 그 밖은 AI Pro·Ultra / 무료 사용 가능(AI Studio, 무료 티어에는 속도 제한) / Google AI Plus(Scheduled Actions 보도)

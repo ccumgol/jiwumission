@@ -2,7 +2,7 @@
 title: "구글 AI, 일하는 방식으로 연결하기 ⑦ 시너지 ① 노트북 × Gemini 앱 × 검색"
 date: "2026-11-05T04:15:00.000Z"
 author: "Gihyun Park"
-lastmod: "2026-12-19"
+lastmod: "2026-12-23"
 summary: "이 문서는 구글 AI 도구인 Gemini 앱, Gemini Notebook, 검색 AI Mode를 연계하여 개인·기관 계정에서 각각의 기능과 활용 방법, 연결 방식 및 주의사항을 설명하고 있습니다."
 description: "이 문서는 구글 AI 도구인 Gemini 앱, Gemini Notebook, 검색 AI Mode를 연계하여 개인·기관 계정에서 각각의 기능과 활용 방법, 연결 방식 및 주의사항을 설명하고 있습니다."
 tags: ["잎새 63호"]

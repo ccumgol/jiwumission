@@ -2,7 +2,7 @@
 title: "구글 AI, 일하는 방식으로 연결하기 ⑩ 검색과 브라우저 — AI Mode, Search Live, Chrome"
 date: "2026-11-05T04:19:00.000Z"
 author: "Gihyun Park"
-lastmod: "2026-12-19"
+lastmod: "2026-12-23"
 summary: "이 문서는 구글 AI의 검색·브라우저 기능(AI Mode, Search Live, Gemini in Chrome, Chrome auto browse)과 개인·기관 계정에서의 사용 차이, 기능 요약 및 실습 가이드를 제공하고 있습니다."
 description: "이 문서는 구글 AI의 검색·브라우저 기능(AI Mode, Search Live, Gemini in Chrome, Chrome auto browse)과 개인·기관 계정에서의 사용 차이, 기능 요약 및 실습 가이드를 제공하고 있습니다."
 tags: ["잎새 66호"]
@@ -13,6 +13,8 @@ notion_id: "40f091c2-84f6-8186-a243-d1a5f691d357"
 categories: ["AI & Tech"]
 참고내용: "시즌 5 · 구글 AI 연결하기 · EP.10"
 ---
+
+{{< youtube yMoh82ufM1Q >}}
 
 > **구글 AI, 일하는 방식으로 연결하기** 10편 / 전 12편 · 2026년 11월 작성, 12월 19일 점검
 > 난이도: 중급 · 필요한 플랜: 무료(AI Mode·Search Live·Chrome 사이드패널) / AI Plus 이상(Chrome auto browse) / Workspace 관리자 설정(기관 계정의 auto browse)

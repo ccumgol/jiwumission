@@ -2,7 +2,7 @@
 title: "구글 AI, 일하는 방식으로 연결하기 ⑥ 회의가 달라진다 — Meet와 Calendar"
 date: "2026-11-05T04:11:00.000Z"
 author: "Gihyun Park"
-lastmod: "2026-12-20"
+lastmod: "2026-12-23"
 summary: "이 문서는 Google Meet과 Calendar에서 Gemini AI 기능을 활용한 회의 요약, 실시간 통역, 후속 메일 초안 작성 등 업무 효율화 방법과 계정별 기능 차이를 안내하고 있습니다."
 description: "이 문서는 Google Meet과 Calendar에서 Gemini AI 기능을 활용한 회의 요약, 실시간 통역, 후속 메일 초안 작성 등 업무 효율화 방법과 계정별 기능 차이를 안내하고 있습니다."
 tags: ["잎새 62호"]

@@ -2,7 +2,7 @@
 title: "구글 AI, 일하는 방식으로 연결하기 ④ Gemini Notebook — 내 자료로 공부하고 정리하기"
 date: "2026-11-05T04:08:00.000Z"
 author: "Gihyun Park"
-lastmod: "2026-12-19"
+lastmod: "2026-12-23"
 summary: "이 문서는 Gemini Notebook의 개념, 사용 방법, 기능, 제한 사항 및 실습 예시 등을 소개하고, 개인·기관 계정별 활용 팁과 주의사항을 안내하는 내용입니다."
 description: "이 문서는 Gemini Notebook의 개념, 사용 방법, 기능, 제한 사항 및 실습 예시 등을 소개하고, 개인·기관 계정별 활용 팁과 주의사항을 안내하는 내용입니다."
 tags: ["잎새 60호"]
@@ -13,6 +13,8 @@ notion_id: "40f091c2-84f6-81fe-b31c-db8d8d5647da"
 categories: ["AI & Tech"]
 참고내용: "시즌 5 · 구글 AI 연결하기 · EP.04"
 ---
+
+{{< youtube -Sf-l30FwUE >}}
 
 > **구글 AI, 일하는 방식으로 연결하기** 4편 / 전 12편 · 2026년 11월 작성, 12월 19일 점검
 > 난이도: 초급 · 필요한 플랜: 무료로 시작 가능 (많이 쓰면 AI Plus / AI Pro, 기관은 Workspace 에디션별로 범위가 다름)

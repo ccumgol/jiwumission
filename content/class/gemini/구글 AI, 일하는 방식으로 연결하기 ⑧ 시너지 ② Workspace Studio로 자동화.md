@@ -2,7 +2,7 @@
 title: "구글 AI, 일하는 방식으로 연결하기 ⑧ 시너지 ② Workspace Studio로 자동화"
 date: "2026-11-05T04:17:00.000Z"
 author: "Gihyun Park"
-lastmod: "2026-12-19"
+lastmod: "2026-12-23"
 summary: "구글 AI와 Workspace Studio를 활용한 자동화 흐름을 설명하고, 계정별 사용 가능 여부와 실습 예시를 제공하는 안내문입니다."
 description: "구글 AI와 Workspace Studio를 활용한 자동화 흐름을 설명하고, 계정별 사용 가능 여부와 실습 예시를 제공하는 안내문입니다."
 tags: ["잎새 64호"]
@@ -13,6 +13,8 @@ notion_id: "40f091c2-84f6-81e5-8c13-d862e750a592"
 categories: ["AI & Tech"]
 참고내용: "시즌 5 · 구글 AI 연결하기 · EP.08"
 ---
+
+{{< youtube 6-gRwrFx2LE >}}
 
 > **구글 AI, 일하는 방식으로 연결하기** 8편 / 전 12편 · 2026년 11월 작성, 12월 19일 점검
 > 난이도: 중급 · 필요한 플랜: Workspace 에디션 (Starter·Standard·Plus·Enterprise에 "표기"됨, 비영리 에디션은 확인 필요)

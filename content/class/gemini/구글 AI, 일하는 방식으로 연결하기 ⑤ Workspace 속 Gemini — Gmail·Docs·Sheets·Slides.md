@@ -2,7 +2,7 @@
 title: "구글 AI, 일하는 방식으로 연결하기 ⑤ Workspace 속 Gemini — Gmail·Docs·Sheets·Slides"
 date: "2026-11-05T04:10:00.000Z"
 author: "Gihyun Park"
-lastmod: "2026-12-19"
+lastmod: "2026-12-23"
 summary: "이 문서는 Google Workspace 각 에디션별 Gemini 기능 포함 범위와 사용 방법을 정리하고, 비영리·개인 계정의 AI 활용 차이와 실습 가이드를 제공하는 안내 페이지입니다."
 description: "이 문서는 Google Workspace 각 에디션별 Gemini 기능 포함 범위와 사용 방법을 정리하고, 비영리·개인 계정의 AI 활용 차이와 실습 가이드를 제공하는 안내 페이지입니다."
 tags: ["잎새 61호"]
