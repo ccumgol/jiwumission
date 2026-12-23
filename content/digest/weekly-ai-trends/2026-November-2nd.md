@@ -1,5 +1,5 @@
 ---
-title: "2026-November-2nd"
+title: "2026년 11월 2주차 글로벌 AI 산업 지형도 및 트렌드 분석"
 date: "2026-11-08T23:21:00.000Z"
 author: "Gihyun Park"
 lastmod: "2026-11-09"
