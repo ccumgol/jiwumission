@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — 🤖 인공지능 및 에이전트"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구 분야의 오픈소스 리포지터리 183개 목록입니다."
-description: "코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구 분야의 오픈소스 리포지터리 183개 목록입니다."
+summary: "코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구 분야의 오픈소스 리포지터리 185개 목록입니다."
+description: "코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구 분야의 오픈소스 리포지터리 185개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,7 +12,7 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구. 현재 **183개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구. 현재 **185개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### 🤖 인공지능 및 에이전트 (AI & Agents)
 
@@ -95,6 +95,7 @@ comments: false
 - [icm-architect](https://github.com/RinDig/icm-architect) - 작업 과정을 번호 붙은 폴더·마크다운 구조(ICM)로 설계해 에이전트가 순서대로 일하게 하는 에이전트 스킬(별 7,240개, Python, MIT)
 - [iFixAi](https://github.com/ifixai-ai/iFixAi) - AI 에이전트가 실제로 지시받은 일을 수행하고 있는지 사람 또는 에이전트 스스로 120초 안에 독립 감사하게 해주는 도구(별 2만 7,276개, Apache-2.0, Python)
 - [impeccable](https://github.com/pbakaus/impeccable) - AI 코딩 에이전트에 디자인 감각을 입히는 디자인 언어. 명령어 24개와 결정론적 검출 규칙 61개로 AI가 만든 프런트엔드의 흔한 실수를 잡아냅니다.
+- [Inferrax](https://github.com/erfanzar/inferrax) - 큰 AI 모델을 적은 메모리로 애플 실리콘 맥에서 돌리는 추론 엔진(별 329개, Rust, MIT)
 - [Jane Street agent_skills](https://github.com/janestreet/agent_skills) - 제인 스트리트가 공개한 에이전트 스킬 모음, AI를 소크라테스식 개인 교사로 바꾸는 socratic-tutor 포함(MIT)
 - [Jeeves](https://github.com/PostHog/jeeves) - 예/아니오·객관식·점수 매기기 같은 판정만 전담하되, 답하기 전에 먼저 추론하도록 학습시킨 9B 분류 모델. 학습에 쓰지 않은 테스트 데이터에서 0.889를 기록해 기존 Jev 계열(0.857)을 앞섰고 학습 코드와 데이터까지 공개돼 있다(385 star, MIT, Python)
 - [jev-pokemon](https://github.com/christianmat/jev-pokemon) - 타입 기반 의사결정 모델 Jev가 포켓몬 레드를 37시간 40분 만에 클리어한 실험 기록.
@@ -190,6 +191,7 @@ comments: false
 - [TradingAgents](https://github.com/TauricResearch/TradingAgents) - 기본·뉴스·기술 분석가, 강세·약세 연구원, 트레이더, 리스크 관리자 역할을 LLM 에이전트들이 나눠 맡아 토론으로 매매 판단을 내리는 연구용 다중 에이전트 프레임워크(별 약 11만 6천 개, Apache-2.0, Python, 깃허브 트렌딩 일간)
 - [TrnRT](https://github.com/RunanywhereAI/trnrt) - AWS 자체 AI 칩 트레이니엄에서 언어 모델을 돌리는 오픈소스 추론 엔진, OpenAI 호환 API 제공(별 1,649개, Python, Apache-2.0)
 - [TurboFieldfare](https://github.com/drumih/turbo-fieldfare) - 4비트 Gemma 4 26B의 전문가 가중치를 SSD에서 스트리밍해 램 2GB만으로 M시리즈 맥에서 구동하는 Swift·Metal 추론 엔진
+- [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) - AI 코딩 도구에 화면 구성·색·글꼴 등 디자인 지침을 더해 주는 스킬(별 168,487개, Python, MIT)
 - [Univer](https://github.com/dream-num/univer) - 스프레드시트·문서·슬라이드·캔버스·관계형 테이블·PDF를 브라우저에서 한 런타임으로 다루는 오픈소스 오피스 엔진. AI 에이전트가 문서를 직접 읽고 고치도록 설계됐다(별 1만 6천여 개, 깃허브 트렌딩 일간 상위, Apache-2.0, TypeScript)
 - [Unlimited-OCR](https://github.com/baidu/Unlimited-OCR) - 100페이지 PDF를 한 번에 처리하는 바이두의 3B 멀티모달 문서 OCR 모델(32K 컨텍스트, Ollama·vLLM·llama.cpp 로컬 구동, MIT)
 - [Vane](https://github.com/ItzCrazyKns/Vane) - 퍼플렉시티처럼 웹을 검색해 출처와 함께 답하는 AI 검색 엔진을 내 컴퓨터에 설치해 쓰는 오픈소스(별 38,528개, YouTube Bart Slodyczka 소개, MIT, TypeScript)
