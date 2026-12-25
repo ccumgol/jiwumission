@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — 🤖 인공지능 및 에이전트"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구 분야의 오픈소스 리포지터리 186개 목록입니다."
-description: "코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구 분야의 오픈소스 리포지터리 186개 목록입니다."
+summary: "코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구 분야의 오픈소스 리포지터리 189개 목록입니다."
+description: "코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구 분야의 오픈소스 리포지터리 189개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,7 +12,7 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구. 현재 **186개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구. 현재 **189개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### 🤖 인공지능 및 에이전트 (AI & Agents)
 
@@ -70,6 +70,7 @@ comments: false
 - [DeepSeek V3 in JAX](https://github.com/Vaibhaav-Tiwari/deepseek-v3-jax) - 딥시크 V3 언어 모델 구조를 순수 JAX 약 190줄로 구현해 맥북 에어에서 학습시킨 교육용 프로젝트(별 86개, Python, MIT)
 - [DeepTutor](https://github.com/HKUDS/DeepTutor) - 채팅·문제 풀이·퀴즈·자료 조사·복습을 한 세션 맥락으로 잇고 내 문서·유튜브 강의를 학습 자료로 연결하는 홍콩대 HKUDS의 AI 개인 튜터 작업 공간(별 약 4만 5,700개, 트렌딩 일간 +1,587, Apache-2.0, Python)
 - [Diagram Design](https://github.com/cathrynlavery/diagram-design) - 그림자·머메이드 없이 순수 HTML+SVG로 29종 편집 다이어그램을 그려주는 클로드 코드용 스킬 모음
+- [dsh-Go](https://github.com/ccch1mneyyy/dsh-Go) - 딥시크 하네스·클로드 코드·코덱스 등 AI 코딩 에이전트를 휴대폰에서 쓰고 내 컴퓨터의 에이전트도 원격으로 부리는 커뮤니티 앱, 한국어 지원(별 7만 7천여 개, Dart, AGPL-3.0)
 - [ECC](https://github.com/affaan-m/ECC) - 스킬·직관·메모리·보안·리서치 우선 개발 규칙을 검사 가능한 파일 묶음으로 제공해 코딩 에이전트의 판단력을 끌어올리는 하니스 최적화 시스템(클로드 코드·코덱스·커서 등 지원, 별 24만여 개, MIT)
 - [Engrim](https://github.com/timgordontg/engrim) - 클로드 코드·커서·코덱스·윈드서프 등 여러 AI CLI가 같은 장기 기억을 공유하게 해주는 로컬 우선 SQLite 메모리 엔진(프로젝트 단위 격리, 클라우드 종속 없음, 별 219개, MIT, Python)
 - [exo](https://github.com/exo-explore/exo) - 맥·PC 여러 대를 텐서 병렬과 썬더볼트 RDMA로 묶어 한 대로는 못 돌리는 대형 모델을 나눠 실행하는 분산 추론 프레임워크(별 4만 7천여 개, Apache-2.0, Python)
@@ -96,6 +97,7 @@ comments: false
 - [iFixAi](https://github.com/ifixai-ai/iFixAi) - AI 에이전트가 실제로 지시받은 일을 수행하고 있는지 사람 또는 에이전트 스스로 120초 안에 독립 감사하게 해주는 도구(별 2만 7,276개, Apache-2.0, Python)
 - [impeccable](https://github.com/pbakaus/impeccable) - AI 코딩 에이전트에 디자인 감각을 입히는 디자인 언어. 명령어 24개와 결정론적 검출 규칙 61개로 AI가 만든 프런트엔드의 흔한 실수를 잡아냅니다.
 - [Inferrax](https://github.com/erfanzar/inferrax) - 큰 AI 모델을 적은 메모리로 애플 실리콘 맥에서 돌리는 추론 엔진(별 329개, Rust, MIT)
+- [Inferrax](https://github.com/erfanzar/inferrax) - 필요한 부분만 메모리에 올려 95B급 큰 AI 모델을 약 23GB로 돌리는 애플 실리콘 맥 전용 로컬 추론 엔진(Rust, MIT)
 - [Jane Street agent_skills](https://github.com/janestreet/agent_skills) - 제인 스트리트가 공개한 에이전트 스킬 모음, AI를 소크라테스식 개인 교사로 바꾸는 socratic-tutor 포함(MIT)
 - [Jeeves](https://github.com/PostHog/jeeves) - 예/아니오·객관식·점수 매기기 같은 판정만 전담하되, 답하기 전에 먼저 추론하도록 학습시킨 9B 분류 모델. 학습에 쓰지 않은 테스트 데이터에서 0.889를 기록해 기존 Jev 계열(0.857)을 앞섰고 학습 코드와 데이터까지 공개돼 있다(385 star, MIT, Python)
 - [jev-pokemon](https://github.com/christianmat/jev-pokemon) - 타입 기반 의사결정 모델 Jev가 포켓몬 레드를 37시간 40분 만에 클리어한 실험 기록.
@@ -171,6 +173,7 @@ comments: false
 - [Semantica](https://github.com/semantica-agi/semantica) - 흩어진 사내 데이터를 하나의 지식 그래프로 묶어 에이전트가 그 위에서 추론하게 하고 모든 결정에 W3C PROV-O 출처 기록을 남기는 결정론적 컨텍스트 인프라(그래프 구축·추론에 LLM 불필요, MIT)
 - [Shoehorn](https://github.com/notactuallytreyanastasio/shoehorn) - 내 VRAM에 딱 맞게 BF16 GGUF 모델을 importance matrix 기반 텐서별 혼합 정밀도로 양자화해 llama.cpp로 바로 실행하는 도구(맥·리눅스·윈도우)
 - [Skills](https://github.com/mattpocock/skills) - 실무 엔지니어를 위한 코딩 에이전트 스킬 모음
+- [Skyfall](https://github.com/PycKamil/skyfall) - 말이나 글로 부탁하면 맥 화면을 보고 대신 조작하는 로컬 AI 비서, 움직이기 전에 허락을 구함, 알파 버전(Swift, MIT)
 - [slotstream](https://github.com/carloslfu/slotstream) - 4비트 기준 104GB인 Qwen3.8-Flash-Next(125B MoE)를 SSD에서 전문가를 스트리밍해 훨씬 적은 램의 맥에서 돌리는 로컬 추론 서버(MLX+Swift, Ollama 호환 API, MIT)
 - [smolcoder](https://github.com/leonvanzyl/smolcoder) - Ollama·LM Studio의 로컬 모델만으로 돌아가는 최소 구현 터미널 코딩 에이전트(Claude Fable 5.1이 직접 만든 프로젝트, MIT, TypeScript)
 - [Splash](https://github.com/incoai/splash) - 애플 실리콘 맥에서 Metal과 투기적 디코딩으로 LLM을 로컬 실행하는 추론 엔진

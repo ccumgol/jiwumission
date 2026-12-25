@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — 📅 생산성 및 노트"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "노트·할 일·일정·가계부 등 개인 생산성 도구 분야의 오픈소스 리포지터리 76개 목록입니다."
-description: "노트·할 일·일정·가계부 등 개인 생산성 도구 분야의 오픈소스 리포지터리 76개 목록입니다."
+summary: "노트·할 일·일정·가계부 등 개인 생산성 도구 분야의 오픈소스 리포지터리 77개 목록입니다."
+description: "노트·할 일·일정·가계부 등 개인 생산성 도구 분야의 오픈소스 리포지터리 77개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,7 +12,7 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-노트·할 일·일정·가계부 등 개인 생산성 도구. 현재 **76개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+노트·할 일·일정·가계부 등 개인 생산성 도구. 현재 **77개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### 📅 생산성 및 노트 (Productivity & Notes)
 
@@ -50,6 +50,7 @@ comments: false
 - [Meetily](https://github.com/Zackriya-Solutions/meetily) - Whisper/Ollama 기반 로컬 100% 회의록 작성/요약 도구
 - [Memos](https://github.com/usememos/memos) - "일단 적고 정리는 나중에"에 집중한 마크다운 네이티브 자체 호스팅 메모 허브(Go 단일 바이너리, 20MB 도커 이미지, 텔레메트리 없음)
 - [Midday](https://github.com/midday-ai/midday) - 인보이스·시간 추적·은행 거래 자동 대사·문서 보관·AI 어시스턴트를 한데 묶은 1인 사업자·프리랜서용 오픈소스 비즈니스 워크스페이스(AGPL-3.0, 자체 호스팅 가능)
+- [Mimik](https://github.com/westpoint-io/mimik) - 컴퓨터 작업을 한 번 녹화하면 화면 사진이 든 단계별 설명서를 자동으로 만들어 주는 브라우저 확장·데스크톱 앱, 한국어 지원(TypeScript, MIT)
 - [Mindwtr](https://github.com/dongdongbh/Mindwtr) - 떠오른 일을 일단 수집함에 담고 나중에 다음 행동으로 쪼개는 GTD 방식 할 일 앱. 계정 가입도 인터넷 연결도 필요 없고 데스크톱·모바일 모두 지원(별 2,091개, AGPL-3.0, TypeScript)
 - [minimail](https://github.com/riseandignite/minimail) - 여러 지메일 계정을 하나의 받은편지함으로 모아 보는 맥용 메일 앱, 클로드 요약·답장 초안과 AI 에이전트 연동 지원(별 68개, TypeScript, MIT)
 - [Money Manager Ex](https://github.com/moneymanagerex/moneymanagerex) - 설치만 하면 바로 쓰는 데스크톱 가계부. 예산·반복 거래·현금흐름 보고서·자산 추적을 지원하고 데이터는 SQLite 파일로 내 컴퓨터에 남습니다.
