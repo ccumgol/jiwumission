@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — 🏠 자체 호스팅 및 홈랩"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "직접 서버에 올려 쓰는 서비스와 홈랩 구성 도구 분야의 오픈소스 리포지터리 43개 목록입니다."
-description: "직접 서버에 올려 쓰는 서비스와 홈랩 구성 도구 분야의 오픈소스 리포지터리 43개 목록입니다."
+summary: "직접 서버에 올려 쓰는 서비스와 홈랩 구성 도구 분야의 오픈소스 리포지터리 44개 목록입니다."
+description: "직접 서버에 올려 쓰는 서비스와 홈랩 구성 도구 분야의 오픈소스 리포지터리 44개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,7 +12,7 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-직접 서버에 올려 쓰는 서비스와 홈랩 구성 도구. 현재 **43개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+직접 서버에 올려 쓰는 서비스와 홈랩 구성 도구. 현재 **44개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### 🏠 자체 호스팅 및 홈랩 (Self-Hosting & Homelab)
 
@@ -51,6 +51,7 @@ comments: false
 - [RomM](https://github.com/rommapp/romm) - 레트로 게임 롬 파일을 메타데이터·박스아트와 함께 정리하고 브라우저에서 바로 실행하는 자체 호스팅 롬 매니저 겸 플레이어
 - [Sutra-OS](https://github.com/0nelight/sutra-os) - 조직·가정의 데이터를 종류와 관계가 정해진 하나의 모델로 묶고 모든 변경을 서버 규칙으로만 처리하며 숫자의 출처를 추적하는 자체 호스팅 온톨로지 플랫폼. 베타(별 129개, Clojure, AGPL-3.0)
 - [Termix](https://github.com/Termix-SSH/Termix) - SSH 터미널·원격 데스크톱·파일 관리·도커·모니터링을 플러그인으로 쓰는 무료 자체 호스팅 서버 관리 플랫폼, 웹·데스크톱·모바일 지원(별 15,790개, TypeScript, Apache-2.0)
+- [Tessera](https://github.com/MaxGramser/homeassistant_espscreen) - 저렴한 ESP32 터치 화면을 홈 어시스턴트용 벽면 조작판으로 바꿔 주는 도구. 끌어다 놓는 방식으로 화면을 꾸민다(별 1,974개, Python, AGPL-3.0)
 - [Tube Archivist](https://github.com/tubearchivist/tubearchivist) - 유튜브 영상을 메타데이터와 함께 백업/정리하는 미디어 서버
 - [TuneLog](https://github.com/adiiverma40/tunelog) - 별점 없이 건너뛴 곡·다시 들은 곡만으로 취향을 학습하는 자체 호스팅 음악 추천 서비스(Navidrome/Subsonic·ListenBrainz 연동)
 - [Uptime Kuma](https://github.com/louislam/uptime-kuma) - 웹사이트·서버가 살아 있는지 주기적으로 확인하고 멈추면 이메일·텔레그램·슬랙으로 알려 주는 자체 호스팅 모니터링 도구(별 94,500개, JavaScript, MIT)

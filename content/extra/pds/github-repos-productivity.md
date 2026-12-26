@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — 📅 생산성 및 노트"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "노트·할 일·일정·가계부 등 개인 생산성 도구 분야의 오픈소스 리포지터리 77개 목록입니다."
-description: "노트·할 일·일정·가계부 등 개인 생산성 도구 분야의 오픈소스 리포지터리 77개 목록입니다."
+summary: "노트·할 일·일정·가계부 등 개인 생산성 도구 분야의 오픈소스 리포지터리 78개 목록입니다."
+description: "노트·할 일·일정·가계부 등 개인 생산성 도구 분야의 오픈소스 리포지터리 78개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,7 +12,7 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-노트·할 일·일정·가계부 등 개인 생산성 도구. 현재 **77개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+노트·할 일·일정·가계부 등 개인 생산성 도구. 현재 **78개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### 📅 생산성 및 노트 (Productivity & Notes)
 
@@ -58,6 +58,7 @@ comments: false
 - [MR Office](https://github.com/XinaTian/MROffice) - 브라우저에서 돌아가는 오픈소스 오피스, 문서·표·발표 자료·PDF 편집과 워드·엑셀·파워포인트 파일 호환, 편집기마다 AI 도우미와 MCP 서버 내장(별 2,751개, TypeScript, AGPL-3.0)
 - [NoteGen](https://github.com/codexu/note-gen) - "먼저 기록하고 나중에 정리한다"는 원칙의 로컬 우선 마크다운 노트 앱. 흩어진 스크린샷·텍스트 조각을 AI가 하나의 노트로 정리해 주고, 파일은 내 컴퓨터에 마크다운으로 남으면서 깃허브·WebDAV로 동기화된다(별 1만 2천여 개, GPL-3.0, Tauri)
 - [Notesnook](https://github.com/streetwriters/notesnook) - 기기에서 종단간 암호화되는 완전 오픈소스 노트 앱(에버노트 대안), 동기화 서버도 자체 호스팅 가능
+- [Notype](https://github.com/nishant-Tiwari24/notype) - 키를 누르고 말하면 쓰던 앱에 군말 없이 글로 적어 주는 맥용 받아쓰기 앱(별 388개, Swift, MIT, API 키 또는 로컬 AI 필요, 윈도우·리눅스는 시험판)
 - [Offidia](https://github.com/cr545l/offidia) - 서버·설치·계정 없이 HTML 파일 하나로 쓰는 오프라인 노션 대안 노트 앱(별 73개, YouTube Alex Hitt 소개·HN, MIT, JavaScript)
 - [omni-tools](https://github.com/iib0011/omni-tools) - 이미지·PDF·텍스트 변환 등 일상 작업용 웹 도구를 모은 자체 호스팅 모음집
 - [Open Notebook](https://github.com/lfnovo/open-notebook) - 구글 노트북LM의 프라이버시 중심 오픈소스 대안. 모아 둔 자료를 AI가 읽고 요약·질의응답·팟캐스트 형식 정리까지 해 주며, 쓸 모델을 직접 고르고 내 서버에서 돌릴 수 있다. 한국어 문서 제공(별 3만 9,504개, TypeScript, MIT)
