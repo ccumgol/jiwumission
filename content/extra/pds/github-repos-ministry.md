@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — ⛪ 기독교 사역 및 비영리"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "교회 관리, 예배·찬양 송출, 성경 도구, 후원·자원봉사 등 비영리 행정 분야의 오픈소스 리포지터리 124개 목록입니다."
-description: "교회 관리, 예배·찬양 송출, 성경 도구, 후원·자원봉사 등 비영리 행정 분야의 오픈소스 리포지터리 124개 목록입니다."
+summary: "교회 관리, 예배·찬양 송출, 성경 도구, 후원·자원봉사 등 비영리 행정 분야의 오픈소스 리포지터리 125개 목록입니다."
+description: "교회 관리, 예배·찬양 송출, 성경 도구, 후원·자원봉사 등 비영리 행정 분야의 오픈소스 리포지터리 125개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,7 +12,7 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-교회 관리, 예배·찬양 송출, 성경 도구, 후원·자원봉사 등 비영리 행정. 현재 **124개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+교회 관리, 예배·찬양 송출, 성경 도구, 후원·자원봉사 등 비영리 행정. 현재 **125개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### ⛪ 기독교 사역 및 비영리 (Ministry & Non-Profit)
 
@@ -128,6 +128,7 @@ comments: false
 - [STEP](https://github.com/STEPBible/step) - 영국 자선단체 STEPBible의 무료 성경 연구 도구로 수백 개 언어의 여러 역본을 온·오프라인에서 비교·검색(별 78개, BSD-3-Clause)
 - [STEPBible-Data](https://github.com/STEPBible/STEPBible-Data) - 케임브리지 틴데일 하우스의 성서학자들이 만들고 STEPBible.org가 관리하는 무료 성경 원어 데이터셋. 히브리어·헬라어 원문에 확장 스트롱 번호와 형태 분석 태그가 붙어 있고 사본 이문·어휘 자료까지 탭 구분 텍스트로 들어 있다. CC BY 4.0이라 출처만 밝히면 어떤 교재나 앱에도 넣을 수 있고 소드 호환 모듈로도 배포된다(203 star, 포크 64개)
 - [Study Bible MCP](https://github.com/djayatillake/studybible-mcp) - AI 비서에 헬라어·히브리어 원어 사전, 교차 참조, 성경 주석, 고대 근동 배경을 연결하는 성경 공부 MCP 서버. 주소만 붙이면 가입 없이 사용(별 90개, Python, MIT)
+- [The Daily Office](https://github.com/blocher/dailyoffice2019) - 아침·낮·저녁·잠들기 전 기도와 그날의 성경 본문을 순서대로 보여 주는 무료 웹사이트. 북미 성공회 2019년 기도서 기반, 영어(별 75개, JavaScript·Python, MIT)
 - [Theographic](https://github.com/robertrouse/theographic-web) - 성경 인물·장소·시대·본문을 연결한 지식 그래프를 둘러보는 웹 백과사전. 장절·인물·지명 통합 검색(오타 보정), 브라우저 내 검색 엔진으로 오프라인 사용, PWA 설치 지원(본문 KJV, 별 37개, GPL-3.0)
 - [Theographic Bible Metadata](https://github.com/robertrouse/theographic-bible-metadata) - 성경에 나오는 인물·장소·시대·구절을 하나의 지식 그래프로 엮어놓은 공개 데이터셋. 위도·경도가 붙은 지명과 사건별 연대 정보가 함께 들어 있어 인물 관계도·여정 지도·연대표 제작에 바로 쓸 수 있다(342 star)
 - [TheOpenPresenter](https://github.com/Vija02/TheOpenPresenter) - 브라우저만 있으면 어떤 기기에서도 송출하고 여러 사람이 실시간으로 함께 편집·조작하는 오픈소스 예배·행사 프레젠테이션 소프트웨어(프로프리젠터 대안, 오프라인 앱 제공, 작은 교회·비영리단체용 무료 호스팅 약속, AGPL-3.0, TypeScript)
