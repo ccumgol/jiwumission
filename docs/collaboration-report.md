@@ -290,6 +290,7 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
 
 | 날짜 | 갱신자 | 내용 |
 |---|---|---|
+| 2026-12-27 | Agent-C | 잎새 63호 — 쌓인 원고 46건 커밋·배포 (새 글 13건 + 강의 개정 13건) |
 | 2026-12-17 | Agent-C | JSON-LD 구조화 데이터 추가 (Organization·Article·Course·BreadcrumbList) — 감사보고서 H-1 해소 |
 | 2026-12-17 | Agent-C | www → apex 301 (Cloudflare Single Redirect) — 감사보고서 C-2 해소 |
 | 2026-12-17 | Agent-C | canonical 태그 전면 적용 (self-referencing) — 감사보고서 C-1 해소 |
@@ -333,6 +334,13 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
 
 ### 현재 진행 중
 ```
+- [완료 2026-12-27 / Agent-C] 잎새 63호 커밋·푸시 (사용자 요청, 커밋 b788868)
+  조치: `git pull --rebase --autostash` 로 다른 맥의 매일IT 4건·PDS 목록을 먼저 받았다 (겹치는 파일 0).
+        쌓여 있던 46개 파일을 관례대로 `잎새 63호` 한 커밋으로 묶어 push.
+  검증: Hugo 0.164.0 + Node 24 빌드 4,928페이지 성공(새 경고 없음), Actions success,
+        라이브 4건 200 확인 — 12월 4주차 리포트·므낫세·방송입문⑨·IT속사정 06.
+  메모: 원문자(⑨)·가운뎃점(·)은 슬러그에서 빠지고 섹션 `class/Claude` 의 URL 은 소문자 `/class/claude/` 다.
+
 - [완료 2026-12-23 / Agent-C] 주간 AI 리포트 영문 제목 3건을 한국어로 되돌림 (사용자 요청, 커밋 b72c1ac)
   조치: 10월 4주차·11월 1주차·11월 2주차의 `title` 을 다른 주차와 같은 한국어 문구로. 파일명은 그대로 두어
         짧은 영문 URL 을 유지했다. 노션 문서 3건의 제목도 같이 한국어로 바꿨다 — 안 바꾸면 다음 동기화에
