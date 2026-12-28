@@ -2,7 +2,7 @@
 title: "구글 AI, 일하는 방식으로 연결하기 ⑧ 시너지 ② Workspace Studio로 자동화"
 date: "2026-11-05T04:17:00.000Z"
 author: "Gihyun Park"
-lastmod: "2026-12-23"
+lastmod: "2026-12-26"
 summary: "구글 AI와 Workspace Studio를 활용한 자동화 흐름을 설명하고, 계정별 사용 가능 여부와 실습 예시를 제공하는 안내문입니다."
 description: "구글 AI와 Workspace Studio를 활용한 자동화 흐름을 설명하고, 계정별 사용 가능 여부와 실습 예시를 제공하는 안내문입니다."
 tags: ["잎새 64호"]
@@ -16,7 +16,7 @@ categories: ["AI & Tech"]
 
 {{< youtube 6-gRwrFx2LE >}}
 
-> **구글 AI, 일하는 방식으로 연결하기** 8편 / 전 12편 · 2026년 11월 작성, 12월 19일 점검
+> **구글 AI, 일하는 방식으로 연결하기** 8편 / 전 12편 · 2026년 11월 작성, 12월 26일 점검
 > 난이도: 중급 · 필요한 플랜: Workspace 에디션 (Starter·Standard·Plus·Enterprise에 "표기"됨, 비영리 에디션은 확인 필요)
 > 개인 계정: ❌ · 기관(Workspace) 계정: ⚠️ · 한국어: ⚠️
 > Workspace Studio는 Workspace용 도구라 개인 계정용으로는 소개된 바가 없습니다. 기관 계정에서도 에디션 표기만 확인되었고 비영리 무료 에디션 포함 여부는 확인되지 않았습니다. 2026-12-14 Studio 새 기능 공지의 대상 에디션 목록에도 비영리는 없습니다(공식, 2026-12-14). 한국어는 2026-05-07부터 Workspace Studio가 지원합니다(공식 Workspace Updates). 다만 Studio의 skills는 아직 영어 지시문만 됩니다.
@@ -104,9 +104,9 @@ Workspace Studio는 이 **순서(흐름, flow)**를 코딩 없이 만드는 도�
 
 | 하고 싶은 일 | 개인 계정 대안 | 확인 수준 |
 | --- | --- | --- |
-| 정해진 시각에 Gemini가 일을 해 주기 | **Scheduled Actions** (Plus·Pro에서 동시 10개 보도) | 보도 기준 |
+| 정해진 시각에 Gemini가 일을 해 주기 | **Scheduled Actions** (도움말 이름 Schedules, 활성 일정 최대 10개. 비교표에는 Plus 이상, 모든 개인 계정에 차례로 확대 중) | ✅ 공식 도움말(2026-12-26 확인) |
 | 백그라운드에서 여러 단계 일 맡기기 | **Task** (개인 계정, 18세 이상, 미국 등 6개국은 무료·그 밖은 AI Pro·Ultra, 활동 기록(History) 켬) | ✅ 11편에서 다룹니다 |
-| 하루 요약 받기 | **Daily Brief** (미국 우선, AI 구독자 18세 이상) | ✅ |
+| 하루 요약 받기 | **Daily Brief** (미국 우선, AI 구독자 18세 이상. 아침 업데이트는 곧 새 Gemini agent 대화로 옮겨 갈 예정) | ✅ |
 
 > ⚠️ **주의**
 > Task는 업무·학교(Workspace) 계정에서는 쓸 수 없습니다. 교회 Workspace 계정으로는 안 됩니다. 두 가지 계정을 구분해서, 기관 업무는 기관 계정의 Workspace Studio로, 개인 일정 관리는 개인 계정의 Scheduled Actions나 Task로 나누는 것이 안전합니다. 자세한 내용은 11편에서 다룹니다.

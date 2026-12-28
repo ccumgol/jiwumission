@@ -2,7 +2,7 @@
 title: "처음 만나는 Claude 10장. Code 맛보기"
 date: "2026-12-13T06:05:00.000Z"
 author: "Gihyun Park"
-lastmod: "2026-12-19"
+lastmod: "2026-12-26"
 summary: "Claude Code로 폴더의 파일을 살펴보고 홈페이지와 간단한 앱을 만들며, 계획·되감기·커밋을 활용해 안전하게 작업하는 방법을 안내합니다."
 description: "Claude Code로 폴더의 파일을 살펴보고 홈페이지와 간단한 앱을 만들며, 계획·되감기·커밋을 활용해 안전하게 작업하는 방법을 안내합니다."
 image: "images/처음-만나는-Claude-10장.-Code-맛보기.webp"
@@ -46,7 +46,7 @@ categories: ["blog", "Claude"]
 
 권한 모드는 Manual(매번 묻기), Accept edits(파일 고치기는 자동), Plan(계획 먼저), Auto(안전 검사가 판단), Bypass permissions(묻지 않음)가 있어요. 처음엔 **Plan이나 Manual**로 시작하세요. Accept edits에서도 파일을 옮기거나 이름을 바꾸는 명령(mv) 전에는 먼저 물어봐요. (2026-12 추가)
 
-Sonnet 4.6은 12-17에 Code 모델 목록에서도 빠졌어요(Pro·Max·Ultra). 예전 세션은 `/model`로 Sonnet 5.5로 바꿔요. 말로 주고받고 싶다면 세션에서 **Talk to Claude**(음성 대화, 베타)를 쓸 수 있어요. Pro 이상, 웹·데스크톱. (2026-12 추가)
+Sonnet 4.6은 12-17에 Code 모델 목록에서도 빠졌어요(Pro·Max·Ultra). 예전 세션은 `/model`로 Sonnet 5.6으로 바꿔요. 12-21부터 Code의 기본 모델은 **Opus 5.6**이에요(Pro·Max·Ultra·Team). 사용량을 아끼고 싶으면 `/model`로 Sonnet 5.6을 골라요. (2026-12 변경) 말로 주고받고 싶다면 세션에서 **Talk to Claude**(음성 대화, 베타)를 쓸 수 있어요. Pro 이상, 웹·데스크톱. (2026-12 추가)
 
 ### 실제로 써 본 장면
 
@@ -173,3 +173,5 @@ Claude가 파일 목록을 읽고 “이 파일은 화면, 이 파일은 모양�
 맡기되, 확인은 내가. Claude와 함께 일하는 습관을 만들어 보세요.
 
 > 🔄 2026-12-19 최신 정보 반영: Sonnet 4.6 Code 목록 제거, 음성 대화(Talk to Claude), Accept edits의 mv 확인, Undo clear·사라진 세션 찾기 추가
+>
+> 2026-12-26 최신 정보 반영: Code 기본 모델 Opus 5.6(12-21), 바꿀 모델 이름을 Sonnet 5.6으로 고침

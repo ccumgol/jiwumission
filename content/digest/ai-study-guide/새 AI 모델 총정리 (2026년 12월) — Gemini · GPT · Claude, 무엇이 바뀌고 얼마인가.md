@@ -2,10 +2,10 @@
 title: "새 AI 모델 총정리 (2026년 12월) — Gemini · GPT · Claude, 무엇이 바뀌고 얼마인가"
 date: "2026-12-22T21:13:00.000Z"
 author: "Gihyun Park"
-lastmod: "2026-12-23"
+lastmod: "2026-12-28"
 summary: "이 문서는 2026년 12월 기준으로 Gemini·GPT·Claude의 최신 모델과 성능, 요금제를 비교하고 용도에 맞는 선택 방법을 안내합니다."
 description: "이 문서는 2026년 12월 기준으로 Gemini·GPT·Claude의 최신 모델과 성능, 요금제를 비교하고 용도에 맞는 선택 방법을 안내합니다."
-tags: ["AI", "Gemini", "Open AI", "Claude"]
+tags: ["잎새 63호"]
 image: "images/새-AI-모델-총정리-(2026년-12월)-—-Gemini-·-GPT-·-Claude,-무엇이-바뀌고-얼마인가.webp"
 comments: false
 notion_url: "https://app.notion.com/p/AI-2026-12-Gemini-GPT-Claude-43e091c284f681fca6b8f1ee029ec70b"
@@ -17,7 +17,7 @@ Category: "3_Resource"
 
 {{< youtube N1Np_Yo5esg >}}
 
-> 📌 **2026년 12월 22일 기준**입니다. 가격은 모두 미국 달러이고 세금은 별도입니다. AI 모델과 요금은 몇 주 만에도 바뀌므로, 결제하기 전에 맨 아래 공식 페이지를 한 번 더 확인하세요.
+> 📌 **2026년 12월 22일 기준**입니다. GPT-5.6 종료 소식만 12월 25일에 확인해 반영했습니다. 가격은 모두 미국 달러이고 세금은 별도입니다. AI 모델과 요금은 몇 주 만에도 바뀌므로, 결제하기 전에 맨 아래 공식 페이지를 한 번 더 확인하세요.
 
 - [1. 먼저 결론](#1-먼저-결론)
 - [2. 이름 읽는 법](#2-이름-읽는-법)
@@ -79,7 +79,7 @@ Category: "3_Resource"
 
 | 날짜 (2026년) | 나온 모델 | 달라진 점 | 지금 상태 |
 | --- | --- | --- | --- |
-| 7월 9일 | GPT-5.6 Sol·Terra·Luna | 별명을 처음 붙임 | Sol은 12월 23일 ChatGPT 종료 목표. API는 유지 |
+| 7월 9일 | GPT-5.6 Sol·Terra·Luna | 별명을 처음 붙임 | Sol·Terra는 12월 23일 ChatGPT에서 종료. API는 유지 |
 | 9월 3일 | GPT-6 Astra | Sol 위에 새 최상위 등급이 생김 | 6.3 Astra로 이어짐 |
 | 9월 22일 | GPT-6 Sol·Luna | Sol은 1주 뒤 6.1로 이어짐 | **Luna는 현재 모델** |
 | 10월 26일 | GPT-6.1 Terra | 빠른 일상 업무용 | **현재 모델** |
@@ -252,7 +252,7 @@ API는 프로그램에 AI를 연결할 때 쓰는 만큼 내는 요금입니다.
 
 ## 10. 기간이 정해진 소식
 
-- **12월 23일**: ChatGPT에서 GPT-5.6 Sol 종료 목표일입니다. 실제 종료 여부는 그날 이후에 확인해야 합니다.
+- **12월 23일**: ChatGPT에서 GPT-5.6 Sol과 Terra가 종료되었습니다(12월 25일 공식 안내 확인). Codex에서 쓰던 대화는 다음 메시지를 보낼 때 각각 GPT-6.2 Sol과 GPT-6.1 Terra로 자동 전환됩니다. 일부 기관 계정은 예외이고, API는 그대로 쓸 수 있습니다.
 - **12월 31일**: 개인용 Microsoft Copilot 사용자는 이날까지 새 앱에 로그인해야 옛 대화가 옮겨집니다.
 - **2027년 1월 3일**: Claude 유료 요금제의 사용량을 두 배로 늘려 주는 연말 행사가 끝납니다. 12월 21일 이전에 만든 계정이 대상입니다.
 
@@ -278,6 +278,7 @@ API는 프로그램에 AI를 연결할 때 쓰는 만큼 내는 요금입니다.
 - [ChatGPT 요금제](https://chatgpt.com/pricing)
 - [ChatGPT 모델 안내](https://help.openai.com/en/articles/11909943-gpt-6-in-chatgpt)
 - [모델 릴리스 노트](https://help.openai.com/en/articles/9624314-model-release-notes)
+- [Codex 모델 안내](https://learn.chatgpt.com/docs/models)
 - [OpenAI API 가격](https://developers.openai.com/api/docs/pricing)
 - [GPT-6.3 Astra 발표](https://openai.com/index/introducing-gpt-6-3-astra/)
 

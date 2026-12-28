@@ -2,7 +2,7 @@
 title: "구글 AI, 일하는 방식으로 연결하기 ⑫ 실무 레시피 북 — 조합으로 일하기"
 date: "2026-11-05T04:25:00.000Z"
 author: "Gihyun Park"
-lastmod: "2026-12-23"
+lastmod: "2026-12-26"
 summary: "이 문서는 구글 AI를 활용해 다양한 업무를 단계별 레시피와 체크리스트로 정리하고, 계정·플랜·개인정보 관리 방법을 안내하는 가이드입니다."
 description: "이 문서는 구글 AI를 활용해 다양한 업무를 단계별 레시피와 체크리스트로 정리하고, 계정·플랜·개인정보 관리 방법을 안내하는 가이드입니다."
 tags: ["잎새 68호"]
@@ -16,7 +16,7 @@ categories: ["AI & Tech"]
 
 {{< youtube Us7gNR0Zw3U >}}
 
-> **구글 AI, 일하는 방식으로 연결하기** 12편 / 전 12편 · 2026년 11월 작성, 12월 19일 점검
+> **구글 AI, 일하는 방식으로 연결하기** 12편 / 전 12편 · 2026년 11월 작성, 12월 26일 점검
 > 난이도: 중급 · 필요한 플랜: 무료 / AI Plus / AI Pro / 비영리 Workspace 무료 / 비영리 Business Standard (레시피마다 표기)
 > 개인 계정: ✅ · 기관(Workspace) 계정: ✅ · 한국어: ⚠️
 > 레시피마다 개인 계정과 기관 계정에서 되는지가 다릅니다. 한국어는 Gemini 앱·Gemini Notebook·Meet·Docs 등 대부분의 Workspace 기능이 한국어 "Available now"로 표기되어 있으나, Workspace Studio는 한국어 지원표에 없고 Task 같은 신기능은 영어·미국 우선입니다.
@@ -207,8 +207,8 @@ Co-creation은 순차 제공이라 계정에 따라 아직 안 보일 수 있습
 | 조합 | 되는 것 | 안 되거나 확인할 것 |
 | --- | --- | --- |
 | **개인 무료만** | Gemini 앱(채팅 안 문서·표·슬라이드 만들기), Skills, Gemini Notebook, AI Mode, Search Live, Chrome 사이드패널 | Task는 미국 등 6개국에서 무료(개인 계정), 사용량은 컴퓨트 기반이라 많이 쓰면 제한 |
-| **AI Plus** ($4.99/월, 공식 페이지) | Gemini Helium(2026-12-18부터 요금제 페이지 표기), Gemini 4 Hydrogen, 2배 한도, Gmail의 Gemini, Daily Brief, 영상 생성, Chrome auto browse(미국), Flow 200크레딧 | Neon·Carbon은 없음 |
-| **AI Pro** ($19.99/월) | Gemini 4 Neon, Task 확대, Chrome auto browse 확대(미국, 데스크톱), Flow 1,000크레딧 | 개인정보 연결 주의, Task는 개인 계정 전용 |
+| **AI Plus** ($4.99/월, 공식 페이지) | Gemini Helium(직접 선택 가능), 2배 한도, Gmail의 Gemini, Daily Brief, 영상 생성, Chrome auto browse(미국), Flow 200크레딧 | Neon·Carbon은 없음 |
+| **AI Pro** ($19.99/월) | Gemini Neon, Task 확대, Chrome auto browse 확대(미국, 데스크톱), Flow 1,000크레딧 | 개인정보 연결 주의, Task는 개인 계정 전용 |
 | **비영리 Workspace 무료($0)** | Google 공식 문구상 Gemini 앱과 NotebookLM(Gemini Notebook) | Docs·Sheets의 Gemini, Workspace Studio는 포함 여부가 모호 — **관리자 콘솔에서 직접 확인** |
 | **비영리 Business Standard**($3.50, 연약정) | 일반 Standard 표 기준 Docs·Sheets·Slides·Drive·Meet·Chat의 Gemini, Gemini Notebook Expanded | Meet 실시간 통역은 Business Standard에 포함(공식). AI Expanded Access는 더 많은 사용량용(가격 미확인), Task는 불가 |
 
@@ -270,7 +270,7 @@ Co-creation은 순차 제공이라 계정에 따라 아직 안 보일 수 있습
 
 ## 7. 바뀌는 정보 따라가는 법
 
-이 시리즈의 모든 내용은 **2026년 11월에 쓰고 12월 19일에 점검했습니다**. 구글 AI는 몇 주 단위로 이름과 기능이 바뀝니다. 이 시리즈를 쓰는 동안에도 Spark가 Task가 되고, NotebookLM이 Gemini Notebook이 되었습니다. 따라가는 방법을 정리합니다.
+이 시리즈의 모든 내용은 **2026년 11월에 쓰고 12월 26일에 점검했습니다**. 구글 AI는 몇 주 단위로 이름과 기능이 바뀝니다. 이 시리즈를 쓰는 동안에도 Spark가 Task가 되고, NotebookLM이 Gemini Notebook이 되었습니다. 따라가는 방법을 정리합니다.
 
 | 알고 싶은 것 | 볼 곳 |
 | --- | --- |
@@ -303,7 +303,7 @@ Co-creation은 순차 제공이라 계정에 따라 아직 안 보일 수 있습
 1. **계정부터 확인하세요.** 같은 기능도 개인 계정과 기관 계정에서 다르게 동작합니다. Task가 개인 계정 전용이라는 사실이 대표적입니다.
 2. **AI는 초안 담당, 책임은 사람이 집니다.** 숫자, 날짜, 신학적 해석, 법규, 메일 전송은 끝까지 사람이 확인합니다.
 3. **개인정보는 기관 계정에서, 필요한 만큼만, 이름은 지우고.**
-4. **이름과 기능은 계속 바뀝니다.** 이 시리즈의 사실은 2026년 11월에 쓰고 12월 19일에 점검한 것이고, 공식 출처를 확인하는 습관이 가장 오래 쓰이는 기술입니다.
+4. **이름과 기능은 계속 바뀝니다.** 이 시리즈의 사실은 2026년 11월에 쓰고 12월 26일에 점검한 것이고, 공식 출처를 확인하는 습관이 가장 오래 쓰이는 기술입니다.
 5. **작게 시작하세요.** 무료 계정으로 레시피 하나를 끝까지 해 보는 것이 열 개의 기능을 아는 것보다 낫습니다.
 
 예전에 손으로 하던 일이 몇 분으로 줄어드는 경험을 한 번 하고 나면, 나머지는 자연스럽게 따라옵니다. 그렇게 아낀 시간은 사람을 만나고 돌보는 데 쓰시길 바랍니다. AI는 그 일을 대신해 주지 못하기 때문입니다.
