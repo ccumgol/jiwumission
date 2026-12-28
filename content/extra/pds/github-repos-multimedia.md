@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — 🎬 멀티미디어 및 창작"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "영상·오디오·이미지 제작과 편집, 창작용 도구 분야의 오픈소스 리포지터리 56개 목록입니다."
-description: "영상·오디오·이미지 제작과 편집, 창작용 도구 분야의 오픈소스 리포지터리 56개 목록입니다."
+summary: "영상·오디오·이미지 제작과 편집, 창작용 도구 분야의 오픈소스 리포지터리 57개 목록입니다."
+description: "영상·오디오·이미지 제작과 편집, 창작용 도구 분야의 오픈소스 리포지터리 57개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,11 +12,12 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-영상·오디오·이미지 제작과 편집, 창작용 도구. 현재 **56개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+영상·오디오·이미지 제작과 편집, 창작용 도구. 현재 **57개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### 🎬 멀티미디어 및 창작 (Multimedia & Creation)
 
 - [ACE Music V1 Flash](https://github.com/ACE-Music/ACE-Music-V1-Flash) - 설명과 가사로 최대 10분짜리 노래를 내 컴퓨터에서 만드는 오픈소스 음악 AI, 30개 언어 지원(별 7,083개, Apache-2.0)
+- [Agent Sprite Forge](https://github.com/0x0funky/agent-sprite-forge) - 글로 설명하면 AI가 2D 게임 캐릭터·움직임·지도와 간단한 웹 게임까지 만들어 주는 도구. 한국어 안내문 제공(별 10,665개, Python, MIT, AI 구독 필요)
 - [ArtCraft](https://github.com/storytold/artcraft) - 아티스트·디자이너·영상 제작자를 위한 창작 엔진. 프롬프트에 결과를 맡기지 않고 장면과 요소를 직접 배치·조정하면서 3D·이미지·영상 작업을 한곳에서 진행한다(별 7,627개, Rust)
 - [Audacity](https://github.com/audacity/audacity) - 20년 넘게 이어진 무료 오픈소스 오디오 편집기. 2026년 9월 4.0 정식 버전을 내며 해커뉴스 최상단에 올랐고, 팟캐스트·설교 녹음·유튜브 내레이션 다듬기에 여전히 가장 실용적인 선택(1만 8천 star, C++)
 - [Audionaut](https://github.com/kvoltmer/Audionaut) - JUCE로 만든 크로스 플랫폼 멀티트랙 오디오 편집·녹음 프로그램
