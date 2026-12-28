@@ -1,0 +1,437 @@
+/**
+ * Notion bookshelf auto-filler (Google Apps Script).
+ *
+ * - processPending(): runs every few minutes, fills Notion rows that have an ISBN
+ *   but no processing status.
+ * - doPost(): called by the iPhone barcode shortcut, adds one book immediately.
+ * - setup(): run once by hand to validate settings and install the trigger.
+ *
+ * Book data source: YES24 Open API (https://developers.yes24.com).
+ * Secrets live in Script Properties, never in this file.
+ */
+
+const YES24_BASE_URL = 'https://apis.yes24.com/v1/goods';
+const NOTION_BASE_URL = 'https://api.notion.com/v1';
+const NOTION_VERSION = '2022-06-28';
+
+const TRIGGER_MINUTES = 5;
+const MAX_ROWS_PER_RUN = 20;
+const PAUSE_BETWEEN_BOOKS_MS = 500; // YES24 allows 5 requests per second
+const MAX_ATTEMPTS = 3;
+const MAX_RETRY_WAIT_SECONDS = 10;
+const NOTION_TEXT_LIMIT = 2000; // per rich_text segment
+const NOTION_MAX_SEGMENTS = 100; // per rich_text property
+
+// Notion shows a picture only for real image files, so covers are uploaded.
+const IMAGE_EXTENSIONS = {
+  'image/jpeg': 'jpg', 'image/png': 'png', 'image/gif': 'gif', 'image/webp': 'webp',
+};
+
+const STATUS = { DONE: '완료', DUPLICATE: '중복', ERROR: '오류' };
+const REQUIRED_KEYS = ['NOTION_API_KEY', 'NOTION_DATABASE_ID', 'YES24_API_KEY'];
+const REQUIRED_COLUMNS = ['제목', 'ISBN', '처리상태', '처리메모', '저자', '출판사', '발행일',
+  '분류', '쪽수', '링크', '책표지 URL', '내용', '목차'];
+
+// ---------------------------------------------------------------- entry points
+
+/** Run once by hand from the Apps Script editor. Safe to run again. */
+function setup() {
+  REQUIRED_KEYS.forEach(getSetting);
+
+  const database = notionRequest('get', '/databases/' + getSetting('NOTION_DATABASE_ID'));
+  const missing = REQUIRED_COLUMNS.filter((name) => !database.properties[name]);
+  if (missing.length > 0) {
+    throw new Error('노션 데이터베이스에 없는 속성: ' + missing.join(', '));
+  }
+
+  const properties = PropertiesService.getScriptProperties();
+  if (!properties.getProperty('SHORTCUT_SECRET')) {
+    properties.setProperty('SHORTCUT_SECRET', Utilities.getUuid());
+  }
+
+  ScriptApp.getProjectTriggers()
+    .filter((trigger) => trigger.getHandlerFunction() === 'processPending')
+    .forEach((trigger) => ScriptApp.deleteTrigger(trigger));
+  ScriptApp.newTrigger('processPending').timeBased().everyMinutes(TRIGGER_MINUTES).create();
+
+  console.log('설정 완료. ' + TRIGGER_MINUTES + '분마다 자동으로 실행됩니다.');
+}
+
+/** Time trigger: fill every row that has an ISBN and an empty 처리상태. */
+function processPending() {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(1000)) return; // the previous run is still working
+
+  try {
+    const finished = new Set();
+    const failures = [];
+    findPendingRows().forEach((row) => {
+      try {
+        processRow(row, finished);
+      } catch (error) {
+        failures.push(error.message); // row stays pending; keep going with the others
+      }
+      Utilities.sleep(PAUSE_BETWEEN_BOOKS_MS);
+    });
+    // Failing the run makes Google email the owner about it.
+    if (failures.length > 0) throw new Error(failures.length + '권 처리 실패: ' + failures[0]);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/** Web app endpoint for the iPhone shortcut. Replies with a plain message. */
+function doPost(e) {
+  return ContentService.createTextOutput(handleScan(e)).setMimeType(ContentService.MimeType.TEXT);
+}
+
+// ------------------------------------------------------------------- use cases
+
+function processRow(row, finished) {
+  const parsed = normalizeIsbn(readText(row.properties['ISBN']));
+  if (!parsed.ok) {
+    updateRow(row.id, statusProperties(STATUS.ERROR, parsed.reason));
+    return;
+  }
+
+  if (finished.has(parsed.isbn) || findFinishedRow(parsed.isbn, row.id)) {
+    updateRow(row.id, statusProperties(STATUS.DUPLICATE, '이미 책장에 있는 책입니다.'));
+    return;
+  }
+
+  // Temporary failures throw here, so the row stays pending and is retried later.
+  const book = fetchBook(parsed.isbn);
+  if (!book) {
+    updateRow(row.id, statusProperties(STATUS.ERROR, 'YES24에서 찾을 수 없는 ISBN입니다.'));
+    return;
+  }
+
+  updateRow(row.id, bookProperties(book));
+  finished.add(parsed.isbn);
+}
+
+function handleScan(e) {
+  const request = parseRequest(e);
+  const secret = PropertiesService.getScriptProperties().getProperty('SHORTCUT_SECRET');
+  if (!secret || !request || request.secret !== secret) return '❌ 비밀번호가 맞지 않습니다.';
+
+  const parsed = normalizeIsbn(request.isbn);
+  if (!parsed.ok) return '❌ ' + parsed.reason;
+
+  try {
+    const existing = findFinishedRow(parsed.isbn);
+    if (existing) return '📚 이미 있는 책입니다: ' + readText(existing.properties['제목']);
+    return addScannedBook(parsed.isbn);
+  } catch (error) {
+    console.error(error);
+    return '❌ 노션에 저장하지 못했습니다. 잠시 후 다시 스캔해 주세요.';
+  }
+}
+
+function addScannedBook(isbn) {
+  let book;
+  try {
+    book = fetchBook(isbn);
+  } catch (error) {
+    // Keep the ISBN: the row has no status, so the time trigger fills it later.
+    console.error(error);
+    createRow({ ISBN: richText(isbn) });
+    return '⏳ ISBN만 저장했습니다. 도서 정보는 잠시 후 자동으로 채워집니다.';
+  }
+
+  if (!book) {
+    const reason = 'YES24에서 찾을 수 없는 ISBN입니다.';
+    createRow(Object.assign({ ISBN: richText(isbn) }, statusProperties(STATUS.ERROR, reason)));
+    return '❌ ' + reason + ' (' + isbn + ')';
+  }
+
+  createRow(bookProperties(book));
+  return '✅ ' + book.title;
+}
+
+function parseRequest(e) {
+  try {
+    return JSON.parse(e.postData.contents);
+  } catch (error) {
+    console.warn('요청 형식 오류: ' + error.message);
+    return null;
+  }
+}
+
+// ------------------------------------------------------------------------ ISBN
+
+/** Accepts ISBN-10 or ISBN-13, with or without hyphens. Returns ISBN-13. */
+function normalizeIsbn(raw) {
+  const value = String(raw === null || raw === undefined ? '' : raw)
+    .replace(/[^0-9Xx]/g, '').toUpperCase();
+
+  if (/^\d{9}[\dX]$/.test(value)) {
+    if (!isValidIsbn10(value)) return { ok: false, reason: 'ISBN 숫자가 잘못되었습니다 (검증 실패).' };
+    const body = '978' + value.slice(0, 9);
+    return { ok: true, isbn: body + isbn13CheckDigit(body) };
+  }
+  if (!/^\d{13}$/.test(value)) {
+    return { ok: false, reason: 'ISBN은 10자리 또는 13자리여야 합니다 (현재 ' + value.length + '자리).' };
+  }
+  if (!/^97[89]/.test(value)) {
+    return { ok: false, reason: '책 바코드가 아닙니다. 978 또는 979로 시작하는 바코드를 스캔하세요.' };
+  }
+  if (isbn13CheckDigit(value.slice(0, 12)) !== value[12]) {
+    return { ok: false, reason: 'ISBN 숫자가 잘못되었습니다 (검증 실패).' };
+  }
+  return { ok: true, isbn: value };
+}
+
+function isbn13CheckDigit(first12) {
+  const sum = first12.split('').reduce((total, digit, i) => total + Number(digit) * (i % 2 ? 3 : 1), 0);
+  return String((10 - (sum % 10)) % 10);
+}
+
+function isValidIsbn10(value) {
+  const sum = value.split('').reduce(
+    (total, char, i) => total + (char === 'X' ? 10 : Number(char)) * (10 - i), 0);
+  return sum % 11 === 0;
+}
+
+// ----------------------------------------------------------------------- YES24
+
+/** Returns book data, or null when YES24 does not know the ISBN. */
+function fetchBook(isbn) {
+  const data = yes24Request('/itemDetail', isbn, '&detail=Y');
+  const item = data && data.items && data.items[0];
+  if (!item || !item.title) return null;
+
+  const detail = item.contentDetail || {};
+  return {
+    isbn: isbn,
+    title: cleanText(item.title) + (item.subTitle ? ' - ' + cleanText(item.subTitle) : ''),
+    author: cleanText(item.author),
+    publisher: cleanText(item.publisher),
+    publishDate: normalizeDate(item.publishDate),
+    category: cleanText(item.goodsSortNm),
+    pages: item.pages > 0 ? item.pages : null,
+    link: normalizeUrl(item.link),
+    cover: largeCoverUrl(normalizeUrl(item.cover)),
+    description: cleanText(detail.bookIntroduction || detail.bookSummary),
+    toc: cleanText(detail.tableOfContents) || fetchToc(isbn),
+  };
+}
+
+function fetchToc(isbn) {
+  const data = yes24Request('/content', isbn, '');
+  return cleanText(data && data.data && data.data.contents);
+}
+
+function yes24Request(path, isbn, extraQuery) {
+  const url = YES24_BASE_URL + path + '?searchType=ISBN13&query=' + encodeURIComponent(isbn) + extraQuery;
+  const response = fetchWithRetry(url, {
+    method: 'get',
+    headers: { 'X-Api-Key': getSetting('YES24_API_KEY') },
+    muteHttpExceptions: true,
+  });
+
+  if (response.getResponseCode() === 404) return null;
+  const body = parseResponse(response, 'YES24');
+  if (!body.success) throw new Error('YES24 오류: ' + body.errorCode);
+  return body.data;
+}
+
+function cleanText(value) {
+  if (!value) return '';
+  return String(value)
+    .replace(/<br\s*\/?>|<\/p>|<\/div>|<\/li>/gi, '\n')
+    .replace(/<\/?[a-z][^>]*>/gi, '')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#0?39;/g, "'")
+    .replace(/&amp;/g, '&')
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line !== '')
+    .join('\n');
+}
+
+function normalizeDate(value) {
+  const match = String(value || '').match(/^(\d{4})[-./]?(\d{2})[-./]?(\d{2})/);
+  return match ? match[1] + '-' + match[2] + '-' + match[3] : null;
+}
+
+function normalizeUrl(value) {
+  if (!value) return null;
+  return String(value).replace(/&amp;/g, '&').replace(/^\/\//, 'https://').replace(/^http:\/\//, 'https://');
+}
+
+/** YES24 returns a 400px cover (.../L); the same address with XL is 1200px. */
+function largeCoverUrl(url) {
+  return url && url.replace(/(image\.yes24\.com\/goods\/\d+)\/[A-Z]+$/i, '$1/XL');
+}
+
+// ---------------------------------------------------------------------- Notion
+
+function findPendingRows() {
+  return queryDatabase({
+    filter: {
+      and: [
+        { property: 'ISBN', rich_text: { is_not_empty: true } },
+        { property: '처리상태', select: { is_empty: true } },
+      ],
+    },
+    sorts: [{ timestamp: 'created_time', direction: 'ascending' }],
+    page_size: MAX_ROWS_PER_RUN,
+  });
+}
+
+function findFinishedRow(isbn, excludedId) {
+  const rows = queryDatabase({
+    filter: {
+      and: [
+        { property: 'ISBN', rich_text: { equals: isbn } },
+        { property: '처리상태', select: { equals: STATUS.DONE } },
+      ],
+    },
+    page_size: 2,
+  });
+  return rows.find((row) => row.id !== excludedId) || null;
+}
+
+function queryDatabase(query) {
+  return notionRequest('post', '/databases/' + getSetting('NOTION_DATABASE_ID') + '/query', query).results;
+}
+
+function updateRow(pageId, properties) {
+  notionRequest('patch', '/pages/' + pageId, { properties: properties });
+}
+
+function createRow(properties) {
+  notionRequest('post', '/pages', {
+    parent: { database_id: getSetting('NOTION_DATABASE_ID') },
+    properties: properties,
+  });
+}
+
+function bookProperties(book) {
+  return Object.assign({
+    '제목': { title: textSegments(book.title) },
+    'ISBN': richText(book.isbn),
+    '저자': richText(book.author),
+    '출판사': richText(book.publisher),
+    '발행일': { date: book.publishDate ? { start: book.publishDate } : null },
+    '분류': richText(book.category),
+    '쪽수': { number: book.pages },
+    '링크': { url: book.link },
+    '책표지 URL': { files: coverFiles(book) },
+    '내용': richText(book.description),
+    '목차': richText(book.toc),
+  }, statusProperties(STATUS.DONE, ''));
+}
+
+/** A missing cover must not block the book, so a failed upload falls back to a link. */
+function coverFiles(book) {
+  if (!book.cover) return [];
+  try {
+    return [uploadCover(book)];
+  } catch (error) {
+    console.warn('표지 업로드 실패 (' + book.isbn + '): ' + error.message);
+    return [{ name: '책표지', type: 'external', external: { url: book.cover } }];
+  }
+}
+
+function uploadCover(book) {
+  const image = fetchWithRetry(book.cover, { method: 'get', muteHttpExceptions: true });
+  if (image.getResponseCode() !== 200) throw new Error('HTTP ' + image.getResponseCode());
+
+  const blob = image.getBlob();
+  const extension = IMAGE_EXTENSIONS[blob.getContentType()];
+  if (!extension) throw new Error('이미지가 아닙니다: ' + blob.getContentType());
+
+  const filename = book.isbn + '.' + extension;
+  const upload = notionRequest('post', '/file_uploads', {
+    filename: filename, content_type: blob.getContentType(),
+  });
+  // A Blob in the payload makes Apps Script send multipart/form-data, as Notion requires here.
+  const sent = fetchWithRetry(NOTION_BASE_URL + '/file_uploads/' + upload.id + '/send', {
+    method: 'post',
+    headers: notionHeaders(),
+    payload: { file: blob.setName(filename) },
+    muteHttpExceptions: true,
+  });
+  parseResponse(sent, '노션 파일');
+  return { name: filename, type: 'file_upload', file_upload: { id: upload.id } };
+}
+
+function statusProperties(status, memo) {
+  return { '처리상태': { select: { name: status } }, '처리메모': richText(memo) };
+}
+
+function richText(value) {
+  return { rich_text: textSegments(value) };
+}
+
+/** Notion rejects text over 2,000 characters, so long text is split up. */
+function textSegments(value) {
+  const chars = Array.from(value || ''); // keeps emoji intact
+  const segments = [];
+  let current = '';
+  chars.forEach((char) => {
+    if (current.length + char.length > NOTION_TEXT_LIMIT) {
+      segments.push(current);
+      current = '';
+    }
+    current += char;
+  });
+  if (current) segments.push(current);
+  return segments.slice(0, NOTION_MAX_SEGMENTS).map((content) => ({ text: { content: content } }));
+}
+
+function readText(property) {
+  const parts = (property && (property.rich_text || property.title)) || [];
+  return parts.map((part) => part.plain_text).join('');
+}
+
+function notionRequest(method, path, payload) {
+  const options = {
+    method: method,
+    headers: notionHeaders(),
+    contentType: 'application/json',
+    muteHttpExceptions: true,
+  };
+  const request = payload ? Object.assign({ payload: JSON.stringify(payload) }, options) : options;
+  return parseResponse(fetchWithRetry(NOTION_BASE_URL + path, request), '노션');
+}
+
+function notionHeaders() {
+  return {
+    Authorization: 'Bearer ' + getSetting('NOTION_API_KEY'),
+    'Notion-Version': NOTION_VERSION,
+  };
+}
+
+// ---------------------------------------------------------------------- shared
+
+function getSetting(key) {
+  const value = PropertiesService.getScriptProperties().getProperty(key);
+  if (!value) throw new Error('스크립트 속성이 비어 있습니다: ' + key);
+  return value.trim();
+}
+
+/** Retries only "slow down" replies (429), where the request was not carried out. */
+function fetchWithRetry(url, options) {
+  for (let attempt = 1; ; attempt++) {
+    const response = UrlFetchApp.fetch(url, options);
+    if (response.getResponseCode() !== 429 || attempt === MAX_ATTEMPTS) return response;
+    const headers = response.getHeaders();
+    const seconds = Number(headers['Retry-After'] || headers['retry-after']) || attempt;
+    Utilities.sleep(Math.min(seconds, MAX_RETRY_WAIT_SECONDS) * 1000);
+  }
+}
+
+function parseResponse(response, serviceName) {
+  const code = response.getResponseCode();
+  const text = response.getContentText();
+  if (code < 200 || code >= 300) {
+    throw new Error(serviceName + ' 오류 (HTTP ' + code + '): ' + text.slice(0, 300));
+  }
+  return JSON.parse(text);
+}
