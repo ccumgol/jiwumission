@@ -334,6 +334,28 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
 
 ### 현재 진행 중
 ```
+- [완료 2026-12-28 / Agent-C] SEO 재감사 1~3번 수정 — 빌드 검증까지. **아직 미커밋**
+  조치: `layouts/partials/basic-seo.html` 한 곳(+21줄)과 `content/{bible,class,digest,contact}/_index.md` 4줄.
+        ① description 의 사이트 기본값을 마지막 수단으로 내리고 `.Summary` 를 되살림
+        ② QT 730건은 `passage`+날짜로 전용 문구 생성 (본문 첫 줄이 성경 링크라 Summary 품질이 낮다)
+        ③ `.Kind` 가 term·taxonomy 인 페이지에 제목·설명 생성 (site.Title 은 " | " 로 쪼개 앞부분만 사용)
+        ④ 허브 4곳 플레이스홀더를 섹션 실제 내용으로 교체
+  검증(사이트맵 색인 대상 2,226개 기준): 중복 설명 1,432→38 · 중복 제목 442→11 · 플레이스홀더 31→0 ·
+        고유 설명 793→2,202. 빌드 4,929페이지 성공(새 경고 없음), 내부링크 1,100개 중 깨짐 0.
+        og:description·twitter:description 도 같은 변수라 함께 고쳐졌다.
+  남은 11건: 홈 · /tags/ /categories/ /authors/ /pages/ /sections/ 같은 빈 시스템 목록 ·
+        `/digest/presentation/테스트/` · `/digest/daily-it-news/2026/2026-08-20-sns/` · `/bible/daily-bible/`.
+        성격이 다른 별건(색인 제외 또는 원고 정리)이라 손대지 않았다.
+  다음 단계: 사용자 확인 후 커밋·푸시. 1,412페이지의 스니펫이 한꺼번에 바뀌는 변경이다.
+
+- [완료 2026-12-28 / Agent-C] 사이트 SEO·AEO·GEO 재감사 (사용자 요청, 미커밋)
+  결과: `docs/감사보고서_20260904.md` 끝에 「2026-12-28 재감사」 절로 기록.
+  핵심: description 중복 1,412건의 단일 원인이 `layouts/partials/basic-seo.html:20-27` 의
+        `else if site.Params.metadata.description` — 항상 참이라 `.Summary` 가 죽는다. 1줄로 고쳐진다.
+        태그·카테고리 442개 제목이 전부 홈 제목. 플레이스홀더 31건.
+  GEO: 9월의 robots/llms 모순은 해소됐다 — UA 실측으로 GPTBot 403, 검색·인용봇 200 확인.
+  다음 단계: 사용자가 고칠 범위를 정하면 1~3번(템플릿 3곳)부터. 코드는 아직 건드리지 않았다.
+
 - [완료 2026-12-27 / Agent-C] 노션 책장 글의 만료되는 첨부 링크 2곳 교체 (사용자 요청, 커밋 bc5e75f)
   조치: Code.gs·내레이션 대본을 static/files/notion-bookshelf/ 에 두고 본문 링크를 그 주소로 바꿨다.
   검증: Actions 성공 · 라이브에서 유튜브 임베드 1, 두 파일 200(원본과 동일), 서명 주소 0.
