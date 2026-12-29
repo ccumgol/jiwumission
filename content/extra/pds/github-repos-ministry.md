@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — ⛪ 기독교 사역 및 비영리"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "교회 관리, 예배·찬양 송출, 성경 도구, 후원·자원봉사 등 비영리 행정 분야의 오픈소스 리포지터리 125개 목록입니다."
-description: "교회 관리, 예배·찬양 송출, 성경 도구, 후원·자원봉사 등 비영리 행정 분야의 오픈소스 리포지터리 125개 목록입니다."
+summary: "교회 관리, 예배·찬양 송출, 성경 도구, 후원·자원봉사 등 비영리 행정 분야의 오픈소스 리포지터리 126개 목록입니다."
+description: "교회 관리, 예배·찬양 송출, 성경 도구, 후원·자원봉사 등 비영리 행정 분야의 오픈소스 리포지터리 126개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,7 +12,7 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-교회 관리, 예배·찬양 송출, 성경 도구, 후원·자원봉사 등 비영리 행정. 현재 **125개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+교회 관리, 예배·찬양 송출, 성경 도구, 후원·자원봉사 등 비영리 행정. 현재 **126개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### ⛪ 기독교 사역 및 비영리 (Ministry & Non-Profit)
 
@@ -83,6 +83,7 @@ comments: false
 - [GoTo.Bible](https://github.com/pmachapman/GoTo.Bible) - 성경 번역본 두 가지를 한 절씩 나란히 보여 주는 무료 웹·윈도우 프로그램, 한국어 지원(별 15개, C#, LGPL-2.1)
 - [Harvous](https://github.com/harvouscom/harvous) - 공간·주제 묶음·노트 3단계로 정리하고 성경 구절 자동 인식과 자동 태그를 지원하는 성경 공부 노트 앱, 폰·PC에 앱처럼 설치(별 22개, TypeScript, O'Saasy License)
 - [Helfertool](https://github.com/helfertool/helfertool) - 행사 자원봉사자와 스태프의 모집·교대 편성·명단 관리를 한곳에서 처리하는 장고 기반 웹 도구
+- [Hi.Events](https://github.com/HiEventsDev/Hi.Events) - 행사 안내 페이지, 참가 신청, QR 출석 확인을 한곳에서 하는 행사 관리 프로그램. 한국어 지원(별 4,249개, PHP, AGPL-3.0에 추가 조건)
 - [Holy Bible XML Format](https://github.com/Beblia/Holy-Bible-XML-Format) - 200개 이상 언어·1,000개 이상 역본의 성경 본문을 통일된 XML 포맷으로 공개한 무료 성경 데이터 저장소(다국어 사역 자료 제작에 유용)
 - [Houdini](https://github.com/houdiniproject/houdini) - 후원 폼부터 캠페인 크라우드펀딩·후원자 이력 관리까지 처리하는 비영리·NGO용 오픈소스 모금 인프라
 - [Human Essentials](https://github.com/rubyforgood/human-essentials) - 생필품을 모아 나누는 비영리 물품 은행을 위한 재고·배분 관리 웹 앱. 기부 입고, 창고별 재고, 협력 기관 배분, 보고서를 한곳에서 관리 (교회 푸드뱅크·나눔 사역에 유용)
