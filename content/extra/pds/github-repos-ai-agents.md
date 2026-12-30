@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — 🤖 인공지능 및 에이전트"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구 분야의 오픈소스 리포지터리 191개 목록입니다."
-description: "코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구 분야의 오픈소스 리포지터리 191개 목록입니다."
+summary: "코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구 분야의 오픈소스 리포지터리 192개 목록입니다."
+description: "코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구 분야의 오픈소스 리포지터리 192개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,14 +12,14 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구. 현재 **191개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+코딩 에이전트, 에이전트 스킬·플러그인, LLM 런타임과 모델, AI 응용 도구. 현재 **192개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### 🤖 인공지능 및 에이전트 (AI & Agents)
 
 - [AG-UI](https://github.com/ag-ui-protocol/ag-ui) - AI 에이전트와 앱 화면을 하나의 이벤트 흐름으로 잇는 공개 규약. 어떤 프레임워크로 만든 에이전트든 웹·모바일·슬랙 앱에 같은 방식으로 연결(별 18,928개, TypeScript, MIT)
 - [Agent Skills](https://github.com/addyosmani/agent-skills) - 코딩 에이전트용 프로덕션급 엔지니어링 스킬 모음
 - [Agent Skills (표준 명세)](https://github.com/agentskills/agentskills) - AI 에이전트에게 능력을 가르치는 개방형 SKILL.md 표준의 명세와 문서(Anthropic 개발, Apache 2.0)
-- [Agent WeChat](https://github.com/thisnick/agent-wechat) - 위챗을 공식 앱 없이 컴퓨터와 AI 비서에서 쓰게 해 주는 비공식 프로그램. 위챗이 계정을 제한할 수 있음(별 5,098개, Rust, MIT)
+- [Agent WeChat](https://github.com/thisnick/agent-wechat) - (2026-12-30 개발 중단, 내려받기 막힘) 위챗을 공식 앱 없이 컴퓨터와 AI 비서에서 쓰게 해 주는 비공식 프로그램. 위챗이 계정을 제한할 수 있음(별 5,098개, Rust, MIT)
 - [agent-browser](https://github.com/vercel-labs/agent-browser) - AI 에이전트를 위한 브라우저 자동화 CLI. 스냅샷·셀렉터 기반으로 에이전트가 웹을 조작하게 해 준다(별 48,456개, 트렌딩 일간 +916, Rust, Apache-2.0)
 - [agent-desktop](https://github.com/vercel-labs/agent-desktop) - 운영체제 접근성 트리를 읽어 AI 에이전트가 맥·윈도·리눅스 데스크톱 앱의 버튼과 입력창을 직접 조작하게 하는 버셀 랩스의 CLI(별 9,521개, Rust, Apache-2.0)
 - [agent-native](https://github.com/BuilderIO/agent-native) - AI 에이전트가 직접 조작할 수 있는 앱을 만드는 리액트·타입스크립트 프레임워크(별 5,891개, 깃허브 트렌딩 일간 상위권)
@@ -115,6 +115,7 @@ comments: false
 - [lossless-memory](https://github.com/aru-labs/lossless-memory) - 개인용 AI의 장기 기억을 요약 없이 원문 그대로 보관하고 모든 항목에 타임스탬프를 붙이는 도구(별 102개, Python, MIT)
 - [Machine Learning Systems](https://github.com/harvard-edge/cs249r_book) - 하버드 CS249r 강의에서 출발한, 데이터 파이프라인·학습 인프라·배포·온디바이스·MLOps까지 다루는 오픈소스 ML 시스템 교재
 - [magnitude](https://github.com/magnitudedev/magnitude) - 내 컴퓨터 사양에 맞는 최적의 로컬 AI 모델을 자동으로 골라 띄우고 Claude Code·Codex·Cline 등 기존 코딩 에이전트에 그대로 연결해주는 오픈소스 추론 서버(3,718 star, Apache-2.0, TypeScript)
+- [MinerU](https://github.com/opendatalab/MinerU) - PDF, 스캔 문서, 오피스 파일을 AI가 읽기 쉬운 글과 표로 바꿔 주는 문서 변환 도구. 웹 체험판 제공(별 89,682개, Python, Apache-2.0에 추가 조건)
 - [mini-AGI](https://github.com/volotat/mini-AGI) - 8GB VRAM 노트북 한 대에서 배치 크기 1의 연속 스트림으로 밑바닥부터 학습시키는 지속학습 모델 실험(별 303개, MIT, Python)
 - [MiniMind](https://github.com/jingyaogong/minimind) - 매개변수 6400만 개짜리 작은 언어 모델을 처음부터 직접 학습시켜 보는 교육용 프로젝트, 데이터 준비부터 미세 조정까지 코드를 직접 짜 놓아 LLM 원리를 단계별로 배움(별 69,429개, Python, Apache-2.0)
 - [Ml-intern](https://github.com/huggingface/ml-intern) - 논문 검색부터 모델 학습, 평가, 배포까지 전 과정을 수행하는 자율 머신러닝 엔지니어 에이전트

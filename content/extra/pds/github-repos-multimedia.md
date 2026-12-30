@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — 🎬 멀티미디어 및 창작"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "영상·오디오·이미지 제작과 편집, 창작용 도구 분야의 오픈소스 리포지터리 58개 목록입니다."
-description: "영상·오디오·이미지 제작과 편집, 창작용 도구 분야의 오픈소스 리포지터리 58개 목록입니다."
+summary: "영상·오디오·이미지 제작과 편집, 창작용 도구 분야의 오픈소스 리포지터리 59개 목록입니다."
+description: "영상·오디오·이미지 제작과 편집, 창작용 도구 분야의 오픈소스 리포지터리 59개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,7 +12,7 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-영상·오디오·이미지 제작과 편집, 창작용 도구. 현재 **58개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+영상·오디오·이미지 제작과 편집, 창작용 도구. 현재 **59개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### 🎬 멀티미디어 및 창작 (Multimedia & Creation)
 
@@ -27,6 +27,7 @@ comments: false
 - [cinetic](https://github.com/Leonxlnx/cinetic) - AI 코딩 에이전트가 연출하는 코드 기반 출시 영상·모션 그래픽 제작 도구(별 3,972개, TypeScript, MIT)
 - [ComfyUI](https://github.com/Comfy-Org/ComfyUI) - 노드를 선으로 이어 이미지·영상 생성 모델의 작업 흐름을 조립하는 GUI이자 백엔드(별 139,599개, Python, GPL-3.0)
 - [Compositor](https://github.com/robbietilton/Compositor) - 피사체 선택·배경 제거·콘텐츠 인식 채우기를 지원하는 맥용 무료 포토샵 대안(별 1만 6,900개, MIT, Swift)
+- [Concat](https://github.com/jub0t/Concat) - 캡컷을 대신할 수 있는 무료 동영상 편집기. 자동 자막, 글로 영상 자르기, 배경 지우기, 한국어 지원(별 30,798개, Rust, AGPL-3.0)
 - [Disc Image Studio](https://github.com/JiaFeiMiao-K-Cat/DiscImageStudio) - 그림을 CD·DVD·블루레이 기록면에 맨눈으로 보이게 새겨 주는 굽기용 데이터 생성 도구(별 약 7,200개, C#, GPL-3.0)
 - [Doory](https://github.com/shaongitbd/doory) - 브라우저에서 포스터·카드뉴스·SNS 이미지를 만드는 오픈소스 캔바(Canva) 대안. 자체 호스팅으로 구독료 없이 운영할 수 있다(별 773개, TypeScript)
 - [ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) - 코딩 에이전트용 로컬 영상 편집 FFmpeg 도구 42개와 MCP 서버(별 1.2만, Python, MIT)
