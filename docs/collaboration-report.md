@@ -290,6 +290,8 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
 
 | 날짜 | 갱신자 | 내용 |
 |---|---|---|
+| 2026-12-30 | Agent-C | Class 메뉴에 'Muse AI' 신설 — `content/class/Muse/` 의 「Muse 초보자 안내」 12편을 `/class/muse/` 로 발행 |
+| 2026-12-30 | Agent-C | 메타 설명·제목 중복 해소 커밋·배포 (9caf11a) — 중복 설명 1,432→38, 중복 제목 442→11 |
 | 2026-12-27 | Agent-C | 잎새 63호 — 쌓인 원고 46건 커밋·배포 (새 글 13건 + 강의 개정 13건) |
 | 2026-12-17 | Agent-C | JSON-LD 구조화 데이터 추가 (Organization·Article·Course·BreadcrumbList) — 감사보고서 H-1 해소 |
 | 2026-12-17 | Agent-C | www → apex 301 (Cloudflare Single Redirect) — 감사보고서 C-2 해소 |
@@ -334,7 +336,22 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
 
 ### 현재 진행 중
 ```
-- [완료 2026-12-28 / Agent-C] SEO 재감사 1~3번 수정 — 빌드 검증까지. **아직 미커밋**
+- [완료 2026-12-30 / Agent-C] Class 메뉴에 'Muse AI' 신설 + content/class/Muse 연결 (사용자 요청)
+  계획: ① `content/class/Muse/_index.md` 를 만들어 섹션 제목을 "Muse AI" 로 둔다
+        ② `config/_default/menus.toml` 의 Class 하위에 `/class/muse/` 항목을 넣는다 (Google AI 다음, weight 4)
+        ③ 빌드해서 URL 이 소문자 `/class/muse/` 인지, 원고 12편이 목록에 뜨는지 실측
+  상황: 사용자가 방금 `content/class/Muse/` 에 「Muse 초보자 안내」 12편 + images 를 넣었다 (전부 untracked).
+        프론트매터는 노션 동기화본이라 description·image 가 이미 다 있다. 원고는 건드리지 않는다.
+  주의: `content/class/ai-study-guide/Muse, 처음 쓰는 사람을 위한 안내서.md` 가 따로 있다.
+        옮기면 기존 URL 이 끊기므로 임의로 옮기지 않고 사용자에게 묻는다.
+  검증: 빌드 4,973페이지 성공(+27, 새 경고 없음) · `/class/muse/` 생성 · 사이트맵 13건 등재 ·
+        12편 전부 1쪽에 표시 · 드롭다운에 "Muse AI" 노출 · og:image·canonical·description 정상.
+  남은 판단: ① 장 순서가 섞인다(부록→08→09→10→04…). 날짜가 12편 모두 같아서다.
+        Claude·Gemini 섹션도 같은 동작이라 신규 문제는 아니다. 고치려면 목록 레이아웃을 손봐야 한다.
+        ② `content/class/ai-study-guide/Muse, 처음 쓰는 사람을 위한 안내서.md` 를 옮길지.
+        옮기면 301 이 필요하다. 둘 다 사용자 판단 대기.
+
+- [완료 2026-12-28 / Agent-C] SEO 재감사 1~3번 수정 (커밋 9caf11a, 2026-12-30 푸시·배포 success)
   조치: `layouts/partials/basic-seo.html` 한 곳(+21줄)과 `content/{bible,class,digest,contact}/_index.md` 4줄.
         ① description 의 사이트 기본값을 마지막 수단으로 내리고 `.Summary` 를 되살림
         ② QT 730건은 `passage`+날짜로 전용 문구 생성 (본문 첫 줄이 성경 링크라 Summary 품질이 낮다)
@@ -346,7 +363,7 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
   남은 11건: 홈 · /tags/ /categories/ /authors/ /pages/ /sections/ 같은 빈 시스템 목록 ·
         `/digest/presentation/테스트/` · `/digest/daily-it-news/2026/2026-08-20-sns/` · `/bible/daily-bible/`.
         성격이 다른 별건(색인 제외 또는 원고 정리)이라 손대지 않았다.
-  다음 단계: 사용자 확인 후 커밋·푸시. 1,412페이지의 스니펫이 한꺼번에 바뀌는 변경이다.
+  완료: 사용자 승인 후 푸시. 재빌드 4,946페이지 성공, Actions success.
 
 - [완료 2026-12-28 / Agent-C] 사이트 SEO·AEO·GEO 재감사 (사용자 요청, 미커밋)
   결과: `docs/감사보고서_20260904.md` 끝에 「2026-12-28 재감사」 절로 기록.
