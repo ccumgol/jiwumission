@@ -290,6 +290,7 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
 
 | 날짜 | 갱신자 | 내용 |
 |---|---|---|
+| 2026-12-30 | Agent-C | 강좌 섹션 목록 정렬 — 업데이트 최신순 + 매뉴얼 장 순서로 분리 (`layouts/blog/list.html` 신설). `layouts/digest/list.html`·`[sorting.sections]` 가 죽은 코드임을 확인 |
 | 2026-12-30 | Agent-C | Class 메뉴에 'Muse AI' 신설 — `content/class/Muse/` 의 「Muse 초보자 안내」 12편을 `/class/muse/` 로 발행 |
 | 2026-12-30 | Agent-C | 메타 설명·제목 중복 해소 커밋·배포 (9caf11a) — 중복 설명 1,432→38, 중복 제목 442→11 |
 | 2026-12-27 | Agent-C | 잎새 63호 — 쌓인 원고 46건 커밋·배포 (새 글 13건 + 강의 개정 13건) |
@@ -336,6 +337,27 @@ pnpm run build        # 프로덕션 빌드 → public/  (배포와 같은 명�
 
 ### 현재 진행 중
 ```
+- [완료 2026-12-30 / Agent-C] 강좌 섹션 목록 정렬 — 매뉴얼은 장 순서, 업데이트는 최신순 (사용자 요청)
+  배경: Claude·Google AI·Muse 는 순차 매뉴얼을 한 번에 올린 뒤 매주 변경점을 덧붙인다.
+        매뉴얼 각 장의 `date` 가 전부 같아 날짜순으로는 장 순서가 뒤섞이고,
+        제목순으로 하면 최신 업데이트가 뒤로 밀린다.
+  발견: `layouts/digest/list.html` 과 `params.toml` 의 `[sorting.sections]` 는 **죽은 코드**다.
+        프론트매터 `type: "blog"` 가 섹션 이름 조회를 이겨 테마 `blog/list.html` 이 그려진다.
+        `/digest/daily-it-news/` 도 마찬가지 — 빌드본의 CSS 클래스(lg:col-8)로 확인했다.
+  계획: ① `config/_default/params.toml` 에 `[course_manual]` — 섹션 URL → 매뉴얼 제목 정규식
+        ② `layouts/blog/list.html` 신설(테마 override). 정규식에 걸리는 글은 제목순,
+           나머지는 날짜 역순. **업데이트를 먼저, 매뉴얼을 뒤에** 이어 붙인다 (사용자 선택).
+        ③ 정규식이 없는 섹션은 기존 동작 그대로 — type:blog 섹션 24개가 이 레이아웃을 쓴다
+  주의: 라이브 사이트의 공용 목록 레이아웃이다. 미설정 섹션의 출력이 바뀌지 않는지 꼭 대조한다.
+  검증: 빌드 4,990페이지 성공(페이지 수 변동 없음, 새 경고 없음).
+        목록 페이지 49개의 글 순서를 수정 전후로 전수 대조 → **바뀐 것은 딱 3개**
+        (/class/claude/ · /class/gemini/ · /class/muse/). 나머지 46개는 순서 동일.
+        화면 확인: Claude 는 변경점·신기능이 먼저 나오고 그 뒤 01장→02장→03장→04장.
+        Muse 는 00→01→…→10→부록 이 한 쪽에 그대로.
+  남은 문제: pagerSize=12 라 매뉴얼이 쪽을 넘어간다. Claude 05~11장은 2쪽,
+        Gemini ①~⑫ 는 2~3쪽에 있다. 업데이트가 매주 쌓이면 매뉴얼이 더 뒤로 밀린다.
+        강좌 섹션만 한 쪽에 다 보이게 할 수 있으나 `/class/*/page/2/` 가 사라진다 — 사용자 판단 대기.
+
 - [완료 2026-12-30 / Agent-C] Class 메뉴에 'Muse AI' 신설 + content/class/Muse 연결 (사용자 요청)
   계획: ① `content/class/Muse/_index.md` 를 만들어 섹션 제목을 "Muse AI" 로 둔다
         ② `config/_default/menus.toml` 의 Class 하위에 `/class/muse/` 항목을 넣는다 (Google AI 다음, weight 4)

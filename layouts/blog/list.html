@@ -1,0 +1,65 @@
+{{ define "main" }}
+  {{ partial "page-header" . }}
+
+
+  <section class="section">
+    <div class="container">
+      <div class="row gx-5">
+        <!-- blog posts -->
+        <div class="lg:col-8">
+          <div class="row">
+            {{/*
+              강좌 섹션은 성격이 다른 두 묶음이 한 목록에 섞인다.
+                ① 순차 매뉴얼 — 한 번에 올려서 각 장의 date 가 전부 같다.
+                   날짜순으로 정렬하면 장 순서가 뒤죽박죽이 된다.
+                ② 매주 덧붙는 변경점·업데이트 — 최신이 위로 와야 한다.
+              site.Params.course_manual 에 섹션별 매뉴얼 제목 정규식을 적어 두면
+              ②(최신순)를 앞에, ①(장 번호 = 제목 오름차순)을 뒤에 이어 붙인다.
+              정규식이 없는 섹션은 .RegularPages 를 그대로 써서 기존 동작과 같다.
+              type: "blog" 섹션 24개가 이 레이아웃을 공유하므로 기본 경로를 건드리지 않는다.
+            */}}
+            {{ $pages := .RegularPages }}
+            {{ $re := "" }}
+            {{ with site.Params.course_manual }}
+              {{ $re = index . $.RelPermalink | default "" }}
+            {{ end }}
+            {{ if $re }}
+              {{ $manual := slice }}
+              {{ $updates := slice }}
+              {{ range $pages }}
+                {{ if findRE $re .Title }}
+                  {{ $manual = $manual | append . }}
+                {{ else }}
+                  {{ $updates = $updates | append . }}
+                {{ end }}
+              {{ end }}
+              {{ if $manual }}
+                {{ if gt (len $manual) 1 }}
+                  {{ $manual = sort $manual "Title" }}
+                {{ end }}
+                {{ if gt (len $updates) 1 }}
+                  {{ $updates = sort $updates "Date" "desc" }}
+                {{ end }}
+                {{ $pages = $updates | append $manual }}
+              {{ end }}
+            {{ end }}
+
+            {{ $paginator:= .Paginate $pages }}
+            {{ range $paginator.Pages }}
+              <div class="md:col-6 mb-14">
+                {{ partial "components/blog-card" . }}
+              </div>
+            {{ end }}
+          </div>
+          {{ partial "components/pagination.html" . }}
+        </div>
+        <!-- sidebar -->
+        <div class="lg:col-4">
+          <!-- widget -->
+          {{ $widget:= site.Params.widgets.sidebar }}
+          {{ partialCached "widgets/widget-wrapper" ( dict "Widgets" $widget "Scope" . ) }}
+        </div>
+      </div>
+    </div>
+  </section>
+{{ end }}

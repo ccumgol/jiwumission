@@ -113,6 +113,23 @@ show_read_more = true
 title_font_size = "h5"
 summary_font_size = "text-base"
 
+# 강좌 섹션의 목록 정렬 — 매뉴얼은 장 순서, 그 밖의 글은 최신순.
+#
+# 왜 필요한가: Claude·Google AI·Muse 는 순차 매뉴얼을 한 번에 올린 뒤
+# 매주 변경점을 덧붙인다. 매뉴얼 각 장의 date 가 전부 같아서 날짜순으로는
+# 장 순서가 뒤섞이고, 제목순으로 하면 최신 업데이트가 뒤로 밀린다.
+#
+# 쓰는 법: 섹션 URL = 매뉴얼 제목이 맞아야 할 정규식(Go RE2).
+# 걸린 글은 제목 오름차순으로 묶여 목록 "뒤"에 붙고, 나머지는 최신순으로 앞에 온다.
+# 여기 없는 섹션은 기존 그대로(최신순) 동작한다. layouts/blog/list.html 이 읽는다.
+[course_manual]
+# "처음 만나는 Claude 01장" ~ "11장" 만. "처음 만나는 Claude — 12.26 변경점" 은 숫자가 아니라 제외된다
+"/class/claude/" = "^처음 만나는 Claude [0-9]"
+# "구글 AI, 일하는 방식으로 연결하기 ①~⑫". "구글 AI 시리즈 - 영상 이후 바뀐 내용" 은 제외된다
+"/class/gemini/" = "^구글 AI, 일하는 방식으로 연결하기 "
+# "Muse 초보자 안내 00 ~ 10장 · 부록"
+"/class/muse/" = "^Muse 초보자 안내 "
+
 [sorting.sections]
 "/blog/second-brain/" = "title"
 "/blog/singularity/" = "title"
