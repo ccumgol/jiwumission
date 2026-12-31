@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — 🛡️ 보안"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "보안 점검, 프라이버시 보호, 취약점 분석 도구 분야의 오픈소스 리포지터리 33개 목록입니다."
-description: "보안 점검, 프라이버시 보호, 취약점 분석 도구 분야의 오픈소스 리포지터리 33개 목록입니다."
+summary: "보안 점검, 프라이버시 보호, 취약점 분석 도구 분야의 오픈소스 리포지터리 34개 목록입니다."
+description: "보안 점검, 프라이버시 보호, 취약점 분석 도구 분야의 오픈소스 리포지터리 34개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,7 +12,7 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-보안 점검, 프라이버시 보호, 취약점 분석 도구. 현재 **33개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+보안 점검, 프라이버시 보호, 취약점 분석 도구. 현재 **34개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### 🛡️ 보안 (Security)
 
@@ -26,6 +26,7 @@ comments: false
 - [Ghidra](https://github.com/NationalSecurityAgency/ghidra) - 소스 코드 없이 컴파일된 프로그램을 뜯어보고 동작 방식을 알아내는 소프트웨어 리버스 엔지니어링 프레임워크. 미 국가안보국(NSA)이 2019년 공개해 보안 분석가와 악성코드 연구자들의 표준 도구로 자리 잡았다(별 7만 9,671개, Java, Apache-2.0)
 - [Helium](https://github.com/imputnet/helium) - 텔레메트리와 구글 연동을 걷어내고 광고·추적 차단을 기본으로 켠 "비공개·빠른·정직한" 크로미엄 기반 웹 브라우저(별 2만여 개, GPL-3.0, C++)
 - [Kairos](https://github.com/finic-ai/kairos) - 결제·송금 같은 금융 행동 이벤트를 실시간으로 받아 사기 여부와 위험도를 판단하는 오픈소스 리스크 의사결정 플랫폼(별 206개, TypeScript, Apache-2.0)
+- [KeePassXC](https://github.com/keepassxreboot/keepassxc) - 비밀번호를 암호로 잠근 파일 하나에 모아 내 컴퓨터에 보관하는 무료 비밀번호 관리 프로그램. 윈도우·맥·리눅스 지원(별 31,029개, C++, GPL 계열)
 - [mailflare-extension](https://github.com/Curetix/mailflare-extension) - 클라우드플레어 이메일 라우팅을 SimpleLogin·AnonAddy 같은 익명 메일 별칭 서비스처럼 쓰게 해 주는 브라우저 확장. 사이트마다 다른 주소를 만들고 스팸이 오면 그 별칭만 지운다(별 98개, TypeScript, MIT)
 - [microtun boot](https://github.com/microtun/microtun-boot) - ESP32·피코 2용 양자내성 서명(FN-DSA-512) 보안 부팅 로더, 러스트로 작성한 실험 단계 프로토타입(별 64개, Rust)
 - [Nightcrawler](https://github.com/garagehq/nightcrawler) - 스마트폰에서 완전 로컬로 구동되는 자율 침투 테스트 에이전트(2B 로컬 모델, 클라우드 불필요, MIT)
