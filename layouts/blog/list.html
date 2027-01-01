@@ -9,31 +9,41 @@
         <div class="lg:col-8">
           <div class="row">
             {{/*
-              강좌 섹션은 성격이 다른 두 묶음이 한 목록에 섞인다.
+              강좌 섹션은 성격이 다른 세 묶음이 한 목록에 섞인다.
                 ① 순차 매뉴얼 — 한 번에 올려서 각 장의 date 가 전부 같다.
                    날짜순으로 정렬하면 장 순서가 뒤죽박죽이 된다.
                 ② 매주 덧붙는 변경점·업데이트 — 최신이 위로 와야 한다.
-              site.Params.course_manual 에 섹션별 매뉴얼 제목 정규식을 적어 두면
-              ②(최신순)를 앞에, ①(장 번호 = 제목 오름차순)을 뒤에 이어 붙인다.
+                ③ 본 줄기가 아닌 참고 문서 — 맨 뒤로 보내야 한다.
+              섹션별 제목 정규식을 두 곳에 적어 둔다.
+                site.Params.course_manual → ①,  site.Params.course_tail → ③
+              목록은 ②(최신순) → ①(장 번호 = 제목 오름차순) → ③(날짜 오름차순) 순이다.
+              둘 다 걸리는 글은 ③ 이 이긴다.
               정규식이 없는 섹션은 .RegularPages 를 그대로 써서 기존 동작과 같다.
               type: "blog" 섹션 24개가 이 레이아웃을 공유하므로 기본 경로를 건드리지 않는다.
             */}}
             {{ $pages := .RegularPages }}
             {{ $re := "" }}
+            {{ $tailRe := "" }}
             {{ with site.Params.course_manual }}
               {{ $re = index . $.RelPermalink | default "" }}
             {{ end }}
-            {{ if $re }}
+            {{ with site.Params.course_tail }}
+              {{ $tailRe = index . $.RelPermalink | default "" }}
+            {{ end }}
+            {{ if or $re $tailRe }}
               {{ $manual := slice }}
               {{ $updates := slice }}
+              {{ $tail := slice }}
               {{ range $pages }}
-                {{ if findRE $re .Title }}
+                {{ if and $tailRe (findRE $tailRe .Title) }}
+                  {{ $tail = $tail | append . }}
+                {{ else if and $re (findRE $re .Title) }}
                   {{ $manual = $manual | append . }}
                 {{ else }}
                   {{ $updates = $updates | append . }}
                 {{ end }}
               {{ end }}
-              {{ if $manual }}
+              {{ if or $manual $tail }}
                 {{ if gt (len $manual) 1 }}
                   {{/*
                     제목을 그대로 sort 하면 안 된다. Hugo 의 문자열 비교는 로케일
@@ -62,7 +72,11 @@
                 {{ if gt (len $updates) 1 }}
                   {{ $updates = sort $updates "Date" "desc" }}
                 {{ end }}
-                {{ $pages = $updates | append $manual }}
+                {{ if gt (len $tail) 1 }}
+                  {{/* 꼬리는 쓰인 순서대로 — 오래된 것이 먼저다 */}}
+                  {{ $tail = sort $tail "Date" }}
+                {{ end }}
+                {{ $pages = $updates | append $manual | append $tail }}
               {{ end }}
             {{ end }}
 

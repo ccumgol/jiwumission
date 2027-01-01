@@ -130,6 +130,19 @@ summary_font_size = "text-base"
 # "Muse 초보자 안내 00 ~ 10장 · 부록"
 "/class/muse/" = "^Muse 초보자 안내 "
 
+# 목록 맨 뒤로 보낼 글 — 매뉴얼보다도 더 뒤에 선다.
+#
+# 쓰임새: 강좌의 본 줄기가 아닌 참고 문서. 날짜가 오래돼 최신순에서는 꼴찌로
+# 밀리지만, 그래도 "업데이트" 묶음 안에 섞여 있으면 자리를 차지한다.
+# 여기 걸린 글은 업데이트 → 매뉴얼 **다음**에, 날짜 오름차순으로 붙는다
+# (쓰인 순서 = 읽는 순서).
+# course_manual 과 둘 다 걸리면 꼬리가 이긴다. layouts/blog/list.html 이 읽는다.
+[course_tail]
+# MCP 문서 2건 — "Model Context Protocol (MCP) 쉽게 이해하기"(2025-04-25) →
+# "Claude Desktop MCP 서버 설치 및 사용 매뉴얼"(2025-04-26).
+# 실측: 제목에 "MCP" 가 든 글은 전 섹션을 통틀어 이 2건뿐이다
+"/class/claude/" = "MCP"
+
 [sorting.sections]
 "/blog/second-brain/" = "title"
 "/blog/singularity/" = "title"
