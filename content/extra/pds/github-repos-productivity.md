@@ -2,8 +2,8 @@
 title: "추천 GitHub 리포 — 📅 생산성 및 노트"
 date: 2026-09-16T21:00:00-04:00
 author: "Gihyun Park"
-summary: "노트·할 일·일정·가계부 등 개인 생산성 도구 분야의 오픈소스 리포지터리 80개 목록입니다."
-description: "노트·할 일·일정·가계부 등 개인 생산성 도구 분야의 오픈소스 리포지터리 80개 목록입니다."
+summary: "노트·할 일·일정·가계부 등 개인 생산성 도구 분야의 오픈소스 리포지터리 82개 목록입니다."
+description: "노트·할 일·일정·가계부 등 개인 생산성 도구 분야의 오픈소스 리포지터리 82개 목록입니다."
 categories: ["오픈소스", "자료실"]
 tags: ["GitHub", "오픈소스"]
 type: "post"
@@ -12,7 +12,7 @@ comments: false
 
 [← 추천 GitHub 리포 전체 목록](/extra/pds/github-repos/)
 
-노트·할 일·일정·가계부 등 개인 생산성 도구. 현재 **80개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
+노트·할 일·일정·가계부 등 개인 생산성 도구. 현재 **82개**이며, 매일 IT 뉴스 브리핑에서 새 프로젝트를 소개할 때마다 추가됩니다.
 
 ### 📅 생산성 및 노트 (Productivity & Notes)
 
@@ -26,6 +26,7 @@ comments: false
 - [BeeCount](https://github.com/TNT-Likely/BeeCount) - iOS·안드로이드·웹에서 돌아가는 로컬 우선 가계부 앱으로 iCloud·WebDAV·S3 동기화와 영수증 AI 자동 입력을 지원(별 2,567개, Flutter)
 - [Bento](https://github.com/nyblnet/bento) - 뷰어·발표자 모드·편집기·실시간 공동편집을 HTML 파일 한 개에 담은 오프라인 프레젠테이션 도구(파워포인트 대안)
 - [BudgetBee](https://github.com/budgetbee/budgetbee) - 도커 한 번으로 내 서버에 올리는 자체 호스팅 가계부. 카테고리별 예산·순자산 집계·다가올 고정지출·엑셀/JSON 가져오기·다중 사용자·다중 통화 지원(MIT)
+- [Cadence](https://github.com/ianchitdas/Cadence) - 1월부터 12월까지를 벽걸이 달력처럼 한 화면에 펼쳐 보는 윈도우용 연간 계획표. 가입 없이 내 컴퓨터에만 저장(별 82개, TypeScript, MIT)
 - [Devlane](https://github.com/Devlaner/devlane) - Jira/Linear 등을 대체하는 오픈소스 프로젝트 관리 플랫폼
 - [Ely Office](https://github.com/ELY-Open-Source/ElyOffice) - 워드·스프레드시트·프레젠테이션·PDF(OCR·서명)·메일·Git·마크다운 앱을 Rust와 GPUI로 만든 계정·클라우드 없는 오프라인 데스크톱 오피스 모음(별 1,037개, MIT, 윈도·맥·리눅스)
 - [Everything](https://github.com/HeyPuter/everything) - 엑셀·포토샵·줌 같은 유료 프로그램을 대신할 무료 앱 수십 가지를 새로 만들어 공개하는 모음. 대부분 웹에서 바로 써 볼 수 있다(별 14,376개, JavaScript, MIT)
@@ -78,6 +79,7 @@ comments: false
 - [Screenity](https://github.com/alyssaxuu/screenity) - 크롬에 설치해 쓰는 무료 화면 녹화 도구. 시간 제한 없이 녹화하고 화면에 글씨·화살표를 그리며, 가입 없이 영상이 내 컴퓨터에만 남음(별 18,996개, JavaScript, GPL-3.0)
 - [SignuDoc](https://github.com/NYLLON-SOFTWARE/SignuDoc) - 문서에 전자 서명을 받는 오픈소스 플랫폼, 직접 설치해 운영 가능(별 2,652개, TypeScript, MIT)
 - [SiYuan](https://github.com/siyuan-note/siyuan) - 노트를 블록 단위로 잘게 쪼개 서로 연결하는 프라이버시 우선 오픈소스 지식 워크스페이스. 데이터가 전부 로컬 마크다운으로 남고 윈도우·맥·리눅스·안드로이드·iOS 지원, 도커 자체 호스팅과 WebDAV·S3 동기화 가능(AGPL-3.0)
+- [Stirling PDF](https://github.com/Stirling-Tools/Stirling-PDF) - PDF 합치기·나누기·서명·압축·글자 인식 등 50가지가 넘는 도구를 모은 프로그램. 한국어 화면과 설치형 앱 제공(별 100,470개, TypeScript, 오픈 코어)
 - [Streak](https://github.com/InlitX/streak) - 한 번 눌러 기록하는 광고 없는 습관 기록 앱, 인터넷 없이 내 기기에만 저장하며 안드로이드·윈도우·리눅스 지원(별 1,238개, Dart, GPL-3.0)
 - [Super Productivity](https://github.com/johannesjo/super-productivity) - 할 일 관리·시간 추적·타임박싱을 한 화면에 묶은, 계정 없이 바로 쓰는 MIT 라이선스 개인 생산성 앱
 - [Super Productivity](https://github.com/super-productivity/super-productivity) - 할 일·시간 기록·하루 계획을 한 앱에 담은 오프라인 우선 생산성 도구, 뽀모도로·칸반 지원(별 24,546개, MIT, TypeScript)
