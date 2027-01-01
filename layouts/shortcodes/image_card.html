@@ -3,6 +3,13 @@
 {{ $alt := .Get "alt" | default $title }}
 {{ $link := .Get "link" }}
 {{ $linkLabel := .Get "link_label" }}
+{{/*
+  아래 버튼은 그림·제목과 다른 곳으로 보낼 수 있다.
+  cta_link·cta_label 을 주면 버튼만 그쪽으로 간다 (예: 그림은 강좌 안내 글,
+  버튼은 신청 구글 폼). 주지 않으면 예전처럼 link·link_label 을 그대로 쓴다.
+*/}}
+{{ $ctaLink := .Get "cta_link" | default $link }}
+{{ $ctaLabel := .Get "cta_label" | default $linkLabel }}
 {{ $img := resources.Get $src }}
 
 <div class="image-card rounded-xl bg-white dark:bg-darkmode-body border border-border dark:border-darkmode-border p-3 md:p-4 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col h-full">
@@ -24,10 +31,10 @@
       {{ $.Page.RenderString (dict "display" "inline") (trim . "\n ") }}
     </div>
   {{ end }}
-  {{ if and $link $linkLabel }}
+  {{ if and $ctaLink $ctaLabel }}
     <div class="mt-auto pt-4 text-center">
-      <a href="{{ $link }}" {{ if strings.HasPrefix $link "http" }}target="_blank" rel="noopener"{{ end }} class="text-sm font-bold text-primary hover:text-primary-dark inline-flex items-center gap-1 transition-all">
-        {{ $linkLabel }}
+      <a href="{{ $ctaLink }}" {{ if strings.HasPrefix $ctaLink "http" }}target="_blank" rel="noopener"{{ end }} class="text-sm font-bold text-primary hover:text-primary-dark inline-flex items-center gap-1 transition-all">
+        {{ $ctaLabel }}
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
         </svg>

@@ -183,8 +183,10 @@ AI 서비스, 노션, 홈페이지 관련 강좌와 주간 글로벌 AI 산업 �
 문의: 카카오톡 ID. **jiwumission**
 {{< /info_card >}}
 
-{{< image_card title="노션 기초 영상 강좌" src="images/courses/notion-video-course.webp" alt="편한IT 노션 기초 영상 강좌" link="/class/notion/노션-기초-영상-강좌/" link_label="강좌 보러 가기" >}}
-노션을 처음 시작하는 분을 위한 짧은 영상 강좌입니다. [홈페이지 강좌 페이지](/class/notion/노션-기초-영상-강좌/)와 유튜브 [노션-단편 재생목록](https://www.youtube.com/playlist?list=PLKcC6Z-k8CDU)(단원 영상을 순서대로)과 [노션 Notion 재생목록](https://youtube.com/playlist?list=PLPRMrPgg66oejzScM6qhysDHtTVKYu-dv)(파트별 몰아보기·특강)에서 보실 수 있으며, **계속 업데이트 중**입니다.
+{{< image_card title="Google AI · AI Agent 8주 강좌" src="images/courses/ai-agent-8week-2027.webp" alt="Google AI를 중심으로 한 AI Agent 8주 강좌 포스터 — 2027년 1·2월" link="/class/gemini/google-ai%EB%A5%BC-%EC%A4%91%EC%8B%AC%EC%9C%BC%EB%A1%9C-%ED%95%9C-ai-agent--8%EC%A3%BC-%EA%B0%95%EC%A2%8C-%EC%BB%A4%EB%A6%AC%ED%81%98%EB%9F%BC-2027%EB%85%84-12%EC%9B%94/" cta_link="https://forms.gle/fgMc6onxdksBioSC8" cta_label="강좌 신청" >}}
+**2027년 1월 7일 ~ 2월 25일, 매주 목요일 오후 3:30–5:30** (총 8회) · 566 BookCafe (Ridgefield, NJ) · 오프라인 · 회비 $100
+
+코딩 없이 Google AI와 여러 AI Agent를 익혀, 마지막에는 **내 일에 쓸 Agent 하나를 완성**합니다. AI 채팅을 써 보셨거나 이제 시작하려는 분이면 됩니다. 포스터를 누르면 [회차별 계획과 준비물](/class/gemini/google-ai%EB%A5%BC-%EC%A4%91%EC%8B%AC%EC%9C%BC%EB%A1%9C-%ED%95%9C-ai-agent--8%EC%A3%BC-%EA%B0%95%EC%A2%8C-%EC%BB%A4%EB%A6%AC%ED%81%98%EB%9F%BC-2027%EB%85%84-12%EC%9B%94/)을 보실 수 있습니다.
 {{< /image_card >}}
 {{< /cards >}}
 

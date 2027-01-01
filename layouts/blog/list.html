@@ -13,32 +13,50 @@
                 ① 순차 매뉴얼 — 한 번에 올려서 각 장의 date 가 전부 같다.
                    날짜순으로 정렬하면 장 순서가 뒤죽박죽이 된다.
                 ② 매주 덧붙는 변경점·업데이트 — 최신이 위로 와야 한다.
-                ③ 본 줄기가 아닌 참고 문서 — 맨 뒤로 보내야 한다.
-              섹션별 제목 정규식을 두 곳에 적어 둔다.
-                site.Params.course_manual → ①,  site.Params.course_tail → ③
-              목록은 ②(최신순) → ①(장 번호 = 제목 오름차순) → ③(날짜 오름차순) 순이다.
-              둘 다 걸리는 글은 ③ 이 이긴다.
-              정규식이 없는 섹션은 .RegularPages 를 그대로 써서 기존 동작과 같다.
+                ③ 본 줄기가 아닌 나머지 글 — 뒤에서 쓰인 순서(업로드순)로 선다.
+              목록은 언제나 ② → ① → ③ 순이고, 섹션별 제목 정규식으로 어느 글이
+              어느 묶음인지 정한다.
+                site.Params.course_updates → ②   (없으면: 아래 둘에 안 걸린 글이 ②)
+                site.Params.course_manual  → ①
+                site.Params.course_tail    → ③   (course_updates 가 있으면: 남은 글 전부가 ③)
+              한 글이 여럿에 걸리면 ② → ③ → ① 순으로 먼저 걸린 쪽이 가져간다.
+
+              course_updates 를 적는 순간 "나머지" 의 자리가 ②에서 ③으로 뒤집힌다.
+              업데이트가 몇 편뿐이고 나머지가 전부 독립된 글인 섹션(/class/gemini/)은
+              이렇게 해야 업데이트만 위로 오고 나머지가 업로드순으로 쌓인다.
+              적지 않은 섹션(/class/claude/, /class/muse/)은 예전 동작 그대로다 —
+              매뉴얼·꼬리에 안 걸린 새 글이 저절로 맨 앞에 선다.
+
+              정규식이 하나도 없는 섹션은 .RegularPages 를 그대로 써서 기존 동작과 같다.
               type: "blog" 섹션 24개가 이 레이아웃을 공유하므로 기본 경로를 건드리지 않는다.
             */}}
             {{ $pages := .RegularPages }}
             {{ $re := "" }}
             {{ $tailRe := "" }}
+            {{ $updatesRe := "" }}
             {{ with site.Params.course_manual }}
               {{ $re = index . $.RelPermalink | default "" }}
             {{ end }}
             {{ with site.Params.course_tail }}
               {{ $tailRe = index . $.RelPermalink | default "" }}
             {{ end }}
-            {{ if or $re $tailRe }}
+            {{ with site.Params.course_updates }}
+              {{ $updatesRe = index . $.RelPermalink | default "" }}
+            {{ end }}
+            {{ if or $re $tailRe $updatesRe }}
               {{ $manual := slice }}
               {{ $updates := slice }}
               {{ $tail := slice }}
               {{ range $pages }}
-                {{ if and $tailRe (findRE $tailRe .Title) }}
+                {{ if and $updatesRe (findRE $updatesRe .Title) }}
+                  {{ $updates = $updates | append . }}
+                {{ else if and $tailRe (findRE $tailRe .Title) }}
                   {{ $tail = $tail | append . }}
                 {{ else if and $re (findRE $re .Title) }}
                   {{ $manual = $manual | append . }}
+                {{ else if $updatesRe }}
+                  {{/* 업데이트를 명시한 섹션에서는 남은 글이 꼬리(업로드순)로 간다 */}}
+                  {{ $tail = $tail | append . }}
                 {{ else }}
                   {{ $updates = $updates | append . }}
                 {{ end }}
