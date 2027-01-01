@@ -7,6 +7,20 @@
       <div class="row gx-5">
         <!-- blog posts -->
         <div class="lg:col-8">
+          {{/*
+            시리즈가 여러 개 섞인 섹션(/class/ssg/)은 묶음 + 칩으로 따로 그린다.
+            params.toml 의 [[course_groups."<섹션 URL>"]] 이 있는 섹션만 해당하고,
+            한 쪽에 전부 싣기 때문에 페이지 나눔을 부르지 않는다
+            (그래서 /class/ssg/page/2~4 가 사라진다 — static/_redirects 에 301 을 넣어 두었다).
+            그 밖의 섹션은 아래 기존 경로 그대로다.
+          */}}
+          {{ $courseGroups := false }}
+          {{ with site.Params.course_groups }}
+            {{ $courseGroups = index . $.RelPermalink }}
+          {{ end }}
+          {{ if $courseGroups }}
+            {{ partial "components/course-groups" . }}
+          {{ else }}
           <div class="row">
             {{/*
               강좌 섹션은 성격이 다른 세 묶음이 한 목록에 섞인다.
@@ -106,6 +120,7 @@
             {{ end }}
           </div>
           {{ partial "components/pagination.html" . }}
+          {{ end }}
         </div>
         <!-- sidebar -->
         <div class="lg:col-4">

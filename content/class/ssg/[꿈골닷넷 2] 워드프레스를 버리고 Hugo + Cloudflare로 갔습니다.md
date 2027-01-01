@@ -1,5 +1,5 @@
 ---
-title: "[꿈골닷넷 2] 워드프레스를 버리고 Hugo + Cloudflare로 갔습니다"
+title: "꿈골닷넷 - 2 워드프레스를 버리고 Hugo + Cloudflare로 갔습니다"
 date: "2026-08-17T02:10:00.000Z"
 author: "Gihyun Park"
 lastmod: "2026-08-17"

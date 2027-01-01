@@ -63,3 +63,6 @@
 # 2026-12-31 「교회 홈페이지 제작을 맡기기 전 7가지」 주소 단축 (slug 지정) → 옛 주소 301
 /class/ssg/%EA%B5%90%ED%9A%8C-%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80-%EC%A0%9C%EC%9E%91-%EC%9D%98%EB%A2%B0-%EC%A0%84-%EB%B0%98%EB%93%9C%EC%8B%9C-%EC%95%8C%EC%95%84%EC%95%BC-%ED%95%A0-7%EA%B0%80%EC%A7%80-%ED%95%84%EC%88%98%EC%82%AC%ED%95%AD/  /class/ssg/church-website-checklist/  301
 /class/ssg/%EA%B5%90%ED%9A%8C-%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80-%EC%A0%9C%EC%9E%91-%EC%9D%98%EB%A2%B0-%EC%A0%84-%EB%B0%98%EB%93%9C%EC%8B%9C-%EC%95%8C%EC%95%84%EC%95%BC-%ED%95%A0-7%EA%B0%80%EC%A7%80-%ED%95%84%EC%88%98%EC%82%AC%ED%95%AD  /class/ssg/church-website-checklist/  301
+
+# 2027-01-01 /class/ssg/ 를 시리즈 묶음으로 한 쪽에 모음 → 쪽 나눔 주소 301
+/class/ssg/page/*  /class/ssg/  301

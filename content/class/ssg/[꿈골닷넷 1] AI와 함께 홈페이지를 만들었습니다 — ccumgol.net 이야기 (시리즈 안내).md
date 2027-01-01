@@ -1,5 +1,5 @@
 ---
-title: "[꿈골닷넷 1] AI와 함께 홈페이지를 만들었습니다 — ccumgol.net 이야기 (시리즈 안내)"
+title: "꿈골닷넷 - 1 AI와 함께 홈페이지를 만들었습니다 — ccumgol.net 이야기 (시리즈 안내)"
 date: "2026-08-17T02:10:00.000Z"
 author: "Gihyun Park"
 lastmod: "2026-08-17"
